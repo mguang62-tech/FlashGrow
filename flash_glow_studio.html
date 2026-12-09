@@ -1,0 +1,2347 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FlashGlow" />
+  <meta name="theme-color" content="#FFF7FA" id="themeColorMeta" />
+  <title>FlashGlow ✨ — Meitu Style Photo & Beauty Studio</title>
+
+  <!-- Fonts: Noto Sans Myanmar & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Myanmar"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            studio: {
+              bg: '#0D0D10',
+              panel: '#15151B',
+              card: '#1E1E27',
+              border: '#2A2A36',
+              accent: '#FF4D8D',
+              coral: '#FF7A59',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      font-family: 'Noto Sans Myanmar', 'Inter', sans-serif;
+      overscroll-behavior: none;
+      overflow: hidden;
+      background-color: #FFF7FA;
+    }
+
+    /* Safe Area Insets for iOS & Android PWA */
+    .safe-top {
+      padding-top: max(0.75rem, env(safe-area-inset-top));
+    }
+    .safe-bottom {
+      padding-bottom: max(0.6rem, env(safe-area-inset-bottom));
+    }
+
+    /* Clean Hidden Scrollbars */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Pearlescent Home Background */
+    .home-pearl-bg {
+      background: linear-gradient(165deg, #FFF7FA 0%, #FFF2F7 42%, #F4F5FA 100%);
+    }
+
+    /* Glossy Feature Icon Shadow */
+    .icon-tile-shadow {
+      box-shadow: 0 8px 20px -6px rgba(255, 77, 141, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+    }
+
+    /* Meitu-style Precision Range Slider */
+    input[type="range"].meitu-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: #2C2C38;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].meitu-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 2.5px solid #FF4D8D;
+      box-shadow: 0 2px 10px rgba(255, 77, 141, 0.55);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    input[type="range"].meitu-slider::-webkit-slider-thumb:active {
+      transform: scale(1.18);
+    }
+
+    input[type="range"].meitu-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 2.5px solid #FF4D8D;
+      box-shadow: 0 2px 10px rgba(255, 77, 141, 0.55);
+      cursor: pointer;
+    }
+
+    /* Split Screen Drag Handle */
+    .split-handle {
+      touch-action: none;
+    }
+
+    /* Allow iOS Long-Press "Save to Photos" on exported HD image */
+    .allow-save-img {
+      -webkit-touch-callout: default !important;
+      -webkit-user-select: auto !important;
+      user-select: auto !important;
+      pointer-events: auto !important;
+    }
+
+    /* Live Camera Flash Glow Filter Preview */
+    .cam-flash-glow {
+      filter: brightness(1.14) contrast(1.08) saturate(0.95) drop-shadow(0 0 12px rgba(255,220,235,0.25));
+    }
+  </style>
+</head>
+<body class="select-none">
+
+  <!-- Hidden Universal File Inputs -->
+  <input type="file" id="globalFileInput" accept="image/jpeg,image/png,image/webp,image/heic" class="hidden" />
+  <input type="file" id="nativeCameraInput" accept="image/*" capture="user" class="hidden" />
+  <input type="file" id="collageSlotInput" accept="image/jpeg,image/png,image/webp,image/heic" class="hidden" />
+
+  <!-- =========================================================================
+       VIEW 1: MEITU-STYLE PEARLESCENT HOME DASHBOARD
+  ========================================================================== -->
+  <div id="view-home" class="h-[100dvh] w-full home-pearl-bg text-zinc-900 flex flex-col lg:max-w-[520px] lg:mx-auto lg:shadow-2xl lg:border-x lg:border-pink-100 overflow-hidden relative">
+
+    <!-- Top App Bar -->
+    <header class="shrink-0 px-5 pb-3 safe-top flex items-center justify-between bg-white/70 backdrop-blur-xl border-b border-pink-100/70 z-20">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-2xl bg-gradient-to-tr from-[#FF4D8D] to-[#FF8A65] flex items-center justify-center text-white shadow-md shadow-pink-500/25">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base font-extrabold tracking-tight text-zinc-900 leading-tight">FlashGlow <span class="text-[#FF4D8D]">✨</span></h1>
+          <p class="text-[11px] font-medium text-zinc-500 leading-tight">Beauty & Photo Studio</p>
+        </div>
+      </div>
+
+      <button id="homeDemoBtn" class="px-3 py-1.5 rounded-full bg-white hover:bg-pink-50 active:scale-95 border border-pink-200/80 text-[11px] font-semibold text-[#FF4D8D] shadow-sm transition flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M8 5v14l11-7z"/>
+        </svg>
+        <span>နမူနာပုံစမ်းရန်</span>
+      </button>
+    </header>
+
+    <!-- Scrollable Home Body -->
+    <main class="flex-1 overflow-y-auto no-scrollbar px-4 py-4 space-y-5">
+
+      <!-- HERO BENTO CARDS (2 Side-by-Side) -->
+      <section class="grid grid-cols-2 gap-3">
+        <!-- Card 1: Photo Edit -->
+        <button data-home-action="edit" class="group relative overflow-hidden rounded-3xl p-4 h-36 text-left bg-gradient-to-br from-[#FF4D8D] via-[#FF5E97] to-[#FF7CA8] text-white shadow-xl shadow-pink-500/25 active:scale-[0.97] transition flex flex-col justify-between">
+          <div class="absolute -right-5 -top-5 w-24 h-24 rounded-full bg-white/15 blur-xl"></div>
+          <div class="w-11 h-11 rounded-2xl bg-white/25 backdrop-blur-md flex items-center justify-center border border-white/30">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.042 21.672L13.684 16.6m0 0l-2.51 2.225.569-9.47 5.227 7.917-3.286-.672zM12 2.25V4.5m5.834.166l-1.591 1.591M20.25 10.5H18M7.757 14.743l-1.59 1.59M6 10.5H3.75m4.007-4.243l-1.59-1.59"/>
+            </svg>
+          </div>
+          <div>
+            <div class="text-base font-bold leading-snug">ဓာတ်ပုံပြင်ရန်</div>
+            <div class="text-[11px] text-white/85 font-medium">Photo Edit & Filters</div>
+          </div>
+        </button>
+
+        <!-- Card 2: Beauty Retouch -->
+        <button data-home-action="beauty" class="group relative overflow-hidden rounded-3xl p-4 h-36 text-left bg-gradient-to-br from-[#FF7A59] via-[#FF8C6B] to-[#FFB07C] text-white shadow-xl shadow-orange-400/25 active:scale-[0.97] transition flex flex-col justify-between">
+          <div class="absolute -right-5 -top-5 w-24 h-24 rounded-full bg-white/15 blur-xl"></div>
+          <div class="w-11 h-11 rounded-2xl bg-white/25 backdrop-blur-md flex items-center justify-center border border-white/30">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.182 15.182a4.5 4.5 0 01-6.364 0M21 12a9 9 0 11-18 0 9 9 0 0118 0zM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="text-base font-bold leading-snug">အလှပြင်</div>
+            <div class="text-[11px] text-white/85 font-medium">Beauty Retouch</div>
+          </div>
+        </button>
+      </section>
+
+      <!-- MEITU-STYLE FEATURE ICON GRID (4x2 = 8 Icons) -->
+      <section class="bg-white/85 backdrop-blur-md rounded-3xl p-4 shadow-sm border border-pink-100/80">
+        <div class="grid grid-cols-4 gap-y-4 gap-x-2">
+          <!-- 1. Flash Glow -->
+          <button data-home-action="flash-glow" class="flex flex-col items-center gap-1.5 active:scale-95 transition">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#FF4D8D] to-[#FF85B3] text-white flex items-center justify-center icon-tile-shadow">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/>
+              </svg>
+            </div>
+            <span class="text-[11px] font-semibold text-zinc-700">Flash Glow</span>
+          </button>
+
+          <!-- 2. Filters -->
+          <button data-home-action="filters" class="flex flex-col items-center gap-1.5 active:scale-95 transition">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#8B5CF6] to-[#A78BFA] text-white flex items-center justify-center icon-tile-shadow">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>
+              </svg>
+            </div>
+            <span class="text-[11px] font-semibold text-zinc-700">ဖစ်တာ</span>
+          </button>
+
+          <!-- 3. Bokeh Blur -->
+          <button data-home-action="blur" class="flex flex-col items-center gap-1.5 active:scale-95 transition">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#38BDF8] to-[#60A5FA] text-white flex items-center justify-center icon-tile-shadow">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/>
+              </svg>
+            </div>
+            <span class="text-[11px] font-semibold text-zinc-700">နောက်ခံဝါး</span>
+          </button>
+
+          <!-- 4. Text -->
+          <button data-home-action="text" class="flex flex-col items-center gap-1.5 active:scale-95 transition">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#F59E0B] to-[#FBBF24] text-white flex items-center justify-center icon-tile-shadow">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M12 6v14M8 20h8"/>
+              </svg>
+            </div>
+            <span class="text-[11px] font-semibold text-zinc-700">စာသား</span>
+          </button>
+
+          <!-- 5. Stickers -->
+          <button data-home-action="stickers" class="flex flex-col items-center gap-1.5 active:scale-95 transition">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#EC4899] to-[#F472B6] text-white flex items-center justify-center icon-tile-shadow">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
+              </svg>
+            </div>
+            <span class="text-[11px] font-semibold text-zinc-700">စတစ်ကာ</span>
+          </button>
+
+          <!-- 6. Frames -->
+          <button data-home-action="crop" class="flex flex-col items-center gap-1.5 active:scale-95 transition">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#10B981] to-[#34D399] text-white flex items-center justify-center icon-tile-shadow">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5z"/>
+              </svg>
+            </div>
+            <span class="text-[11px] font-semibold text-zinc-700">ဘောင်</span>
+          </button>
+
+          <!-- 7. Collage Maker -->
+          <button data-home-action="collage" class="flex flex-col items-center gap-1.5 active:scale-95 transition">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#6366F1] to-[#818CF8] text-white flex items-center justify-center icon-tile-shadow">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/>
+              </svg>
+            </div>
+            <span class="text-[11px] font-semibold text-zinc-700">ပုံဆက်</span>
+          </button>
+
+          <!-- 8. Mosaic & Glow Brush -->
+          <button data-home-action="brush" class="flex flex-col items-center gap-1.5 active:scale-95 transition">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#F43F5E] to-[#FB7185] text-white flex items-center justify-center icon-tile-shadow">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42"/>
+              </svg>
+            </div>
+            <span class="text-[11px] font-semibold text-zinc-700">ဝါး/ပန်းချီ</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- TRENDING FILTER TEMPLATES CAROUSEL -->
+      <section class="space-y-2.5 pb-2">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-sm font-bold text-zinc-800">လူကြိုက်များသော Filter များ</h2>
+          <span class="text-[11px] font-medium text-[#FF4D8D]">တစ်ချက်နှိပ်သုံးရန်</span>
+        </div>
+
+        <div class="flex items-center gap-3 overflow-x-auto no-scrollbar pb-2">
+          <!-- Template 1 -->
+          <button data-home-preset="flash-glow" class="shrink-0 w-28 h-36 rounded-2xl overflow-hidden relative shadow-md active:scale-95 transition bg-gradient-to-br from-[#FFE0EC] via-[#FF99BE] to-[#FF4D8D] p-3 flex flex-col justify-between text-left">
+            <span class="self-start px-2 py-0.5 rounded-full bg-white/30 backdrop-blur text-[9px] font-bold text-white">HOT</span>
+            <div>
+              <div class="text-xs font-bold text-white drop-shadow">Flash Glow</div>
+              <div class="text-[10px] text-white/90">အသားဖြူအလင်းဖျာ</div>
+            </div>
+          </button>
+          <!-- Template 2 -->
+          <button data-home-preset="ccd-2004" class="shrink-0 w-28 h-36 rounded-2xl overflow-hidden relative shadow-md active:scale-95 transition bg-gradient-to-br from-[#60A5FA] via-[#6366F1] to-[#312E81] p-3 flex flex-col justify-between text-left">
+            <span class="self-start px-2 py-0.5 rounded-full bg-white/25 backdrop-blur text-[9px] font-bold text-white">CCD</span>
+            <div>
+              <div class="text-xs font-bold text-white drop-shadow">CCD 2004</div>
+              <div class="text-[10px] text-white/90">ကင်မရာ Flash</div>
+            </div>
+          </button>
+          <!-- Template 3 -->
+          <button data-home-preset="peach-cream" class="shrink-0 w-28 h-36 rounded-2xl overflow-hidden relative shadow-md active:scale-95 transition bg-gradient-to-br from-[#FFE4D6] via-[#FFAD87] to-[#FF7A59] p-3 flex flex-col justify-between text-left">
+            <span class="self-start px-2 py-0.5 rounded-full bg-white/30 backdrop-blur text-[9px] font-bold text-white">SOFT</span>
+            <div>
+              <div class="text-xs font-bold text-white drop-shadow">Milky Peach</div>
+              <div class="text-[10px] text-white/90">နူးညံ့ပန်းနုရောင်</div>
+            </div>
+          </button>
+          <!-- Template 4 -->
+          <button data-home-preset="fuji-pro" class="shrink-0 w-28 h-36 rounded-2xl overflow-hidden relative shadow-md active:scale-95 transition bg-gradient-to-br from-[#34D399] via-[#059669] to-[#065F46] p-3 flex flex-col justify-between text-left">
+            <span class="self-start px-2 py-0.5 rounded-full bg-white/25 backdrop-blur text-[9px] font-bold text-white">FILM</span>
+            <div>
+              <div class="text-xs font-bold text-white drop-shadow">Fuji Film</div>
+              <div class="text-[10px] text-white/90">သဘာဝဖလင်</div>
+            </div>
+          </button>
+          <!-- Template 5 -->
+          <button data-home-preset="tokyo-cool" class="shrink-0 w-28 h-36 rounded-2xl overflow-hidden relative shadow-md active:scale-95 transition bg-gradient-to-br from-[#93C5FD] via-[#3B82F6] to-[#1D4ED8] p-3 flex flex-col justify-between text-left">
+            <span class="self-start px-2 py-0.5 rounded-full bg-white/25 backdrop-blur text-[9px] font-bold text-white">COOL</span>
+            <div>
+              <div class="text-xs font-bold text-white drop-shadow">Tokyo Cool</div>
+              <div class="text-[10px] text-white/90">အေးမြကြည်လင်</div>
+            </div>
+          </button>
+          <!-- Template 6 -->
+          <button data-home-preset="vintage-90s" class="shrink-0 w-28 h-36 rounded-2xl overflow-hidden relative shadow-md active:scale-95 transition bg-gradient-to-br from-[#FCD34D] via-[#D97706] to-[#78350F] p-3 flex flex-col justify-between text-left">
+            <span class="self-start px-2 py-0.5 rounded-full bg-white/25 backdrop-blur text-[9px] font-bold text-white">90s</span>
+            <div>
+              <div class="text-xs font-bold text-white drop-shadow">Vintage 90s</div>
+              <div class="text-[10px] text-white/90">ခေတ်ဟောင်းဖလင်</div>
+            </div>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- HOME BOTTOM NAVIGATION BAR -->
+    <nav class="shrink-0 bg-white/90 backdrop-blur-xl border-t border-pink-100 px-3 pt-2 safe-bottom grid grid-cols-4 gap-1 z-20">
+      <button id="navHomeBtn" class="flex flex-col items-center justify-center py-1 text-[#FF4D8D]">
+        <svg class="w-5 h-5 mb-0.5" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M11.47 3.84a.75.75 0 011.06 0l8.69 8.69a.75.75 0 101.06-1.06l-8.689-8.69a2.25 2.25 0 00-3.182 0l-8.69 8.69a.75.75 0 001.061 1.06l8.69-8.69z"/>
+          <path d="M12 5.432l8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 01-.75-.75v-4.5a.75.75 0 00-.75-.75h-3a.75.75 0 00-.75.75V21a.75.75 0 01-.75.75H5.625a1.875 1.875 0 01-1.875-1.875v-6.198a2.29 2.29 0 00.091-.086L12 5.43z"/>
+        </svg>
+        <span class="text-[10px] font-bold">ပင်မ</span>
+      </button>
+
+      <button id="navCollageBtn" class="flex flex-col items-center justify-center py-1 text-zinc-500 hover:text-[#FF4D8D] transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/>
+        </svg>
+        <span class="text-[10px] font-semibold">ပုံဆက်</span>
+      </button>
+
+      <button id="navCameraBtn" class="flex flex-col items-center justify-center py-1 text-zinc-500 hover:text-[#FF4D8D] transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z"/>
+        </svg>
+        <span class="text-[10px] font-semibold">ကင်မရာ</span>
+      </button>
+
+      <button id="navQuickEditBtn" class="flex flex-col items-center justify-center py-1 text-zinc-500 hover:text-[#FF4D8D] transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/>
+        </svg>
+        <span class="text-[10px] font-semibold">ပြင်ဆင်ရန်</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- =========================================================================
+       VIEW 2: PRO PHOTO & BEAUTY STUDIO EDITOR (DARK CHARCOAL UI)
+  ========================================================================== -->
+  <div id="view-editor" class="hidden h-[100dvh] w-full bg-studio-bg text-zinc-100 flex-col lg:max-w-[1280px] lg:mx-auto lg:border-x lg:border-studio-border overflow-hidden relative">
+
+    <!-- Editor Top Bar -->
+    <header class="shrink-0 z-30 bg-studio-panel/95 backdrop-blur-xl border-b border-studio-border px-2.5 pb-2 safe-top flex items-center justify-between gap-1.5">
+      <div class="flex items-center gap-1.5">
+        <button id="editorBackHomeBtn" class="w-8 h-8 rounded-xl bg-studio-card hover:bg-zinc-800 border border-studio-border flex items-center justify-center text-zinc-200 transition" title="ပင်မစာမျက်နှာ">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/>
+          </svg>
+        </button>
+
+        <!-- Undo / Redo / Reset -->
+        <div class="flex items-center gap-0.5 bg-studio-card border border-studio-border rounded-xl p-0.5">
+          <button id="undoBtn" disabled class="w-7 h-7 rounded-lg flex items-center justify-center text-zinc-200 hover:bg-zinc-800 disabled:opacity-30 transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3"/>
+            </svg>
+          </button>
+          <button id="redoBtn" disabled class="w-7 h-7 rounded-lg flex items-center justify-center text-zinc-200 hover:bg-zinc-800 disabled:opacity-30 transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 15l6-6m0 0l-6-6m6 6H9a6 6 0 000 12h3"/>
+            </svg>
+          </button>
+          <button id="resetAllBtn" class="px-2 h-7 rounded-lg text-[10px] font-semibold text-zinc-300 hover:text-[#FF4D8D] transition">ပြန်ထား</button>
+        </div>
+      </div>
+
+      <!-- Right: Compare & Save HD -->
+      <div class="flex items-center gap-1.5">
+        <button id="splitToggleBtn" class="h-8 px-2.5 rounded-xl bg-studio-card border border-studio-border text-[11px] font-medium text-zinc-200 transition">Split</button>
+        <button id="holdCompareBtn" class="h-8 px-2.5 rounded-xl bg-studio-card active:bg-[#FF4D8D] border border-studio-border text-[11px] font-medium text-zinc-200 transition">မူရင်း</button>
+        <button id="editorSaveBtn" class="h-8 px-3.5 rounded-xl bg-gradient-to-r from-[#FF4D8D] to-[#FF7A59] hover:brightness-110 active:scale-95 text-xs font-bold text-white shadow-lg shadow-pink-500/25 transition">သိမ်းမည်</button>
+      </div>
+    </header>
+
+    <!-- Workspace: Canvas Stage + Dock -->
+    <div class="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden">
+
+      <!-- INTERACTIVE CANVAS STAGE -->
+      <main class="relative flex-1 min-h-0 bg-studio-bg flex items-center justify-center p-2.5 sm:p-4 overflow-hidden">
+        <div id="canvasContainer" class="relative max-w-full max-h-full rounded-xl overflow-hidden shadow-2xl shadow-black/90 bg-black flex items-center justify-center touch-none">
+          <!-- Main Filtered + Layers Output Canvas -->
+          <canvas id="previewCanvas" class="block max-w-full max-h-full object-contain"></canvas>
+
+          <!-- Original Overlay (Before/After & Split) -->
+          <div id="beforeOverlay" class="absolute inset-0 overflow-hidden pointer-events-none hidden">
+            <canvas id="originalCanvas" class="block w-full h-full object-contain"></canvas>
+          </div>
+
+          <!-- Split Divider -->
+          <div id="splitDivider" class="hidden absolute top-0 bottom-0 w-[2px] bg-white z-20 cursor-ew-resize split-handle" style="left: 50%;">
+            <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-7 h-7 rounded-full bg-white text-studio-bg shadow-xl flex items-center justify-center border-2 border-[#FF4D8D]">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-3 3 3 3m8-6l3 3-3 3"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Hold-to-Compare Badge -->
+          <div id="beforeBadge" class="hidden absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur text-[11px] font-semibold text-white pointer-events-none z-20">မူရင်းပုံ (Before)</div>
+
+          <!-- Selected Layer Delete Pill -->
+          <button id="deleteLayerBtn" class="hidden absolute top-3 right-3 z-30 px-2.5 py-1 rounded-full bg-red-500/90 hover:bg-red-600 text-white text-[11px] font-semibold shadow-lg flex items-center gap-1">
+            <span>✕ ဖျက်မည်</span>
+          </button>
+
+          <!-- Interactive Hint Pill (Radial Blur / Brush) -->
+          <div id="stageModeHint" class="hidden pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 z-20 px-3 py-1 rounded-full bg-black/70 backdrop-blur border border-white/10 text-[10px] font-medium text-pink-200 whitespace-nowrap"></div>
+        </div>
+
+        <!-- Floating Slider HUD -->
+        <div id="sliderHud" class="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 z-30 px-3.5 py-1 rounded-full bg-black/80 backdrop-blur border border-white/10 text-xs font-medium text-white opacity-0 transition-opacity flex items-center gap-2">
+          <span id="sliderHudLabel" class="text-zinc-300">Filter</span>
+          <span id="sliderHudVal" class="font-mono font-bold text-[#FF4D8D]">100</span>
+        </div>
+      </main>
+
+      <!-- 2-TIER MEITU-STYLE BOTTOM CONTROL DOCK -->
+      <aside class="shrink-0 w-full lg:w-[370px] bg-studio-panel border-t lg:border-t-0 lg:border-l border-studio-border flex flex-col z-20">
+
+        <!-- TIER 1: PRECISION SLIDER BAR -->
+        <div id="sliderDockBar" class="px-4 pt-2.5 pb-2 border-b border-studio-border/60">
+          <div class="flex items-center justify-between mb-1">
+            <div class="flex items-center gap-2">
+              <span id="activeSliderLabel" class="text-xs font-semibold text-zinc-200">Flash Glow ပြင်းအား</span>
+              <span id="activeSliderVal" class="text-xs font-mono font-bold text-[#FF4D8D]">85%</span>
+            </div>
+            <button id="resetActiveSliderBtn" class="hidden text-[10px] font-semibold text-zinc-400 hover:text-[#FF4D8D] px-2 py-0.5 rounded-md bg-studio-card border border-studio-border">0 ပြန်ထား</button>
+          </div>
+          <input type="range" id="masterSlider" min="0" max="100" value="85" class="meitu-slider" />
+        </div>
+
+        <!-- TIER 2: CONTEXTUAL TAB PANEL -->
+        <div class="px-3 py-2.5 lg:flex-1 lg:overflow-y-auto max-h-[168px] lg:max-h-none overflow-y-auto no-scrollbar">
+
+          <!-- 1. FILTERS PANEL (16 Presets) -->
+          <div id="panel-filters" class="space-y-2">
+            <div id="filterThumbStrip" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar py-0.5"></div>
+          </div>
+
+          <!-- 2. BEAUTY PANEL (6 Tools) -->
+          <div id="panel-beauty" class="hidden">
+            <div id="beautyToolsRow" class="flex items-center lg:grid lg:grid-cols-3 gap-2 overflow-x-auto no-scrollbar py-0.5"></div>
+          </div>
+
+          <!-- 3. ADJUST PANEL (9 Tools) -->
+          <div id="panel-adjust" class="hidden">
+            <div id="adjustToolsRow" class="flex items-center lg:grid lg:grid-cols-3 gap-2 overflow-x-auto no-scrollbar py-0.5"></div>
+          </div>
+
+          <!-- 4. BLUR / BOKEH PANEL -->
+          <div id="panel-blur" class="hidden space-y-2.5">
+            <div id="blurModeRow" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
+            <div id="blurFocusSliderWrap" class="hidden flex items-center gap-3 px-1">
+              <span class="text-[11px] text-zinc-400 shrink-0">Focus အရွယ်</span>
+              <input type="range" id="blurFocusSlider" min="15" max="65" value="35" class="meitu-slider" />
+            </div>
+          </div>
+
+          <!-- 5. TEXT PANEL -->
+          <div id="panel-text" class="hidden space-y-2">
+            <div class="flex items-center gap-1.5">
+              <input type="text" id="textLayerInput" placeholder="စာသားရိုက်ထည့်ပါ..." class="flex-1 bg-studio-card border border-studio-border rounded-xl px-3 py-1.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#FF4D8D]" />
+              <button id="addTextLayerBtn" class="shrink-0 px-3 py-1.5 rounded-xl bg-[#FF4D8D] text-white text-xs font-semibold active:scale-95 transition">ထည့်မည်</button>
+            </div>
+            <div id="textStylesRow" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+            <div id="textColorsRow" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5"></div>
+          </div>
+
+          <!-- 6. STICKERS PANEL -->
+          <div id="panel-stickers" class="hidden space-y-2">
+            <div id="stickerGridRow" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1"></div>
+            <div id="layerTransformRow" class="hidden items-center gap-3 px-1">
+              <span class="text-[11px] text-zinc-400 shrink-0">လှည့်ရန်</span>
+              <input type="range" id="layerRotateSlider" min="-180" max="180" value="0" class="meitu-slider" />
+            </div>
+          </div>
+
+          <!-- 7. BRUSH & MOSAIC PANEL -->
+          <div id="panel-brush" class="hidden space-y-2">
+            <div class="flex items-center justify-between gap-1.5">
+              <div id="brushModesRow" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button id="undoStrokeBtn" class="px-2 py-1 rounded-lg bg-studio-card border border-studio-border text-[10px] text-zinc-300">Undo</button>
+                <button id="clearStrokesBtn" class="px-2 py-1 rounded-lg bg-studio-card border border-studio-border text-[10px] text-red-400">ရှင်း</button>
+              </div>
+            </div>
+            <div id="brushColorsRow" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5"></div>
+          </div>
+
+          <!-- 8. CROP & FRAME PANEL -->
+          <div id="panel-crop" class="hidden space-y-2.5">
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+              <button data-ratio="original" class="ratio-btn shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-medium border">Free</button>
+              <button data-ratio="1:1" class="ratio-btn shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-medium border">1:1</button>
+              <button data-ratio="3:4" class="ratio-btn shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-medium border">3:4</button>
+              <button data-ratio="4:5" class="ratio-btn shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-medium border">4:5</button>
+              <button data-ratio="9:16" class="ratio-btn shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-medium border">9:16</button>
+              <button data-ratio="16:9" class="ratio-btn shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-medium border">16:9</button>
+              <button id="rotate90Btn" class="shrink-0 px-2.5 py-1 rounded-lg bg-studio-card border border-studio-border text-[11px] text-pink-400 font-medium">↻ 90°</button>
+              <button id="flipHBtn" class="shrink-0 px-2.5 py-1 rounded-lg bg-studio-card border border-studio-border text-[11px] text-zinc-200">⇄</button>
+              <button id="flipVBtn" class="shrink-0 px-2.5 py-1 rounded-lg bg-studio-card border border-studio-border text-[11px] text-zinc-200">⇅</button>
+            </div>
+            <div id="frameOptionsRow" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+            <div id="dateStampToggleWrap" class="hidden items-center justify-between px-3 py-1.5 rounded-xl bg-studio-card border border-studio-border">
+              <span class="text-[11px] font-medium text-zinc-200">ရက်စွဲထည့်မည် (<span id="dateStampText" class="font-mono text-amber-400"></span>)</span>
+              <button id="dateStampToggleBtn" class="w-9 h-5 rounded-full bg-[#FF4D8D] relative transition">
+                <span id="dateStampKnob" class="absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white translate-x-4 transition-transform"></span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 8 SCROLLABLE MAIN EDITOR TABS -->
+        <nav class="shrink-0 bg-studio-panel border-t border-studio-border px-2 pt-1.5 safe-bottom flex items-center gap-1 overflow-x-auto no-scrollbar">
+          <button data-tab="filters" class="nav-tab shrink-0 min-w-[60px] flex flex-col items-center py-1.5 px-2 rounded-xl transition">
+            <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+            <span class="text-[10px] font-semibold">ဖစ်တာ</span>
+          </button>
+          <button data-tab="beauty" class="nav-tab shrink-0 min-w-[60px] flex flex-col items-center py-1.5 px-2 rounded-xl transition">
+            <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.182 15.182a4.5 4.5 0 01-6.364 0M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span class="text-[10px] font-semibold">အလှပြင်</span>
+          </button>
+          <button data-tab="adjust" class="nav-tab shrink-0 min-w-[60px] flex flex-col items-center py-1.5 px-2 rounded-xl transition">
+            <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5"/></svg>
+            <span class="text-[10px] font-semibold">ချိန်ညှိ</span>
+          </button>
+          <button data-tab="blur" class="nav-tab shrink-0 min-w-[64px] flex flex-col items-center py-1.5 px-2 rounded-xl transition">
+            <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>
+            <span class="text-[10px] font-semibold">နောက်ခံဝါး</span>
+          </button>
+          <button data-tab="text" class="nav-tab shrink-0 min-w-[60px] flex flex-col items-center py-1.5 px-2 rounded-xl transition">
+            <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M12 6v14M8 20h8"/></svg>
+            <span class="text-[10px] font-semibold">စာသား</span>
+          </button>
+          <button data-tab="stickers" class="nav-tab shrink-0 min-w-[60px] flex flex-col items-center py-1.5 px-2 rounded-xl transition">
+            <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
+            <span class="text-[10px] font-semibold">စတစ်ကာ</span>
+          </button>
+          <button data-tab="brush" class="nav-tab shrink-0 min-w-[64px] flex flex-col items-center py-1.5 px-2 rounded-xl transition">
+            <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128z"/></svg>
+            <span class="text-[10px] font-semibold">ပန်းချီ/ဝါး</span>
+          </button>
+          <button data-tab="crop" class="nav-tab shrink-0 min-w-[64px] flex flex-col items-center py-1.5 px-2 rounded-xl transition">
+            <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 3.75H6A2.25 2.25 0 003.75 6v1.5M16.5 3.75H18A2.25 2.25 0 0120.25 6v1.5m0 9V18A2.25 2.25 0 0118 20.25h-1.5m-9 0H6A2.25 2.25 0 013.75 18v-1.5"/></svg>
+            <span class="text-[10px] font-semibold">ဖြတ်/ဘောင်</span>
+          </button>
+        </nav>
+      </aside>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       VIEW 3: DEDICATED COLLAGE MAKER (ပုံဆက်)
+  ========================================================================== -->
+  <div id="view-collage" class="hidden h-[100dvh] w-full bg-studio-bg text-zinc-100 flex-col lg:max-w-[560px] lg:mx-auto lg:border-x lg:border-studio-border overflow-hidden">
+    <!-- Collage Top Bar -->
+    <header class="shrink-0 bg-studio-panel border-b border-studio-border px-3 pb-2.5 safe-top flex items-center justify-between">
+      <button id="collageBackBtn" class="h-8 px-2.5 rounded-xl bg-studio-card border border-studio-border text-xs font-medium text-zinc-200 flex items-center gap-1">
+        <span>← ပင်မ</span>
+      </button>
+      <h2 class="text-sm font-bold text-white">ပုံဆက် (Collage)</h2>
+      <button id="collageSaveBtn" class="h-8 px-3.5 rounded-xl bg-gradient-to-r from-[#FF4D8D] to-[#FF7A59] text-xs font-bold text-white shadow-lg">သိမ်းမည်</button>
+    </header>
+
+    <!-- Collage Interactive Preview -->
+    <main class="flex-1 min-h-0 flex items-center justify-center p-4 overflow-hidden">
+      <div id="collageCanvasWrap" class="w-full max-w-[380px] aspect-square rounded-2xl overflow-hidden shadow-2xl bg-white relative">
+        <canvas id="collagePreviewCanvas" class="w-full h-full block cursor-pointer"></canvas>
+      </div>
+    </main>
+
+    <!-- Collage Controls -->
+    <section class="shrink-0 bg-studio-panel border-t border-studio-border px-4 py-3 safe-bottom space-y-3">
+      <!-- Layouts -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <button data-clayout="2v" class="clayout-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold border">2 ပုံ (ဘေးချင်း)</button>
+        <button data-clayout="2h" class="clayout-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold border">2 ပုံ (အပေါ်အောက်)</button>
+        <button data-clayout="3g" class="clayout-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold border">3 ပုံ Grid</button>
+        <button data-clayout="4g" class="clayout-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold border">4 ပုံ Grid</button>
+      </div>
+
+      <!-- Sliders -->
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <div class="flex justify-between text-[11px] text-zinc-400 mb-1"><span>အကွာအဝေး</span><span id="cGapVal">16</span></div>
+          <input type="range" id="collageGapSlider" min="0" max="48" value="16" class="meitu-slider" />
+        </div>
+        <div>
+          <div class="flex justify-between text-[11px] text-zinc-400 mb-1"><span>ထောင့်အဝိုင်း</span><span id="cRadVal">16</span></div>
+          <input type="range" id="collageRadSlider" min="0" max="60" value="16" class="meitu-slider" />
+        </div>
+      </div>
+
+      <!-- Background Swatches & Send to Editor -->
+      <div class="flex items-center justify-between gap-2">
+        <div id="collageBgSwatches" class="flex items-center gap-2"></div>
+        <button id="collageToEditorBtn" class="px-3.5 py-2 rounded-xl bg-studio-card hover:bg-zinc-800 border border-[#FF4D8D]/50 text-[#FF4D8D] text-xs font-semibold transition">
+          Editor မှာဆက်ပြင်မည် ✨
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- =========================================================================
+       LIVE CAMERA MODAL (ကင်မရာ)
+  ========================================================================== -->
+  <div id="cameraModal" class="fixed inset-0 z-50 bg-black hidden flex-col">
+    <div class="shrink-0 px-4 pb-3 safe-top flex items-center justify-between bg-black/60 backdrop-blur z-10">
+      <button id="closeCameraBtn" class="px-3 py-1.5 rounded-full bg-white/15 text-white text-xs font-semibold">✕ ပိတ်မည်</button>
+      <button id="camGlowToggleBtn" class="px-3 py-1.5 rounded-full bg-[#FF4D8D] text-white text-xs font-semibold">✨ Flash Glow: ON</button>
+      <button id="camFlipBtn" class="px-3 py-1.5 rounded-full bg-white/15 text-white text-xs font-semibold">🔄 လှည့်</button>
+    </div>
+
+    <div class="flex-1 relative bg-black flex items-center justify-center overflow-hidden">
+      <video id="cameraVideo" autoplay playsinline muted class="w-full h-full object-cover cam-flash-glow"></video>
+      <div id="cameraFallbackBox" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-studio-bg">
+        <p class="text-sm text-zinc-300 mb-4">Browser မှ ကင်မရာတိုက်ရိုက်ဖွင့်ခွင့် မရပါ။ ဖုန်းကင်မရာဖြင့် တိုက်ရိုက်ရိုက်ယူနိုင်ပါသည်။</p>
+        <button id="openNativeCamBtn" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-[#FF4D8D] to-[#FF7A59] text-white text-sm font-bold">ဖုန်းကင်မရာ ဖွင့်မည်</button>
+      </div>
+    </div>
+
+    <div class="shrink-0 py-6 safe-bottom bg-black/80 flex items-center justify-center">
+      <button id="camShutterBtn" class="w-16 h-16 rounded-full border-4 border-white bg-[#FF4D8D] active:scale-90 transition shadow-xl shadow-pink-500/40"></button>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       PWA-SAFE HD SAVE MODAL (BOTTOM SHEET)
+  ========================================================================== -->
+  <div id="saveModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-end sm:items-center justify-center sm:p-4">
+    <div class="w-full sm:max-w-md bg-studio-panel border-t sm:border border-studio-border rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92dvh] safe-bottom">
+      <div class="sm:hidden flex justify-center pt-2.5 pb-1"><div class="w-10 h-1 rounded-full bg-zinc-700"></div></div>
+
+      <div class="px-5 py-3 border-b border-studio-border flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-bold text-white">HD ပုံသိမ်းဆည်းရန်</h3>
+          <p id="exportDimBadge" class="text-[11px] font-mono text-zinc-400">HD Resolution</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="flex bg-studio-card p-0.5 rounded-lg border border-studio-border text-[11px]">
+            <button id="fmtJpgBtn" class="px-2.5 py-1 rounded-md bg-[#FF4D8D] text-white font-semibold">JPG</button>
+            <button id="fmtPngBtn" class="px-2.5 py-1 rounded-md text-zinc-400 font-medium">PNG</button>
+          </div>
+          <button id="closeSaveModalBtn" class="w-8 h-8 rounded-full bg-studio-card text-zinc-300 flex items-center justify-center">✕</button>
+        </div>
+      </div>
+
+      <div class="p-4 overflow-y-auto flex flex-col items-center gap-3">
+        <div class="w-full bg-black/70 rounded-2xl border border-studio-border overflow-hidden flex items-center justify-center p-1.5">
+          <img id="exportPreviewImg" src="" alt="FlashGlow HD Export" class="allow-save-img max-h-[40dvh] w-auto h-auto object-contain rounded-xl" />
+        </div>
+
+        <div class="w-full px-3.5 py-2 rounded-2xl bg-[#FF4D8D]/10 border border-[#FF4D8D]/25 text-[11px] text-pink-200 text-center leading-relaxed">
+          ပုံပေါ်ကို ဖိထားပြီး <b>Save to Photos</b> နှိပ်၍လည်း သိမ်းနိုင်ပါသည်
+        </div>
+
+        <button id="nativeShareBtn" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-[#FF4D8D] to-[#FF7A59] text-white text-sm font-bold shadow-lg shadow-pink-500/25 active:scale-[0.98] transition">
+          Photos ထဲသိမ်းရန် (Share / Save)
+        </button>
+
+        <a id="directDownloadLink" href="#" download="FlashGlow.jpg" class="w-full py-2.5 px-4 rounded-2xl bg-studio-card border border-studio-border text-zinc-200 text-xs font-semibold text-center">
+          Download File
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Processing Overlay & Toast -->
+  <div id="exportOverlay" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex-col items-center justify-center gap-3">
+    <div class="w-10 h-10 border-[3px] border-pink-500/25 border-t-[#FF4D8D] rounded-full animate-spin"></div>
+    <p class="text-xs font-semibold text-zinc-100">HD ပုံကို ပြင်ဆင်နေပါသည်...</p>
+  </div>
+
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-zinc-900/95 border border-studio-border text-white text-xs font-medium shadow-2xl opacity-0 pointer-events-none transition-all duration-200 flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-[#FF4D8D]"></span>
+    <span id="toastMsg">Ready</span>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * FLASH GLOW STUDIO — COMPREHENSIVE MEITU-STYLE PWA ENGINE
+     * =========================================================================
+     */
+
+    // ==========================================
+    // 1. CONSTANTS: 16 FILTERS, BEAUTY, ADJUST, BLUR, TEXT, STICKERS, FRAMES
+    // ==========================================
+    const PRESETS = [
+      { id: 'original',     name: 'မူရင်း',       cfg: { skinFair: 0, bloom: 0, contrast: 0, brightness: 0, saturation: 0, warmth: 0, tintR: 0, tintG: 0, tintB: 0, fade: 0, grain: 0, bw: 0, skyPop: 0 } },
+      { id: 'flash-glow',   name: 'Flash Glow',  cfg: { skinFair: 60, bloom: 50, contrast: 16, brightness: 6, saturation: -4, warmth: -2, tintR: 4, tintG: 2, tintB: 6, fade: 0, grain: 0, bw: 0, skyPop: 10 } },
+      { id: 'milky-glow',   name: 'Milky Glow',  cfg: { skinFair: 72, bloom: 66, contrast: 4, brightness: 12, saturation: -10, warmth: 4, tintR: 6, tintG: 4, tintB: 5, fade: 8, grain: 0, bw: 0, skyPop: 0 } },
+      { id: 'ccd-2004',     name: 'CCD 2004',    cfg: { skinFair: 50, bloom: 42, contrast: 24, brightness: 4, saturation: 8, warmth: -6, tintR: 2, tintG: 4, tintB: 14, fade: 0, grain: 14, bw: 0, skyPop: 12 } },
+      { id: 'peach-cream',  name: 'Peach Cream', cfg: { skinFair: 46, bloom: 36, contrast: 6, brightness: 9, saturation: 6, warmth: 10, tintR: 15, tintG: 4, tintB: 6, fade: 5, grain: 0, bw: 0, skyPop: 0 } },
+      { id: 'soft-pink',    name: 'Soft Pink',   cfg: { skinFair: 52, bloom: 44, contrast: 2, brightness: 10, saturation: 4, warmth: 2, tintR: 18, tintG: 0, tintB: 12, fade: 6, grain: 0, bw: 0, skyPop: 0 } },
+      { id: 'fuji-pro',     name: 'Fuji Pro',    cfg: { skinFair: 18, bloom: 15, contrast: 14, brightness: 2, saturation: 10, warmth: -4, tintR: -4, tintG: 11, tintB: 6, fade: 6, grain: 12, bw: 0, skyPop: 14 } },
+      { id: 'kodak-gold',   name: 'Kodak Gold',  cfg: { skinFair: 16, bloom: 20, contrast: 12, brightness: 4, saturation: 14, warmth: 22, tintR: 12, tintG: 7, tintB: -9, fade: 6, grain: 14, bw: 0, skyPop: 0 } },
+      { id: 'tokyo-cool',   name: 'Tokyo Cool',  cfg: { skinFair: 32, bloom: 28, contrast: 8, brightness: 8, saturation: -8, warmth: -18, tintR: -6, tintG: 5, tintB: 18, fade: 8, grain: 0, bw: 0, skyPop: 20 } },
+      { id: 'clear-sky',    name: 'Clear Sky',   cfg: { skinFair: 42, bloom: 22, contrast: 14, brightness: 6, saturation: 14, warmth: -4, tintR: 0, tintG: 3, tintB: 8, fade: 0, grain: 0, bw: 0, skyPop: 30 } },
+      { id: 'vintage-90s',  name: 'Vintage 90s', cfg: { skinFair: 10, bloom: 18, contrast: 4, brightness: 0, saturation: -18, warmth: 18, tintR: 11, tintG: 6, tintB: -6, fade: 22, grain: 22, bw: 0, skyPop: 0 } },
+      { id: 'warm-sunset',  name: 'Warm Sunset', cfg: { skinFair: 20, bloom: 32, contrast: 10, brightness: 4, saturation: 16, warmth: 26, tintR: 18, tintG: 6, tintB: -12, fade: 4, grain: 0, bw: 0, skyPop: 0 } },
+      { id: 'creamy-matte', name: 'Creamy Matte',cfg: { skinFair: 38, bloom: 26, contrast: -6, brightness: 10, saturation: -8, warmth: 12, tintR: 8, tintG: 6, tintB: -2, fade: 18, grain: 0, bw: 0, skyPop: 0 } },
+      { id: 'cyber-cool',   name: 'Cyber Cool',  cfg: { skinFair: 24, bloom: 30, contrast: 22, brightness: 2, saturation: 18, warmth: -20, tintR: 8, tintG: -4, tintB: 24, fade: 0, grain: 6, bw: 0, skyPop: 16 } },
+      { id: 'bw-soft',      name: 'B&W Soft',    cfg: { skinFair: 25, bloom: 24, contrast: 18, brightness: 4, saturation: -100, warmth: 0, tintR: 0, tintG: 0, tintB: 0, fade: 10, grain: 10, bw: 1, skyPop: 0 } },
+      { id: 'dramatic',     name: 'Dramatic',    cfg: { skinFair: 15, bloom: 12, contrast: 32, brightness: -4, saturation: -12, warmth: -4, tintR: 0, tintG: 0, tintB: 4, fade: 0, grain: 8, bw: 0, skyPop: 10 } }
+    ];
+
+    const BEAUTY_TOOLS = [
+      { key: 'skinFair',   label: 'အသားဖြူ',  min: 0,   max: 100, def: 0 },
+      { key: 'skinSmooth', label: 'အသားညက်',  min: 0,   max: 100, def: 0 },
+      { key: 'bloom',      label: 'အလင်းဖျာ', min: 0,   max: 100, def: 0 },
+      { key: 'rosy',       label: 'ပါးနီသန်း',  min: 0,   max: 100, def: 0 },
+      { key: 'clarity',    label: 'ကြည်လင်',   min: 0,   max: 100, def: 0 },
+      { key: 'skinTone',   label: 'အသားရောင်', min: -50, max: 50,  def: 0 }
+    ];
+
+    const ADJUST_TOOLS = [
+      { key: 'brightness', label: 'အလင်း',       min: -50, max: 50,  def: 0 },
+      { key: 'contrast',   label: 'Contrast',    min: -50, max: 50,  def: 0 },
+      { key: 'saturation', label: 'အရောင်',      min: -50, max: 50,  def: 0 },
+      { key: 'warmth',     label: 'အနွေး/အအေး', min: -50, max: 50,  def: 0 },
+      { key: 'highlights', label: 'Highlights',  min: -50, max: 50,  def: 0 },
+      { key: 'shadows',    label: 'Shadows',     min: -50, max: 50,  def: 0 },
+      { key: 'sharpen',    label: 'ပြတ်သားမှု',  min: 0,   max: 100, def: 0 },
+      { key: 'grain',      label: 'ဖလင်စက်',     min: 0,   max: 100, def: 0 },
+      { key: 'vignette',   label: 'အနားမှောင်',  min: 0,   max: 100, def: 0 }
+    ];
+
+    const BLUR_MODES = [
+      { id: 'off',    label: 'ပိတ်' },
+      { id: 'radial', label: 'Radial Focus' },
+      { id: 'tilt',   label: 'Tilt-Shift' },
+      { id: 'dreamy', label: 'Dreamy Glow' }
+    ];
+
+    const TEXT_STYLES = [
+      { id: 'clean',   label: 'Clean' },
+      { id: 'serif',   label: 'Serif' },
+      { id: 'neon',    label: 'Neon Glow' },
+      { id: 'pill',    label: 'Pill Badge' },
+      { id: 'outline', label: 'Outline' },
+      { id: 'retro',   label: 'Retro Date' }
+    ];
+
+    const COLOR_SWATCHES = ['#FFFFFF', '#18181B', '#FF4D8D', '#FF7A59', '#FBBF24', '#34D399', '#60A5FA', '#C084FC'];
+
+    const STICKER_ITEMS = [
+      '✨', '💖', '🎀', '🦋', '🌸', '⭐', '🌙', '☁️', '💫', '🍓', '🧸', '📷',
+      'REC ●', 'FLASH', '2026'
+    ];
+
+    const BRUSH_MODES = [
+      { id: 'mosaic', label: 'Mosaic ဝါး' },
+      { id: 'glow',   label: 'Glow Pen ✨' },
+      { id: 'soft',   label: 'Soft Pen' }
+    ];
+
+    const FRAME_OPTIONS = [
+      { id: 'none',     label: 'မထည့်' },
+      { id: 'white',    label: 'White' },
+      { id: 'polaroid', label: 'Polaroid' },
+      { id: 'film',     label: 'Film' },
+      { id: 'blur',     label: 'Blur BG' },
+      { id: 'pink',     label: 'Pastel Pink' }
+    ];
+
+    const COLLAGE_BG_COLORS = ['#FFFFFF', '#111115', '#FFE4EE', '#FDF6EC', '#EFE8FF'];
+
+    const todayDateStr = (() => {
+      const d = new Date();
+      return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+    })();
+
+    // ==========================================
+    // 2. APPLICATION STATE
+    // ==========================================
+    function createDefaultParams() {
+      return {
+        presetId: 'flash-glow',
+        filterIntensity: 85,
+        // Beauty
+        skinFair: 0, skinSmooth: 0, bloom: 0, rosy: 0, clarity: 0, skinTone: 0,
+        // Adjust
+        brightness: 0, contrast: 0, saturation: 0, warmth: 0, highlights: 0, shadows: 0, sharpen: 0, grain: 0, vignette: 0,
+        // Blur
+        blurMode: 'off', blurStrength: 45, blurFocusSize: 35, blurCenterX: 0.5, blurCenterY: 0.45,
+        // Crop & Frame
+        ratio: 'original', rotate: 0, flipH: false, flipV: false,
+        frame: 'none', dateStamp: true,
+        // Layers & Strokes (normalized 0..1 coordinates)
+        layers: [],
+        strokes: []
+      };
+    }
+
+    const state = {
+      currentView: 'home', // 'home' | 'editor' | 'collage'
+      pendingAction: { tab: 'filters', presetId: 'flash-glow' },
+      originalImage: null,
+      activeTab: 'filters',
+      activeBeautyKey: 'skinFair',
+      activeAdjustKey: 'brightness',
+      activeTextStyle: 'clean',
+      activeTextColor: '#FFFFFF',
+      activeBrushMode: 'mosaic',
+      activeBrushSize: 28,
+      activeBrushColor: '#FF4D8D',
+      selectedLayerId: null,
+      params: createDefaultParams(),
+      history: [],
+      historyIndex: -1,
+      isSplitMode: false,
+      splitPos: 50,
+      exportFormat: 'jpeg',
+      exportSource: 'editor', // 'editor' | 'collage'
+      exportBlob: null,
+      exportUrl: null,
+      exportFilename: 'FlashGlow.jpg',
+      renderQueued: false,
+      // Collage state
+      collageLayout: '2v',
+      collageGap: 16,
+      collageRadius: 16,
+      collageBg: '#FFFFFF',
+      collageImages: [null, null, null, null],
+      activeCollageSlot: 0,
+      // Camera state
+      camStream: null,
+      camFacing: 'user',
+      camGlowOn: true
+    };
+
+    // ==========================================
+    // 3. DOM REFERENCES
+    // ==========================================
+    const $ = (id) => document.getElementById(id);
+    const els = {
+      themeMeta: $('themeColorMeta'),
+      globalFileInput: $('globalFileInput'),
+      nativeCameraInput: $('nativeCameraInput'),
+      collageSlotInput: $('collageSlotInput'),
+      viewHome: $('view-home'),
+      viewEditor: $('view-editor'),
+      viewCollage: $('view-collage'),
+      previewCanvas: $('previewCanvas'),
+      originalCanvas: $('originalCanvas'),
+      canvasContainer: $('canvasContainer'),
+      beforeOverlay: $('beforeOverlay'),
+      splitDivider: $('splitDivider'),
+      beforeBadge: $('beforeBadge'),
+      deleteLayerBtn: $('deleteLayerBtn'),
+      stageModeHint: $('stageModeHint'),
+      sliderHud: $('sliderHud'),
+      sliderHudLabel: $('sliderHudLabel'),
+      sliderHudVal: $('sliderHudVal'),
+      sliderDockBar: $('sliderDockBar'),
+      activeSliderLabel: $('activeSliderLabel'),
+      activeSliderVal: $('activeSliderVal'),
+      resetActiveSliderBtn: $('resetActiveSliderBtn'),
+      masterSlider: $('masterSlider'),
+      undoBtn: $('undoBtn'),
+      redoBtn: $('redoBtn'),
+      toast: $('toast'),
+      toastMsg: $('toastMsg'),
+      exportOverlay: $('exportOverlay'),
+      saveModal: $('saveModal'),
+      exportPreviewImg: $('exportPreviewImg'),
+      exportDimBadge: $('exportDimBadge'),
+      fmtJpgBtn: $('fmtJpgBtn'),
+      fmtPngBtn: $('fmtPngBtn'),
+      nativeShareBtn: $('nativeShareBtn'),
+      directDownloadLink: $('directDownloadLink'),
+      collageCanvas: $('collagePreviewCanvas'),
+      cameraModal: $('cameraModal'),
+      cameraVideo: $('cameraVideo'),
+      cameraFallbackBox: $('cameraFallbackBox')
+    };
+
+    $('dateStampText').textContent = todayDateStr;
+
+    // ==========================================
+    // 4. VIEW SWITCHING & TOAST
+    // ==========================================
+    let toastTimer = null;
+    function showToast(msg) {
+      els.toastMsg.textContent = msg;
+      els.toast.classList.remove('opacity-0');
+      els.toast.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        els.toast.classList.remove('opacity-100');
+        els.toast.classList.add('opacity-0');
+      }, 2100);
+    }
+
+    let hudTimer = null;
+    function showHud(label, val) {
+      els.sliderHudLabel.textContent = label;
+      els.sliderHudVal.textContent = val;
+      els.sliderHud.classList.remove('opacity-0');
+      els.sliderHud.classList.add('opacity-100');
+      clearTimeout(hudTimer);
+      hudTimer = setTimeout(() => {
+        els.sliderHud.classList.remove('opacity-100');
+        els.sliderHud.classList.add('opacity-0');
+      }, 850);
+    }
+
+    function switchView(view) {
+      state.currentView = view;
+      els.viewHome.classList.toggle('hidden', view !== 'home');
+      els.viewHome.classList.toggle('flex', view === 'home');
+      els.viewEditor.classList.toggle('hidden', view !== 'editor');
+      els.viewEditor.classList.toggle('flex', view === 'editor');
+      els.viewCollage.classList.toggle('hidden', view !== 'collage');
+      els.viewCollage.classList.toggle('flex', view === 'collage');
+      els.themeMeta.content = view === 'home' ? '#FFF7FA' : '#0D0D10';
+      document.body.style.backgroundColor = view === 'home' ? '#FFF7FA' : '#0D0D10';
+      if (view === 'collage') renderCollageCanvas(els.collageCanvas, 900);
+    }
+
+    // ==========================================
+    // 5. HISTORY (UNDO / REDO)
+    // ==========================================
+    function pushHistory() {
+      const snap = JSON.stringify(state.params);
+      if (state.historyIndex >= 0 && state.history[state.historyIndex] === snap) return;
+      state.history = state.history.slice(0, state.historyIndex + 1);
+      state.history.push(snap);
+      if (state.history.length > 30) state.history.shift();
+      state.historyIndex = state.history.length - 1;
+      updateHistoryBtns();
+    }
+
+    function updateHistoryBtns() {
+      els.undoBtn.disabled = state.historyIndex <= 0;
+      els.redoBtn.disabled = state.historyIndex >= state.history.length - 1;
+    }
+
+    els.undoBtn.addEventListener('click', () => {
+      if (state.historyIndex > 0) {
+        state.historyIndex--;
+        state.params = JSON.parse(state.history[state.historyIndex]);
+        state.selectedLayerId = null;
+        syncEditorUI();
+        scheduleRender();
+        updateHistoryBtns();
+      }
+    });
+
+    els.redoBtn.addEventListener('click', () => {
+      if (state.historyIndex < state.history.length - 1) {
+        state.historyIndex++;
+        state.params = JSON.parse(state.history[state.historyIndex]);
+        state.selectedLayerId = null;
+        syncEditorUI();
+        scheduleRender();
+        updateHistoryBtns();
+      }
+    });
+
+    $('resetAllBtn').addEventListener('click', () => {
+      state.params = createDefaultParams();
+      state.params.presetId = 'original';
+      state.params.filterIntensity = 100;
+      state.selectedLayerId = null;
+      pushHistory();
+      syncEditorUI();
+      scheduleRender();
+      showToast('မူလအတိုင်း ပြန်ထားပြီးပါပြီ');
+    });
+
+    // ==========================================
+    // 6. CORE PHOTO ENGINE (FILTERS + BEAUTY + BLUR + BRUSH + LAYERS + FRAME)
+    // ==========================================
+    function buildTransformedSource(img, params, maxSide) {
+      const iw = img.naturalWidth || img.width;
+      const ih = img.naturalHeight || img.height;
+      const isSwapped = params.rotate === 90 || params.rotate === 270;
+      const rw = isSwapped ? ih : iw;
+      const rh = isSwapped ? iw : ih;
+
+      const scale0 = Math.min(1, maxSide / Math.max(rw, rh));
+      const tw = Math.max(1, Math.round(rw * scale0));
+      const th = Math.max(1, Math.round(rh * scale0));
+
+      const rotC = document.createElement('canvas');
+      rotC.width = tw; rotC.height = th;
+      const rCtx = rotC.getContext('2d', { willReadFrequently: true });
+      rCtx.save();
+      rCtx.translate(tw / 2, th / 2);
+      rCtx.rotate((params.rotate * Math.PI) / 180);
+      rCtx.scale(params.flipH ? -1 : 1, params.flipV ? -1 : 1);
+      const dw = isSwapped ? th : tw, dh = isSwapped ? tw : th;
+      rCtx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
+      rCtx.restore();
+
+      if (params.ratio === 'original') return rotC;
+      const [arW, arH] = params.ratio.split(':').map(Number);
+      const targetRatio = arW / arH;
+      const currRatio = tw / th;
+      let cw = tw, ch = th, cx = 0, cy = 0;
+      if (currRatio > targetRatio) {
+        cw = Math.round(th * targetRatio);
+        cx = Math.round((tw - cw) / 2);
+      } else {
+        ch = Math.round(tw / targetRatio);
+        cy = Math.round((th - ch) / 2);
+      }
+      const cropC = document.createElement('canvas');
+      cropC.width = Math.max(1, cw); cropC.height = Math.max(1, ch);
+      cropC.getContext('2d').drawImage(rotC, cx, cy, cw, ch, 0, 0, cw, ch);
+      return cropC;
+    }
+
+    function getSkinMask(r, g, b) {
+      const cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
+      const cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
+      if (cb < 72 || cb > 132 || cr < 130 || cr > 178 || r < 60 || r < g || r < b) return 0;
+      const cbS = 1 - Math.abs(cb - 102) / 32;
+      const crS = 1 - Math.abs(cr - 152) / 26;
+      return Math.max(0, Math.min(1, cbS * crS * 1.6));
+    }
+
+    function runPhotoPipeline(srcCanvas, outCanvas, params, isThumb = false) {
+      const w = srcCanvas.width;
+      const h = srcCanvas.height;
+      const preset = PRESETS.find(p => p.id === params.presetId) || PRESETS[0];
+      const fInt = params.presetId === 'original' ? 0 : (params.filterIntensity / 100);
+      const pc = preset.cfg;
+
+      const skinFair   = Math.min(100, pc.skinFair * fInt + params.skinFair);
+      const skinSmooth = isThumb ? 0 : params.skinSmooth;
+      const bloomAmt   = Math.min(100, pc.bloom * fInt + params.bloom);
+      const rosyAmt    = params.rosy;
+      const skinTone   = params.skinTone;
+      const clarityAmt = params.clarity;
+
+      const brightness = pc.brightness * fInt + params.brightness;
+      const contrast   = pc.contrast * fInt + params.contrast + clarityAmt * 0.22;
+      const saturation = pc.saturation * fInt + params.saturation;
+      const warmth     = pc.warmth * fInt + params.warmth;
+      const highlights = params.highlights;
+      const shadows    = params.shadows;
+      const sharpenAmt = isThumb ? 0 : (params.sharpen + clarityAmt * 0.26);
+      const grainAmt   = Math.min(100, pc.grain * fInt + params.grain);
+      const vignette   = params.vignette;
+      const tintR = pc.tintR * fInt, tintG = pc.tintG * fInt, tintB = pc.tintB * fInt;
+      const fadeAmt = pc.fade * fInt, bwMix = pc.bw * fInt, skyPop = pc.skyPop * fInt;
+
+      const procC = document.createElement('canvas');
+      procC.width = w; procC.height = h;
+      const pCtx = procC.getContext('2d', { willReadFrequently: true });
+      pCtx.drawImage(srcCanvas, 0, 0);
+
+      // Skin Smooth blur buffer
+      let blurData = null;
+      if (skinSmooth > 0) {
+        const bC = document.createElement('canvas');
+        bC.width = w; bC.height = h;
+        const bCtx = bC.getContext('2d', { willReadFrequently: true });
+        bCtx.filter = `blur(${Math.max(1.2, (Math.max(w, h) / 480) * (skinSmooth / 22)).toFixed(1)}px)`;
+        bCtx.drawImage(srcCanvas, 0, 0);
+        blurData = bCtx.getImageData(0, 0, w, h).data;
+      }
+
+      const imgData = pCtx.getImageData(0, 0, w, h);
+      const d = imgData.data;
+
+      const cFactor = (259 * (contrast * 2.2 + 255)) / (255 * (259 - contrast * 2.2));
+      const satFactor = 1 + saturation / 100;
+      const bOffset = brightness * 1.45;
+      const sfStr = skinFair / 100;
+      const smStr = (skinSmooth / 100) * 0.72;
+      const rosyStr = (rosyAmt / 100) * 18;
+      const stWarm = skinTone * 0.5;
+      const warmR = warmth * 0.65, warmB = -warmth * 0.65;
+      const hiF = highlights * 0.65, shF = shadows * 0.75;
+      const gScale = grainAmt * 0.45;
+
+      for (let i = 0; i < d.length; i += 4) {
+        let r = d[i], g = d[i + 1], b = d[i + 2];
+        const skin = (sfStr > 0 || smStr > 0 || rosyStr > 0 || stWarm !== 0) ? getSkinMask(r, g, b) : 0;
+
+        if (blurData && skin > 0.05) {
+          const br = blurData[i], bg = blurData[i + 1], bb = blurData[i + 2];
+          const diff = (Math.abs(r - br) + Math.abs(g - bg) + Math.abs(b - bb)) / 3;
+          const mix = skin * smStr * Math.max(0, 1 - diff / 28);
+          r += (br - r) * mix; g += (bg - g) * mix; b += (bb - b) * mix;
+        }
+        if (sfStr > 0 && skin > 0.02) {
+          const lift = skin * sfStr;
+          r += (255 - r) * (0.22 * lift);
+          g += (255 - g) * (0.21 * lift);
+          b += (255 - b) * (0.24 * lift);
+        }
+        if (rosyStr > 0 && skin > 0.05) {
+          r += skin * rosyStr; b += skin * rosyStr * 0.28;
+        }
+        if (stWarm !== 0 && skin > 0.05) {
+          r += skin * stWarm; b -= skin * stWarm * 0.7;
+        }
+        if (skyPop > 0 && b > r + 15 && b > g) {
+          const blueAmt = Math.min(1, (b - r) / 80) * (skyPop / 100);
+          b += 26 * blueAmt; g += 8 * blueAmt;
+        }
+
+        r += bOffset + warmR + tintR;
+        g += bOffset + tintG;
+        b += bOffset + warmB + tintB;
+
+        const luma = 0.299 * r + 0.587 * g + 0.114 * b;
+        if (hiF !== 0 && luma > 135) {
+          const dl = hiF * ((luma - 135) / 120);
+          r += dl; g += dl; b += dl;
+        }
+        if (shF !== 0 && luma < 120) {
+          const dl = shF * ((120 - luma) / 120);
+          r += dl; g += dl; b += dl;
+        }
+        if (contrast !== 0) {
+          r = cFactor * (r - 128) + 128;
+          g = cFactor * (g - 128) + 128;
+          b = cFactor * (b - 128) + 128;
+        }
+        if (saturation !== 0 || bwMix > 0) {
+          const gray = 0.299 * r + 0.587 * g + 0.114 * b;
+          const eSat = bwMix > 0 ? satFactor * (1 - bwMix) : satFactor;
+          r = gray + (r - gray) * eSat;
+          g = gray + (g - gray) * eSat;
+          b = gray + (b - gray) * eSat;
+        }
+        if (fadeAmt > 0) {
+          r = r * (1 - fadeAmt / 255) + fadeAmt;
+          g = g * (1 - fadeAmt / 255) + fadeAmt;
+          b = b * (1 - fadeAmt / 255) + fadeAmt;
+        }
+        if (gScale > 0) {
+          const n = (Math.random() - 0.5) * gScale;
+          r += n; g += n; b += n;
+        }
+
+        d[i] = r < 0 ? 0 : r > 255 ? 255 : r;
+        d[i + 1] = g < 0 ? 0 : g > 255 ? 255 : g;
+        d[i + 2] = b < 0 ? 0 : b > 255 ? 255 : b;
+      }
+      pCtx.putImageData(imgData, 0, 0);
+
+      // Sharpen
+      if (sharpenAmt > 6) applyFastSharpen(pCtx, w, h, Math.min(0.6, sharpenAmt / 145));
+
+      // Flash Bloom
+      if (bloomAmt > 0) {
+        const blC = document.createElement('canvas');
+        const bw = Math.max(1, Math.round(w * 0.35)), bh = Math.max(1, Math.round(h * 0.35));
+        blC.width = bw; blC.height = bh;
+        const bCtx = blC.getContext('2d');
+        bCtx.filter = `blur(${Math.max(4, Math.round(Math.max(bw, bh) * 0.025))}px) brightness(1.18) contrast(1.1)`;
+        bCtx.drawImage(procC, 0, 0, bw, bh);
+        pCtx.save();
+        pCtx.globalCompositeOperation = 'screen';
+        pCtx.globalAlpha = (bloomAmt / 100) * 0.42;
+        pCtx.drawImage(blC, 0, 0, w, h);
+        pCtx.restore();
+      }
+
+      // Bokeh / Blur Modes (skipped for thumbs)
+      if (!isThumb && params.blurMode !== 'off' && params.blurStrength > 0) {
+        applyBokehBlur(pCtx, procC, w, h, params);
+      }
+
+      // Vignette
+      if (vignette > 0) {
+        const grad = pCtx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.3, w / 2, h / 2, Math.max(w, h) * 0.72);
+        grad.addColorStop(0, 'rgba(0,0,0,0)');
+        grad.addColorStop(1, `rgba(0,0,0,${(vignette / 100) * 0.72})`);
+        pCtx.fillStyle = grad;
+        pCtx.fillRect(0, 0, w, h);
+      }
+
+      // Brush & Mosaic Strokes
+      if (!isThumb && params.strokes.length > 0) {
+        renderBrushStrokes(pCtx, procC, w, h, params.strokes);
+      }
+
+      // Text & Sticker Layers
+      if (!isThumb && params.layers.length > 0) {
+        renderOverlayLayers(pCtx, w, h, params.layers, outCanvas === els.previewCanvas);
+      }
+
+      // Frame Output
+      if (isThumb || params.frame === 'none') {
+        outCanvas.width = w; outCanvas.height = h;
+        outCanvas.getContext('2d').drawImage(procC, 0, 0);
+      } else {
+        renderFramedOutput(procC, outCanvas, params);
+      }
+    }
+
+    function applyFastSharpen(ctx, w, h, amount) {
+      const src = ctx.getImageData(0, 0, w, h);
+      const dst = ctx.createImageData(w, h);
+      const s = src.data, o = dst.data, row = w * 4;
+      for (let y = 1; y < h - 1; y++) {
+        for (let x = 1; x < w - 1; x++) {
+          const i = y * row + x * 4;
+          for (let c = 0; c < 3; c++) {
+            const avg = (s[i - 4 + c] + s[i + 4 + c] + s[i - row + c] + s[i + row + c]) * 0.25;
+            const v = s[i + c] + (s[i + c] - avg) * amount * 2.1;
+            o[i + c] = v < 0 ? 0 : v > 255 ? 255 : v;
+          }
+          o[i + 3] = 255;
+        }
+      }
+      ctx.putImageData(dst, 0, 0);
+    }
+
+    function applyBokehBlur(pCtx, procC, w, h, params) {
+      const blurPx = Math.max(2, Math.round((Math.max(w, h) / 420) * (params.blurStrength / 8)));
+      const blurC = document.createElement('canvas');
+      blurC.width = w; blurC.height = h;
+      const bCtx = blurC.getContext('2d');
+      bCtx.filter = `blur(${blurPx}px)`;
+      bCtx.drawImage(procC, 0, 0);
+
+      if (params.blurMode === 'dreamy') {
+        pCtx.save();
+        pCtx.globalCompositeOperation = 'lighten';
+        pCtx.globalAlpha = (params.blurStrength / 100) * 0.65;
+        pCtx.drawImage(blurC, 0, 0);
+        pCtx.restore();
+        return;
+      }
+
+      // Mask out sharp center from blurred canvas
+      bCtx.save();
+      bCtx.globalCompositeOperation = 'destination-out';
+      if (params.blurMode === 'radial') {
+        const cx = params.blurCenterX * w, cy = params.blurCenterY * h;
+        const rIn = Math.min(w, h) * (params.blurFocusSize / 100) * 0.65;
+        const rOut = Math.min(w, h) * (params.blurFocusSize / 100) * 1.45;
+        const g = bCtx.createRadialGradient(cx, cy, rIn, cx, cy, rOut);
+        g.addColorStop(0, 'rgba(0,0,0,1)');
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        bCtx.fillStyle = g;
+        bCtx.fillRect(0, 0, w, h);
+      } else if (params.blurMode === 'tilt') {
+        const cy = params.blurCenterY * h;
+        const band = h * (params.blurFocusSize / 100) * 0.65;
+        const g = bCtx.createLinearGradient(0, cy - band * 1.6, 0, cy + band * 1.6);
+        g.addColorStop(0, 'rgba(0,0,0,0)');
+        g.addColorStop(0.35, 'rgba(0,0,0,1)');
+        g.addColorStop(0.65, 'rgba(0,0,0,1)');
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        bCtx.fillStyle = g;
+        bCtx.fillRect(0, 0, w, h);
+      }
+      bCtx.restore();
+      pCtx.drawImage(blurC, 0, 0);
+    }
+
+    function renderBrushStrokes(pCtx, procC, w, h, strokes) {
+      const minSide = Math.min(w, h);
+      // Prebuild pixelated mosaic source only if needed
+      let mosaicCanvas = null;
+      if (strokes.some(s => s.mode === 'mosaic')) {
+        const block = Math.max(8, Math.round(minSide / 38));
+        const mw = Math.max(1, Math.round(w / block)), mh = Math.max(1, Math.round(h / block));
+        const tiny = document.createElement('canvas');
+        tiny.width = mw; tiny.height = mh;
+        tiny.getContext('2d').drawImage(procC, 0, 0, mw, mh);
+        mosaicCanvas = document.createElement('canvas');
+        mosaicCanvas.width = w; mosaicCanvas.height = h;
+        const mCtx = mosaicCanvas.getContext('2d');
+        mCtx.imageSmoothingEnabled = false;
+        mCtx.drawImage(tiny, 0, 0, w, h);
+      }
+
+      strokes.forEach((st) => {
+        if (!st.points || st.points.length < 1) return;
+        const pxSize = Math.max(4, (st.size / 100) * minSide * 0.14);
+
+        if (st.mode === 'mosaic' && mosaicCanvas) {
+          const maskC = document.createElement('canvas');
+          maskC.width = w; maskC.height = h;
+          const mCtx = maskC.getContext('2d');
+          mCtx.lineCap = 'round'; mCtx.lineJoin = 'round'; mCtx.lineWidth = pxSize;
+          mCtx.strokeStyle = '#000';
+          mCtx.beginPath();
+          st.points.forEach((pt, idx) => {
+            if (idx === 0) mCtx.moveTo(pt.x * w, pt.y * h);
+            else mCtx.lineTo(pt.x * w, pt.y * h);
+          });
+          mCtx.stroke();
+          mCtx.globalCompositeOperation = 'source-in';
+          mCtx.drawImage(mosaicCanvas, 0, 0);
+          pCtx.drawImage(maskC, 0, 0);
+        } else {
+          pCtx.save();
+          pCtx.lineCap = 'round'; pCtx.lineJoin = 'round';
+          pCtx.lineWidth = pxSize * (st.mode === 'glow' ? 0.45 : 0.75);
+          pCtx.strokeStyle = st.mode === 'glow' ? '#FFFFFF' : st.color;
+          if (st.mode === 'glow') {
+            pCtx.shadowColor = st.color;
+            pCtx.shadowBlur = pxSize * 0.9;
+          } else {
+            pCtx.globalAlpha = 0.85;
+          }
+          pCtx.beginPath();
+          st.points.forEach((pt, idx) => {
+            if (idx === 0) pCtx.moveTo(pt.x * w, pt.y * h);
+            else pCtx.lineTo(pt.x * w, pt.y * h);
+          });
+          pCtx.stroke();
+          pCtx.restore();
+        }
+      });
+    }
+
+    function renderOverlayLayers(ctx, w, h, layers, showSelectionBox) {
+      const minSide = Math.min(w, h);
+      layers.forEach((layer) => {
+        ctx.save();
+        const lx = layer.x * w, ly = layer.y * h;
+        ctx.translate(lx, ly);
+        ctx.rotate(((layer.rotate || 0) * Math.PI) / 180);
+
+        const fontSize = Math.round(minSide * 0.08 * (layer.scale || 1));
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        let boxW = fontSize * 2, boxH = fontSize * 1.3;
+
+        if (layer.type === 'sticker') {
+          const isBadge = layer.text.length > 2;
+          if (isBadge) {
+            ctx.font = `800 ${Math.round(fontSize * 0.55)}px Inter, monospace`;
+            const tw = ctx.measureText(layer.text).width;
+            boxW = tw + fontSize * 0.6; boxH = fontSize * 0.95;
+            ctx.fillStyle = layer.text.includes('REC') ? 'rgba(220,38,38,0.88)' : 'rgba(20,20,25,0.82)';
+            ctx.beginPath();
+            ctx.roundRect(-boxW / 2, -boxH / 2, boxW, boxH, boxH * 0.3);
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+            ctx.lineWidth = Math.max(1.5, fontSize * 0.04);
+            ctx.stroke();
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillText(layer.text, 0, 1);
+          } else {
+            ctx.font = `${Math.round(fontSize * 1.4)}px sans-serif`;
+            boxW = fontSize * 1.5; boxH = fontSize * 1.5;
+            ctx.fillText(layer.text, 0, 0);
+          }
+        } else if (layer.type === 'text') {
+          const st = layer.style || 'clean';
+          const fontFam = st === 'serif' ? 'Georgia, serif' : st === 'retro' ? 'monospace' : '"Noto Sans Myanmar", Inter, sans-serif';
+          ctx.font = `700 ${fontSize}px ${fontFam}`;
+          const tw = ctx.measureText(layer.text).width;
+          boxW = tw + fontSize * 0.6; boxH = fontSize * 1.35;
+
+          if (st === 'pill') {
+            ctx.fillStyle = layer.color === '#FFFFFF' ? 'rgba(255,77,141,0.9)' : layer.color;
+            ctx.beginPath();
+            ctx.roundRect(-boxW / 2, -boxH / 2, boxW, boxH, boxH / 2);
+            ctx.fill();
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillText(layer.text, 0, 1);
+          } else if (st === 'neon') {
+            ctx.shadowColor = layer.color;
+            ctx.shadowBlur = fontSize * 0.45;
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillText(layer.text, 0, 0);
+          } else if (st === 'outline') {
+            ctx.lineWidth = Math.max(3, fontSize * 0.12);
+            ctx.strokeStyle = '#000000';
+            ctx.strokeText(layer.text, 0, 0);
+            ctx.fillStyle = layer.color;
+            ctx.fillText(layer.text, 0, 0);
+          } else if (st === 'retro') {
+            ctx.shadowColor = 'rgba(255,100,0,0.85)';
+            ctx.shadowBlur = fontSize * 0.2;
+            ctx.fillStyle = '#FF9B42';
+            ctx.fillText(layer.text, 0, 0);
+          } else {
+            ctx.shadowColor = 'rgba(0,0,0,0.45)';
+            ctx.shadowBlur = fontSize * 0.18;
+            ctx.fillStyle = layer.color;
+            ctx.fillText(layer.text, 0, 0);
+          }
+        }
+
+        if (showSelectionBox && layer.id === state.selectedLayerId) {
+          ctx.strokeStyle = '#FF4D8D';
+          ctx.lineWidth = Math.max(2, minSide * 0.004);
+          ctx.setLineDash([6, 4]);
+          ctx.strokeRect(-boxW / 2 - 6, -boxH / 2 - 6, boxW + 12, boxH + 12);
+        }
+        ctx.restore();
+      });
+    }
+
+    function renderFramedOutput(photoC, outC, params) {
+      const pw = photoC.width, ph = photoC.height, minSide = Math.min(pw, ph);
+      if (params.frame === 'white' || params.frame === 'pink') {
+        const pad = Math.round(minSide * 0.055);
+        outC.width = pw + pad * 2; outC.height = ph + pad * 2;
+        const ctx = outC.getContext('2d');
+        ctx.fillStyle = params.frame === 'pink' ? '#FFE4EE' : '#FFFFFF';
+        ctx.fillRect(0, 0, outC.width, outC.height);
+        ctx.drawImage(photoC, pad, pad);
+      } else if (params.frame === 'polaroid') {
+        const pad = Math.round(minSide * 0.055), bPad = Math.round(minSide * 0.21);
+        outC.width = pw + pad * 2; outC.height = ph + pad + bPad;
+        const ctx = outC.getContext('2d');
+        ctx.fillStyle = '#FAF8F5';
+        ctx.fillRect(0, 0, outC.width, outC.height);
+        ctx.drawImage(photoC, pad, pad);
+        if (params.dateStamp) {
+          ctx.fillStyle = '#8C857B';
+          ctx.font = `600 ${Math.max(12, Math.round(minSide * 0.036))}px Inter, monospace`;
+          ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+          ctx.fillText(todayDateStr, outC.width - pad, ph + pad + bPad * 0.54);
+        }
+      } else if (params.frame === 'film') {
+        const sPad = Math.round(minSide * 0.085), tPad = Math.round(minSide * 0.06);
+        outC.width = pw + sPad * 2; outC.height = ph + tPad * 2;
+        const ctx = outC.getContext('2d');
+        ctx.fillStyle = '#111115'; ctx.fillRect(0, 0, outC.width, outC.height);
+        ctx.drawImage(photoC, sPad, tPad);
+        const hW = Math.max(4, Math.round(sPad * 0.42)), hH = Math.max(6, Math.round(hW * 1.45));
+        ctx.fillStyle = '#2A2A34';
+        for (let y = tPad; y < outC.height - tPad - hH; y += Math.round(hH * 2.2)) {
+          const lx = Math.round((sPad - hW) / 2);
+          ctx.beginPath();
+          ctx.roundRect(lx, y, hW, hH, 3);
+          ctx.roundRect(outC.width - sPad + lx, y, hW, hH, 3);
+          ctx.fill();
+        }
+        if (params.dateStamp) {
+          ctx.fillStyle = '#FF9B42';
+          ctx.font = `700 ${Math.max(11, Math.round(minSide * 0.032))}px monospace`;
+          ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
+          ctx.fillText(`'${todayDateStr.slice(2)}`, sPad + pw - Math.round(minSide * 0.03), tPad + ph - Math.round(minSide * 0.025));
+        }
+      } else if (params.frame === 'blur') {
+        const size = Math.max(pw, ph);
+        const oW = size, oH = Math.round(size * (ph > pw ? 1.15 : 1));
+        outC.width = oW; outC.height = oH;
+        const ctx = outC.getContext('2d');
+        ctx.save();
+        ctx.filter = `blur(${Math.max(16, Math.round(size * 0.035))}px) brightness(0.76)`;
+        const bs = Math.max(oW / pw, oH / ph) * 1.12;
+        ctx.drawImage(photoC, (oW - pw * bs) / 2, (oH - ph * bs) / 2, pw * bs, ph * bs);
+        ctx.restore();
+        const fs = Math.min((oW * 0.86) / pw, (oH * 0.86) / ph);
+        const fw = Math.round(pw * fs), fh = Math.round(ph * fs);
+        ctx.save();
+        ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = Math.round(size * 0.035);
+        ctx.drawImage(photoC, Math.round((oW - fw) / 2), Math.round((oH - fh) / 2), fw, fh);
+        ctx.restore();
+      }
+    }
+
+    // ==========================================
+    // 7. PREVIEW RENDER & THUMBNAILS
+    // ==========================================
+    function scheduleRender() {
+      if (!state.originalImage || state.renderQueued) return;
+      state.renderQueued = true;
+      requestAnimationFrame(() => {
+        state.renderQueued = false;
+        const src = buildTransformedSource(state.originalImage, state.params, 900);
+        els.originalCanvas.width = src.width;
+        els.originalCanvas.height = src.height;
+        els.originalCanvas.getContext('2d').drawImage(src, 0, 0);
+        runPhotoPipeline(src, els.previewCanvas, state.params, false);
+        updateSplitVisuals();
+      });
+    }
+
+    function generateFilterThumbnails() {
+      if (!state.originalImage) return;
+      const thumbSrc = buildTransformedSource(state.originalImage, { ratio: '1:1', rotate: 0, flipH: false, flipV: false }, 96);
+      PRESETS.forEach((p) => {
+        const c = $(`thumb-${p.id}`);
+        if (!c) return;
+        const tp = createDefaultParams();
+        tp.presetId = p.id; tp.filterIntensity = 90; tp.frame = 'none';
+        runPhotoPipeline(thumbSrc, c, tp, true);
+      });
+    }
+
+    // ==========================================
+    // 8. EDITOR UI SYNC & DOCK CONTROLLERS
+    // ==========================================
+    function syncEditorUI() {
+      // Tabs
+      ['filters', 'beauty', 'adjust', 'blur', 'text', 'stickers', 'brush', 'crop'].forEach((t) => {
+        $(`panel-${t}`).classList.toggle('hidden', state.activeTab !== t);
+      });
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        const act = btn.dataset.tab === state.activeTab;
+        btn.classList.toggle('text-[#FF4D8D]', act);
+        btn.classList.toggle('bg-[#FF4D8D]/10', act);
+        btn.classList.toggle('text-zinc-400', !act);
+      });
+
+      // Stage Mode Hint
+      if (state.activeTab === 'blur' && state.params.blurMode === 'radial') {
+        els.stageModeHint.textContent = 'ပုံပေါ်နှိပ်ပြီး Focus နေရာ ရွေးနိုင်ပါသည်';
+        els.stageModeHint.classList.remove('hidden');
+      } else if (state.activeTab === 'brush') {
+        els.stageModeHint.textContent = 'ပုံပေါ်တွင် လက်ဖြင့်ဆွဲ၍ ဝါး/ပန်းချီဆွဲနိုင်ပါသည်';
+        els.stageModeHint.classList.remove('hidden');
+      } else {
+        els.stageModeHint.classList.add('hidden');
+      }
+
+      // Delete layer button
+      els.deleteLayerBtn.classList.toggle('hidden', !state.selectedLayerId);
+
+      // Render Filter Strip
+      const fStrip = $('filterThumbStrip');
+      if (fStrip.childElementCount === 0) {
+        PRESETS.forEach((p) => {
+          const btn = document.createElement('button');
+          btn.dataset.pid = p.id;
+          btn.className = 'filter-card shrink-0 flex flex-col items-center gap-1';
+          btn.innerHTML = `
+            <div class="w-14 h-14 rounded-xl overflow-hidden bg-studio-card border-2 border-transparent transition">
+              <canvas id="thumb-${p.id}" width="96" height="96" class="w-full h-full object-cover block"></canvas>
+            </div>
+            <span class="text-[10px] font-medium max-w-[60px] truncate text-zinc-400">${p.name}</span>
+          `;
+          btn.addEventListener('click', () => {
+            state.params.presetId = p.id;
+            if (p.id !== 'original' && state.params.filterIntensity === 0) state.params.filterIntensity = 85;
+            pushHistory(); syncEditorUI(); scheduleRender();
+          });
+          fStrip.appendChild(btn);
+        });
+      }
+      fStrip.querySelectorAll('.filter-card').forEach((card) => {
+        const act = card.dataset.pid === state.params.presetId;
+        card.firstElementChild.classList.toggle('border-[#FF4D8D]', act);
+        card.firstElementChild.classList.toggle('border-transparent', !act);
+        card.lastElementChild.classList.toggle('text-[#FF4D8D]', act);
+        card.lastElementChild.classList.toggle('text-zinc-400', !act);
+      });
+
+      // Beauty Tools
+      renderSimpleToolRow($('beautyToolsRow'), BEAUTY_TOOLS, state.activeBeautyKey, (k) => {
+        state.activeBeautyKey = k; syncEditorUI();
+      });
+
+      // Adjust Tools
+      renderSimpleToolRow($('adjustToolsRow'), ADJUST_TOOLS, state.activeAdjustKey, (k) => {
+        state.activeAdjustKey = k; syncEditorUI();
+      });
+
+      // Blur Modes
+      const bRow = $('blurModeRow');
+      bRow.innerHTML = '';
+      BLUR_MODES.forEach((m) => {
+        const act = state.params.blurMode === m.id;
+        const b = document.createElement('button');
+        b.className = `shrink-0 px-3 py-1.5 rounded-xl text-xs font-medium border transition ${act ? 'bg-[#FF4D8D]/15 border-[#FF4D8D] text-white' : 'bg-studio-card border-studio-border text-zinc-400'}`;
+        b.textContent = m.label;
+        b.onclick = () => { state.params.blurMode = m.id; pushHistory(); syncEditorUI(); scheduleRender(); };
+        bRow.appendChild(b);
+      });
+      $('blurFocusSliderWrap').classList.toggle('hidden', state.params.blurMode === 'off' || state.params.blurMode === 'dreamy');
+      $('blurFocusSlider').value = state.params.blurFocusSize;
+
+      // Text Styles & Colors
+      const tsRow = $('textStylesRow');
+      tsRow.innerHTML = '';
+      TEXT_STYLES.forEach((s) => {
+        const act = state.activeTextStyle === s.id;
+        const b = document.createElement('button');
+        b.className = `shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-medium border ${act ? 'bg-[#FF4D8D]/20 border-[#FF4D8D] text-white' : 'bg-studio-card border-studio-border text-zinc-400'}`;
+        b.textContent = s.label;
+        b.onclick = () => {
+          state.activeTextStyle = s.id;
+          const sel = state.params.layers.find(l => l.id === state.selectedLayerId && l.type === 'text');
+          if (sel) { sel.style = s.id; pushHistory(); scheduleRender(); }
+          syncEditorUI();
+        };
+        tsRow.appendChild(b);
+      });
+      renderColorSwatches($('textColorsRow'), state.activeTextColor, (c) => {
+        state.activeTextColor = c;
+        const sel = state.params.layers.find(l => l.id === state.selectedLayerId && l.type === 'text');
+        if (sel) { sel.color = c; pushHistory(); scheduleRender(); }
+        syncEditorUI();
+      });
+
+      // Stickers Row
+      const stRow = $('stickerGridRow');
+      if (stRow.childElementCount === 0) {
+        STICKER_ITEMS.forEach((item) => {
+          const b = document.createElement('button');
+          b.className = 'shrink-0 h-10 min-w-[40px] px-2.5 rounded-xl bg-studio-card hover:bg-zinc-800 border border-studio-border text-sm font-bold text-white flex items-center justify-center active:scale-90 transition';
+          b.textContent = item;
+          b.onclick = () => {
+            const id = 'st_' + Date.now();
+            state.params.layers.push({ id, type: 'sticker', text: item, x: 0.5, y: 0.45, scale: 1, rotate: 0 });
+            state.selectedLayerId = id;
+            pushHistory(); syncEditorUI(); scheduleRender();
+          };
+          stRow.appendChild(b);
+        });
+      }
+      const selLayer = state.params.layers.find(l => l.id === state.selectedLayerId);
+      $('layerTransformRow').classList.toggle('hidden', !selLayer);
+      $('layerTransformRow').classList.toggle('flex', !!selLayer);
+      if (selLayer) $('layerRotateSlider').value = selLayer.rotate || 0;
+
+      // Brush Modes & Colors
+      const bmRow = $('brushModesRow');
+      bmRow.innerHTML = '';
+      BRUSH_MODES.forEach((m) => {
+        const act = state.activeBrushMode === m.id;
+        const b = document.createElement('button');
+        b.className = `shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-medium border ${act ? 'bg-[#FF4D8D]/20 border-[#FF4D8D] text-white' : 'bg-studio-card border-studio-border text-zinc-400'}`;
+        b.textContent = m.label;
+        b.onclick = () => { state.activeBrushMode = m.id; syncEditorUI(); };
+        bmRow.appendChild(b);
+      });
+      renderColorSwatches($('brushColorsRow'), state.activeBrushColor, (c) => {
+        state.activeBrushColor = c; syncEditorUI();
+      });
+
+      // Crop Ratios & Frames
+      document.querySelectorAll('.ratio-btn').forEach((b) => {
+        const act = b.dataset.ratio === state.params.ratio;
+        b.className = `ratio-btn shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-medium border ${act ? 'bg-[#FF4D8D]/20 border-[#FF4D8D] text-white' : 'bg-studio-card border-studio-border text-zinc-400'}`;
+      });
+      const frRow = $('frameOptionsRow');
+      frRow.innerHTML = '';
+      FRAME_OPTIONS.forEach((f) => {
+        const act = state.params.frame === f.id;
+        const b = document.createElement('button');
+        b.className = `shrink-0 px-3 py-1 rounded-lg text-[11px] font-medium border ${act ? 'bg-[#FF4D8D]/20 border-[#FF4D8D] text-white' : 'bg-studio-card border-studio-border text-zinc-400'}`;
+        b.textContent = f.label;
+        b.onclick = () => { state.params.frame = f.id; pushHistory(); syncEditorUI(); scheduleRender(); };
+        frRow.appendChild(b);
+      });
+      const showDate = state.params.frame === 'polaroid' || state.params.frame === 'film';
+      $('dateStampToggleWrap').classList.toggle('hidden', !showDate);
+      $('dateStampToggleWrap').classList.toggle('flex', showDate);
+      $('dateStampToggleBtn').classList.toggle('bg-[#FF4D8D]', state.params.dateStamp);
+      $('dateStampToggleBtn').classList.toggle('bg-zinc-700', !state.params.dateStamp);
+      $('dateStampKnob').classList.toggle('translate-x-4', state.params.dateStamp);
+
+      syncMasterSlider();
+    }
+
+    function renderSimpleToolRow(container, tools, activeKey, onSelect) {
+      container.innerHTML = '';
+      tools.forEach((t) => {
+        const act = t.key === activeKey;
+        const mod = state.params[t.key] !== t.def;
+        const b = document.createElement('button');
+        b.className = `shrink-0 min-w-[68px] py-2 px-2.5 rounded-xl border text-[11px] font-medium relative transition ${act ? 'bg-[#FF4D8D]/15 border-[#FF4D8D] text-white' : 'bg-studio-card border-studio-border text-zinc-400'}`;
+        b.innerHTML = `${mod ? '<span class="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-[#FF4D8D]"></span>' : ''}${t.label}`;
+        b.onclick = () => onSelect(t.key);
+        container.appendChild(b);
+      });
+    }
+
+    function renderColorSwatches(container, activeColor, onPick) {
+      container.innerHTML = '';
+      COLOR_SWATCHES.forEach((c) => {
+        const b = document.createElement('button');
+        b.className = `shrink-0 w-6 h-6 rounded-full border-2 transition ${activeColor === c ? 'border-[#FF4D8D] scale-110' : 'border-white/20'}`;
+        b.style.backgroundColor = c;
+        b.onclick = () => onPick(c);
+        container.appendChild(b);
+      });
+    }
+
+    function syncMasterSlider() {
+      const tab = state.activeTab;
+      if (tab === 'crop') {
+        els.sliderDockBar.classList.add('hidden');
+        return;
+      }
+      els.sliderDockBar.classList.remove('hidden');
+      els.resetActiveSliderBtn.classList.add('hidden');
+
+      if (tab === 'filters') {
+        const p = PRESETS.find(x => x.id === state.params.presetId) || PRESETS[0];
+        els.activeSliderLabel.textContent = `${p.name} ပြင်းအား`;
+        els.masterSlider.min = 0; els.masterSlider.max = 100; els.masterSlider.value = state.params.filterIntensity;
+        els.activeSliderVal.textContent = `${state.params.filterIntensity}%`;
+      } else if (tab === 'beauty') {
+        const t = BEAUTY_TOOLS.find(x => x.key === state.activeBeautyKey);
+        const v = state.params[t.key];
+        els.activeSliderLabel.textContent = t.label;
+        els.masterSlider.min = t.min; els.masterSlider.max = t.max; els.masterSlider.value = v;
+        els.activeSliderVal.textContent = v > 0 ? `+${v}` : `${v}`;
+        els.resetActiveSliderBtn.classList.toggle('hidden', v === t.def);
+      } else if (tab === 'adjust') {
+        const t = ADJUST_TOOLS.find(x => x.key === state.activeAdjustKey);
+        const v = state.params[t.key];
+        els.activeSliderLabel.textContent = t.label;
+        els.masterSlider.min = t.min; els.masterSlider.max = t.max; els.masterSlider.value = v;
+        els.activeSliderVal.textContent = v > 0 ? `+${v}` : `${v}`;
+        els.resetActiveSliderBtn.classList.toggle('hidden', v === t.def);
+      } else if (tab === 'blur') {
+        els.activeSliderLabel.textContent = 'နောက်ခံဝါး ပြင်းအား';
+        els.masterSlider.min = 0; els.masterSlider.max = 100; els.masterSlider.value = state.params.blurStrength;
+        els.activeSliderVal.textContent = `${state.params.blurStrength}%`;
+      } else if (tab === 'brush') {
+        els.activeSliderLabel.textContent = 'စုတ်တံအရွယ်အစား';
+        els.masterSlider.min = 8; els.masterSlider.max = 80; els.masterSlider.value = state.activeBrushSize;
+        els.activeSliderVal.textContent = `${state.activeBrushSize}`;
+      } else if (tab === 'text' || tab === 'stickers') {
+        const sel = state.params.layers.find(l => l.id === state.selectedLayerId);
+        const sc = sel ? Math.round((sel.scale || 1) * 100) : 100;
+        els.activeSliderLabel.textContent = sel ? 'အရွယ်အစား (Size)' : 'ပုံပေါ်ရှိ စာ/စတစ်ကာကို နှိပ်ရွေးပါ';
+        els.masterSlider.min = 40; els.masterSlider.max = 240; els.masterSlider.value = sc;
+        els.activeSliderVal.textContent = `${sc}%`;
+      }
+    }
+
+    // Master Slider Input
+    els.masterSlider.addEventListener('input', (e) => {
+      const v = Number(e.target.value);
+      const tab = state.activeTab;
+      if (tab === 'filters') {
+        state.params.filterIntensity = v; els.activeSliderVal.textContent = `${v}%`; showHud(els.activeSliderLabel.textContent, `${v}%`);
+      } else if (tab === 'beauty') {
+        state.params[state.activeBeautyKey] = v; els.activeSliderVal.textContent = v > 0 ? `+${v}` : `${v}`; showHud(els.activeSliderLabel.textContent, els.activeSliderVal.textContent);
+      } else if (tab === 'adjust') {
+        state.params[state.activeAdjustKey] = v; els.activeSliderVal.textContent = v > 0 ? `+${v}` : `${v}`; showHud(els.activeSliderLabel.textContent, els.activeSliderVal.textContent);
+      } else if (tab === 'blur') {
+        state.params.blurStrength = v; els.activeSliderVal.textContent = `${v}%`; showHud('Blur', `${v}%`);
+      } else if (tab === 'brush') {
+        state.activeBrushSize = v; els.activeSliderVal.textContent = `${v}`; showHud('Brush', `${v}`);
+        return;
+      } else if (tab === 'text' || tab === 'stickers') {
+        const sel = state.params.layers.find(l => l.id === state.selectedLayerId);
+        if (sel) { sel.scale = v / 100; els.activeSliderVal.textContent = `${v}%`; }
+      }
+      scheduleRender();
+    });
+    els.masterSlider.addEventListener('change', () => { pushHistory(); syncEditorUI(); });
+
+    els.resetActiveSliderBtn.addEventListener('click', () => {
+      if (state.activeTab === 'beauty') state.params[state.activeBeautyKey] = 0;
+      if (state.activeTab === 'adjust') state.params[state.activeAdjustKey] = 0;
+      pushHistory(); syncEditorUI(); scheduleRender();
+    });
+
+    // Tab clicks
+    document.querySelectorAll('.nav-tab').forEach((b) => {
+      b.addEventListener('click', () => { state.activeTab = b.dataset.tab; syncEditorUI(); });
+    });
+
+    // Blur focus size
+    $('blurFocusSlider').addEventListener('input', (e) => {
+      state.params.blurFocusSize = Number(e.target.value); scheduleRender();
+    });
+    $('blurFocusSlider').addEventListener('change', pushHistory);
+
+    // Add Text Layer
+    $('addTextLayerBtn').addEventListener('click', () => {
+      const txt = $('textLayerInput').value.trim();
+      if (!txt) { showToast('စာသားအရင်ရိုက်ထည့်ပါ'); return; }
+      const id = 'tx_' + Date.now();
+      state.params.layers.push({ id, type: 'text', text: txt, style: state.activeTextStyle, color: state.activeTextColor, x: 0.5, y: 0.5, scale: 1, rotate: 0 });
+      state.selectedLayerId = id;
+      $('textLayerInput').value = '';
+      pushHistory(); syncEditorUI(); scheduleRender();
+    });
+
+    // Layer Rotate & Delete
+    $('layerRotateSlider').addEventListener('input', (e) => {
+      const sel = state.params.layers.find(l => l.id === state.selectedLayerId);
+      if (sel) { sel.rotate = Number(e.target.value); scheduleRender(); }
+    });
+    $('layerRotateSlider').addEventListener('change', pushHistory);
+    els.deleteLayerBtn.addEventListener('click', () => {
+      state.params.layers = state.params.layers.filter(l => l.id !== state.selectedLayerId);
+      state.selectedLayerId = null;
+      pushHistory(); syncEditorUI(); scheduleRender();
+    });
+
+    // Brush Undo / Clear
+    $('undoStrokeBtn').addEventListener('click', () => {
+      state.params.strokes.pop(); pushHistory(); scheduleRender();
+    });
+    $('clearStrokesBtn').addEventListener('click', () => {
+      state.params.strokes = []; pushHistory(); scheduleRender();
+    });
+
+    // Crop & Frame buttons
+    document.querySelectorAll('.ratio-btn').forEach((b) => {
+      b.onclick = () => { state.params.ratio = b.dataset.ratio; pushHistory(); syncEditorUI(); scheduleRender(); };
+    });
+    $('rotate90Btn').onclick = () => { state.params.rotate = (state.params.rotate + 90) % 360; pushHistory(); scheduleRender(); };
+    $('flipHBtn').onclick = () => { state.params.flipH = !state.params.flipH; pushHistory(); scheduleRender(); };
+    $('flipVBtn').onclick = () => { state.params.flipV = !state.params.flipV; pushHistory(); scheduleRender(); };
+    $('dateStampToggleBtn').onclick = () => { state.params.dateStamp = !state.params.dateStamp; pushHistory(); syncEditorUI(); scheduleRender(); };
+
+    // ==========================================
+    // 9. DIRECT CANVAS INTERACTION (DRAG LAYERS, DRAW BRUSH, TAP FOCUS)
+    // ==========================================
+    let pointerMode = null; // 'brush' | 'layer'
+    let activeStroke = null;
+    let dragLayer = null;
+
+    function getNormCoords(e) {
+      const rect = els.previewCanvas.getBoundingClientRect();
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      const cy = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: Math.max(0, Math.min(1, (cx - rect.left) / rect.width)),
+        y: Math.max(0, Math.min(1, (cy - rect.top) / rect.height))
+      };
+    }
+
+    function onCanvasDown(e) {
+      if (!state.originalImage || state.isSplitMode) return;
+      const pt = getNormCoords(e);
+
+      // 1. Brush drawing
+      if (state.activeTab === 'brush') {
+        pointerMode = 'brush';
+        activeStroke = { mode: state.activeBrushMode, size: state.activeBrushSize, color: state.activeBrushColor, points: [pt] };
+        state.params.strokes.push(activeStroke);
+        scheduleRender();
+        return;
+      }
+
+      // 2. Radial / Tilt Blur Focus tap
+      if (state.activeTab === 'blur' && (state.params.blurMode === 'radial' || state.params.blurMode === 'tilt')) {
+        state.params.blurCenterX = pt.x;
+        state.params.blurCenterY = pt.y;
+        pushHistory();
+        scheduleRender();
+        return;
+      }
+
+      // 3. Select / Drag Text or Sticker Layer
+      if (state.params.layers.length > 0) {
+        let hit = null;
+        for (let i = state.params.layers.length - 1; i >= 0; i--) {
+          const l = state.params.layers[i];
+          if (Math.hypot(l.x - pt.x, l.y - pt.y) < 0.14) { hit = l; break; }
+        }
+        if (hit) {
+          state.selectedLayerId = hit.id;
+          dragLayer = hit;
+          pointerMode = 'layer';
+          syncEditorUI();
+          scheduleRender();
+        } else if (state.selectedLayerId) {
+          state.selectedLayerId = null;
+          syncEditorUI();
+          scheduleRender();
+        }
+      }
+    }
+
+    function onCanvasMove(e) {
+      if (!pointerMode) return;
+      e.preventDefault();
+      const pt = getNormCoords(e);
+      if (pointerMode === 'brush' && activeStroke) {
+        activeStroke.points.push(pt);
+        scheduleRender();
+      } else if (pointerMode === 'layer' && dragLayer) {
+        dragLayer.x = pt.x;
+        dragLayer.y = pt.y;
+        scheduleRender();
+      }
+    }
+
+    function onCanvasUp() {
+      if (pointerMode) {
+        pointerMode = null; activeStroke = null; dragLayer = null;
+        pushHistory();
+      }
+    }
+
+    els.previewCanvas.addEventListener('mousedown', onCanvasDown);
+    els.previewCanvas.addEventListener('touchstart', onCanvasDown, { passive: false });
+    window.addEventListener('mousemove', onCanvasMove);
+    window.addEventListener('touchmove', onCanvasMove, { passive: false });
+    window.addEventListener('mouseup', onCanvasUp);
+    window.addEventListener('touchend', onCanvasUp);
+
+    // ==========================================
+    // 10. BEFORE/AFTER & SPLIT SCREEN
+    // ==========================================
+    function updateSplitVisuals() {
+      if (state.isSplitMode) {
+        els.beforeOverlay.classList.remove('hidden');
+        els.splitDivider.classList.remove('hidden');
+        els.beforeOverlay.style.clipPath = `inset(0 ${100 - state.splitPos}% 0 0)`;
+        els.splitDivider.style.left = `${state.splitPos}%`;
+        $('splitToggleBtn').classList.add('border-[#FF4D8D]', 'text-[#FF4D8D]');
+      } else {
+        els.beforeOverlay.classList.add('hidden');
+        els.splitDivider.classList.add('hidden');
+        els.beforeOverlay.style.clipPath = 'none';
+        $('splitToggleBtn').classList.remove('border-[#FF4D8D]', 'text-[#FF4D8D]');
+      }
+    }
+    $('splitToggleBtn').onclick = () => { state.isSplitMode = !state.isSplitMode; updateSplitVisuals(); };
+
+    const holdBtn = $('holdCompareBtn');
+    const startHold = (e) => { e.preventDefault(); if (state.isSplitMode) return; els.beforeOverlay.classList.remove('hidden'); els.beforeOverlay.style.clipPath = 'none'; els.beforeBadge.classList.remove('hidden'); };
+    const endHold = () => { if (state.isSplitMode) return; els.beforeOverlay.classList.add('hidden'); els.beforeBadge.classList.add('hidden'); };
+    ['mousedown', 'touchstart'].forEach(ev => holdBtn.addEventListener(ev, startHold, { passive: false }));
+    ['mouseup', 'mouseleave', 'touchend', 'touchcancel'].forEach(ev => holdBtn.addEventListener(ev, endHold));
+
+    let draggingSplit = false;
+    const moveSplit = (cx) => {
+      const r = els.canvasContainer.getBoundingClientRect();
+      if (r.width > 0) { state.splitPos = Math.max(2, Math.min(98, ((cx - r.left) / r.width) * 100)); updateSplitVisuals(); }
+    };
+    els.splitDivider.addEventListener('mousedown', (e) => { draggingSplit = true; e.preventDefault(); });
+    els.splitDivider.addEventListener('touchstart', (e) => { draggingSplit = true; e.preventDefault(); }, { passive: false });
+    window.addEventListener('mousemove', (e) => { if (draggingSplit) moveSplit(e.clientX); });
+    window.addEventListener('touchmove', (e) => { if (draggingSplit && e.touches[0]) moveSplit(e.touches[0].clientX); }, { passive: false });
+    window.addEventListener('mouseup', () => { draggingSplit = false; });
+    window.addEventListener('touchend', () => { draggingSplit = false; });
+
+    // ==========================================
+    // 11. HOME LAUNCH, DEMO PHOTO & UPLOAD FLOW
+    // ==========================================
+    function openEditorWithImage(img, tab = 'filters', presetId = 'flash-glow') {
+      state.originalImage = img;
+      state.params = createDefaultParams();
+      state.params.presetId = presetId;
+      state.activeTab = tab;
+      state.selectedLayerId = null;
+      state.isSplitMode = false;
+      state.history = [];
+      state.historyIndex = -1;
+      pushHistory();
+      switchView('editor');
+      syncEditorUI();
+      generateFilterThumbnails();
+      scheduleRender();
+    }
+
+    function triggerPhotoPicker(tab, presetId = 'flash-glow') {
+      state.pendingAction = { tab, presetId };
+      els.globalFileInput.click();
+    }
+
+    els.globalFileInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        openEditorWithImage(img, state.pendingAction.tab, state.pendingAction.presetId);
+      };
+      img.src = url;
+      e.target.value = '';
+    });
+
+    // Home Bento & Feature Grid Clicks
+    document.querySelectorAll('[data-home-action]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const act = btn.dataset.homeAction;
+        if (act === 'collage') { switchView('collage'); return; }
+        if (act === 'edit' || act === 'filters') triggerPhotoPicker('filters', 'original');
+        else if (act === 'flash-glow') triggerPhotoPicker('filters', 'flash-glow');
+        else if (act === 'beauty') triggerPhotoPicker('beauty', 'flash-glow');
+        else triggerPhotoPicker(act, 'flash-glow');
+      });
+    });
+
+    document.querySelectorAll('[data-home-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => triggerPhotoPicker('filters', btn.dataset.homePreset));
+    });
+
+    $('navCollageBtn').onclick = () => switchView('collage');
+    $('navQuickEditBtn').onclick = () => triggerPhotoPicker('filters', 'flash-glow');
+    $('editorBackHomeBtn').onclick = () => switchView('home');
+    $('collageBackBtn').onclick = () => switchView('home');
+
+    // Synthetic Portrait/Flower Demo Photo
+    function generateDemoPhoto() {
+      const c = document.createElement('canvas');
+      c.width = 900; c.height = 1200;
+      const ctx = c.getContext('2d');
+      const sky = ctx.createLinearGradient(0, 0, 0, 520);
+      sky.addColorStop(0, '#5CB8FF'); sky.addColorStop(1, '#BCE3FF');
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, 900, 520);
+
+      ctx.fillStyle = '#6D8AA6';
+      ctx.beginPath(); ctx.moveTo(0, 440); ctx.quadraticCurveTo(220, 360, 460, 420); ctx.quadraticCurveTo(700, 350, 900, 410); ctx.lineTo(900, 540); ctx.lineTo(0, 540); ctx.fill();
+
+      const field = ctx.createLinearGradient(0, 460, 0, 1200);
+      field.addColorStop(0, '#F5C400'); field.addColorStop(0.55, '#D4A017'); field.addColorStop(1, '#3B5E2B');
+      ctx.fillStyle = field; ctx.fillRect(0, 460, 900, 740);
+      for (let i = 0; i < 200; i++) {
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(255,230,80,0.8)' : 'rgba(255,190,15,0.65)';
+        ctx.beginPath(); ctx.arc(Math.random() * 900, 470 + Math.random() * 720, 4 + Math.random() * 10, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Subject
+      ctx.fillStyle = '#18151A'; ctx.beginPath(); ctx.ellipse(450, 460, 155, 220, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#D5A088'; ctx.fillRect(408, 520, 84, 110); ctx.beginPath(); ctx.ellipse(450, 665, 165, 85, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#191920'; ctx.beginPath(); ctx.moveTo(285, 650); ctx.quadraticCurveTo(450, 620, 615, 650); ctx.lineTo(660, 1200); ctx.lineTo(240, 1200); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(240,210,235,0.55)';
+      for (let i = 0; i < 55; i++) { ctx.beginPath(); ctx.arc(280 + Math.random() * 340, 670 + Math.random() * 510, 4 + Math.random() * 3, 0, Math.PI * 2); ctx.fill(); }
+
+      const fg = ctx.createRadialGradient(430, 390, 20, 450, 420, 145);
+      fg.addColorStop(0, '#E6B49D'); fg.addColorStop(1, '#C48A72');
+      ctx.fillStyle = fg; ctx.beginPath(); ctx.ellipse(450, 425, 112, 138, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#221A1D'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.arc(405, 420, 18, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
+      ctx.beginPath(); ctx.arc(495, 420, 18, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
+      ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(450, 476, 32, 0.1 * Math.PI, 0.9 * Math.PI); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#151218'; ctx.beginPath(); ctx.moveTo(335, 390); ctx.quadraticCurveTo(380, 270, 465, 285); ctx.quadraticCurveTo(545, 295, 565, 400); ctx.quadraticCurveTo(525, 325, 450, 325); ctx.quadraticCurveTo(385, 330, 335, 390); ctx.fill();
+
+      const img = new Image();
+      img.onload = () => openEditorWithImage(img, 'filters', 'flash-glow');
+      img.src = c.toDataURL('image/jpeg', 0.92);
+    }
+    $('homeDemoBtn').onclick = generateDemoPhoto;
+
+    // ==========================================
+    // 12. LIVE CAMERA MODAL (WITH FALLBACK)
+    // ==========================================
+    async function startCamera() {
+      els.cameraModal.classList.remove('hidden');
+      els.cameraModal.classList.add('flex');
+      els.cameraFallbackBox.classList.add('hidden');
+      stopCameraStream();
+      try {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('No camera API');
+        state.camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: state.camFacing }, audio: false });
+        els.cameraVideo.srcObject = state.camStream;
+      } catch (_) {
+        els.cameraFallbackBox.classList.remove('hidden');
+      }
+    }
+
+    function stopCameraStream() {
+      if (state.camStream) {
+        state.camStream.getTracks().forEach(t => t.stop());
+        state.camStream = null;
+      }
+    }
+
+    $('navCameraBtn').onclick = startCamera;
+    $('closeCameraBtn').onclick = () => { stopCameraStream(); els.cameraModal.classList.add('hidden'); els.cameraModal.classList.remove('flex'); };
+    $('camFlipBtn').onclick = () => { state.camFacing = state.camFacing === 'user' ? 'environment' : 'user'; startCamera(); };
+    $('camGlowToggleBtn').onclick = () => {
+      state.camGlowOn = !state.camGlowOn;
+      $('camGlowToggleBtn').textContent = state.camGlowOn ? '✨ Flash Glow: ON' : 'Flash Glow: OFF';
+      els.cameraVideo.classList.toggle('cam-flash-glow', state.camGlowOn);
+    };
+    $('camShutterBtn').onclick = () => {
+      if (!state.camStream) return;
+      const v = els.cameraVideo;
+      const c = document.createElement('canvas');
+      c.width = v.videoWidth || 720; c.height = v.videoHeight || 960;
+      c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+      stopCameraStream();
+      els.cameraModal.classList.add('hidden'); els.cameraModal.classList.remove('flex');
+      const img = new Image();
+      img.onload = () => openEditorWithImage(img, 'filters', state.camGlowOn ? 'flash-glow' : 'original');
+      img.src = c.toDataURL('image/jpeg', 0.94);
+    };
+    $('openNativeCamBtn').onclick = () => els.nativeCameraInput.click();
+    els.nativeCameraInput.addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      els.cameraModal.classList.add('hidden'); els.cameraModal.classList.remove('flex');
+      const url = URL.createObjectURL(f);
+      const img = new Image();
+      img.onload = () => { URL.revokeObjectURL(url); openEditorWithImage(img, 'filters', 'flash-glow'); };
+      img.src = url;
+      e.target.value = '';
+    });
+
+    // ==========================================
+    // 13. DEDICATED COLLAGE MAKER (ပုံဆက်)
+    // ==========================================
+    function getCollageSlotRects(layout, size, gap) {
+      const g = gap;
+      if (layout === '2v') {
+        const w = (size - g * 3) / 2, h = size - g * 2;
+        return [{ x: g, y: g, w, h }, { x: g * 2 + w, y: g, w, h }];
+      }
+      if (layout === '2h') {
+        const w = size - g * 2, h = (size - g * 3) / 2;
+        return [{ x: g, y: g, w, h }, { x: g, y: g * 2 + h, w, h }];
+      }
+      if (layout === '3g') {
+        const w = (size - g * 3) / 2, h1 = size - g * 2, h2 = (size - g * 3) / 2;
+        return [{ x: g, y: g, w, h: h1 }, { x: g * 2 + w, y: g, w, h: h2 }, { x: g * 2 + w, y: g * 2 + h2, w, h: h2 }];
+      }
+      const w = (size - g * 3) / 2, h = (size - g * 3) / 2;
+      return [{ x: g, y: g, w, h }, { x: g * 2 + w, y: g, w, h }, { x: g, y: g * 2 + h, w, h }, { x: g * 2 + w, y: g * 2 + h, w, h }];
+    }
+
+    function renderCollageCanvas(canvas, size, isExport = false) {
+      canvas.width = size; canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      const scale = size / 900;
+      const gap = Math.round(state.collageGap * scale);
+      const rad = Math.round(state.collageRadius * scale);
+
+      ctx.fillStyle = state.collageBg;
+      ctx.fillRect(0, 0, size, size);
+
+      const rects = getCollageSlotRects(state.collageLayout, size, gap);
+      rects.forEach((r, idx) => {
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(r.x, r.y, r.w, r.h, rad);
+        ctx.clip();
+
+        const img = state.collageImages[idx];
+        if (img) {
+          const s = Math.max(r.w / img.width, r.h / img.height);
+          const dw = img.width * s, dh = img.height * s;
+          ctx.drawImage(img, r.x + (r.w - dw) / 2, r.y + (r.h - dh) / 2, dw, dh);
+        } else {
+          ctx.fillStyle = '#252530';
+          ctx.fillRect(r.x, r.y, r.w, r.h);
+          if (!isExport) {
+            ctx.fillStyle = '#A1A1AA';
+            ctx.font = `600 ${Math.round(28 * scale)}px "Noto Sans Myanmar", sans-serif`;
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText(`+ ပုံ ${idx + 1}`, r.x + r.w / 2, r.y + r.h / 2);
+          }
+        }
+        ctx.restore();
+      });
+    }
+
+    els.collageCanvas.addEventListener('click', (e) => {
+      const rect = els.collageCanvas.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 900;
+      const y = ((e.clientY - rect.top) / rect.height) * 900;
+      const slots = getCollageSlotRects(state.collageLayout, 900, state.collageGap);
+      const hitIdx = slots.findIndex(r => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h);
+      if (hitIdx >= 0) {
+        state.activeCollageSlot = hitIdx;
+        els.collageSlotInput.click();
+      }
+    });
+
+    els.collageSlotInput.addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const url = URL.createObjectURL(f);
+      const img = new Image();
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        state.collageImages[state.activeCollageSlot] = img;
+        renderCollageCanvas(els.collageCanvas, 900);
+      };
+      img.src = url;
+      e.target.value = '';
+    });
+
+    function syncCollageUI() {
+      document.querySelectorAll('.clayout-btn').forEach((b) => {
+        const act = b.dataset.clayout === state.collageLayout;
+        b.className = `clayout-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold border ${act ? 'bg-[#FF4D8D]/20 border-[#FF4D8D] text-white' : 'bg-studio-card border-studio-border text-zinc-400'}`;
+      });
+      const sw = $('collageBgSwatches');
+      sw.innerHTML = '';
+      COLLAGE_BG_COLORS.forEach((c) => {
+        const b = document.createElement('button');
+        b.className = `w-6 h-6 rounded-full border-2 ${state.collageBg === c ? 'border-[#FF4D8D] scale-110' : 'border-zinc-600'}`;
+        b.style.backgroundColor = c;
+        b.onclick = () => { state.collageBg = c; syncCollageUI(); renderCollageCanvas(els.collageCanvas, 900); };
+        sw.appendChild(b);
+      });
+    }
+
+    document.querySelectorAll('.clayout-btn').forEach((b) => {
+      b.onclick = () => { state.collageLayout = b.dataset.clayout; syncCollageUI(); renderCollageCanvas(els.collageCanvas, 900); };
+    });
+    $('collageGapSlider').oninput = (e) => { state.collageGap = Number(e.target.value); $('cGapVal').textContent = state.collageGap; renderCollageCanvas(els.collageCanvas, 900); };
+    $('collageRadSlider').oninput = (e) => { state.collageRadius = Number(e.target.value); $('cRadVal').textContent = state.collageRadius; renderCollageCanvas(els.collageCanvas, 900); };
+
+    $('collageToEditorBtn').onclick = () => {
+      const c = document.createElement('canvas');
+      renderCollageCanvas(c, 1600, true);
+      const img = new Image();
+      img.onload = () => openEditorWithImage(img, 'filters', 'flash-glow');
+      img.src = c.toDataURL('image/jpeg', 0.94);
+    };
+
+    // ==========================================
+    // 14. PWA-SAFE HD SAVE MODAL (EDITOR & COLLAGE)
+    // ==========================================
+    function openExportModal(source) {
+      state.exportSource = source;
+      els.exportOverlay.classList.remove('hidden');
+      els.exportOverlay.classList.add('flex');
+
+      setTimeout(() => {
+        try {
+          const outFull = document.createElement('canvas');
+          if (source === 'collage') {
+            renderCollageCanvas(outFull, 1800, true);
+          } else {
+            const prevSel = state.selectedLayerId;
+            state.selectedLayerId = null;
+            const srcFull = buildTransformedSource(state.originalImage, state.params, 2400);
+            runPhotoPipeline(srcFull, outFull, state.params, false);
+            state.selectedLayerId = prevSel;
+          }
+
+          const mime = state.exportFormat === 'png' ? 'image/png' : 'image/jpeg';
+          const ext = state.exportFormat === 'png' ? 'png' : 'jpg';
+          state.exportFilename = `FlashGlow_${Date.now()}.${ext}`;
+
+          outFull.toBlob((blob) => {
+            if (state.exportUrl) URL.revokeObjectURL(state.exportUrl);
+            if (blob) {
+              state.exportBlob = blob;
+              state.exportUrl = URL.createObjectURL(blob);
+              els.exportPreviewImg.src = state.exportUrl;
+              els.directDownloadLink.href = state.exportUrl;
+            } else {
+              const du = outFull.toDataURL(mime, 0.94);
+              state.exportBlob = null;
+              els.exportPreviewImg.src = du;
+              els.directDownloadLink.href = du;
+            }
+            els.directDownloadLink.download = state.exportFilename;
+            els.exportDimBadge.textContent = `${outFull.width} × ${outFull.height} • ${ext.toUpperCase()}`;
+
+            let canShare = false;
+            if (state.exportBlob && navigator.share && navigator.canShare) {
+              try {
+                canShare = navigator.canShare({ files: [new File([state.exportBlob], state.exportFilename, { type: mime })] });
+              } catch (_) {}
+            }
+            els.nativeShareBtn.classList.toggle('hidden', !canShare);
+
+            els.exportOverlay.classList.add('hidden'); els.exportOverlay.classList.remove('flex');
+            els.saveModal.classList.remove('hidden'); els.saveModal.classList.add('flex');
+          }, mime, 0.94);
+        } catch (err) {
+          els.exportOverlay.classList.add('hidden'); els.exportOverlay.classList.remove('flex');
+          showToast('HD ပုံထုတ်ရာတွင် အမှားအယွင်းရှိနေပါသည်');
+        }
+      }, 45);
+    }
+
+    $('editorSaveBtn').onclick = () => openExportModal('editor');
+    $('collageSaveBtn').onclick = () => openExportModal('collage');
+    $('closeSaveModalBtn').onclick = () => { els.saveModal.classList.add('hidden'); els.saveModal.classList.remove('flex'); };
+    els.saveModal.addEventListener('click', (e) => { if (e.target === els.saveModal) { els.saveModal.classList.add('hidden'); els.saveModal.classList.remove('flex'); } });
+
+    function setFmt(f) {
+      if (state.exportFormat === f) return;
+      state.exportFormat = f;
+      els.fmtJpgBtn.className = f === 'jpeg' ? 'px-2.5 py-1 rounded-md bg-[#FF4D8D] text-white font-semibold' : 'px-2.5 py-1 rounded-md text-zinc-400 font-medium';
+      els.fmtPngBtn.className = f === 'png' ? 'px-2.5 py-1 rounded-md bg-[#FF4D8D] text-white font-semibold' : 'px-2.5 py-1 rounded-md text-zinc-400 font-medium';
+      openExportModal(state.exportSource);
+    }
+    els.fmtJpgBtn.onclick = () => setFmt('jpeg');
+    els.fmtPngBtn.onclick = () => setFmt('png');
+
+    els.nativeShareBtn.onclick = async () => {
+      if (!state.exportBlob) return;
+      const mime = state.exportFormat === 'png' ? 'image/png' : 'image/jpeg';
+      try {
+        await navigator.share({ files: [new File([state.exportBlob], state.exportFilename, { type: mime })], title: 'FlashGlow Studio' });
+        showToast('ပုံသိမ်းဆည်းမှု ပြီးမြောက်ပါပြီ');
+      } catch (err) {
+        if (err && err.name !== 'AbortError') showToast('ပုံပေါ်ဖိထားပြီး Save to Photos ကို နှိပ်ပါ');
+      }
+    };
+
+    // Init Collage UI & Start on Home Dashboard
+    syncCollageUI();
+    switchView('home');
+  </script>
+</body>
+</html>
