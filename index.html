@@ -7,8 +7,8 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="FlashGlow" />
-  <meta name="theme-color" content="#F7F4FB" id="themeColorMeta" />
-  <title>FlashGlow ✨ — iOS 27 Liquid Glass Studio</title>
+  <meta name="theme-color" content="#090A0F" />
+  <title>FlashGlow — Photo & Beauty Studio</title>
 
   <!-- Dynamic PNG App Icon Links (Populated on Boot via Canvas) -->
   <link id="dynamicFavicon" rel="icon" type="image/png" href="" />
@@ -39,82 +39,71 @@
       margin: 0; padding: 0; width: 100%; height: 100%;
       font-family: 'Noto Sans Myanmar', 'Inter', -apple-system, sans-serif;
       overscroll-behavior: none; overflow: hidden;
-      background: #09090d;
+      background: #090A0F;
+      color: #FFFFFF;
     }
 
     /* Safe Area Utilities */
     .safe-top { padding-top: max(0.75rem, env(safe-area-inset-top)); }
-    .safe-bottom { padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
+    .safe-bottom { padding-bottom: max(0.65rem, env(safe-area-inset-bottom)); }
     .floating-nav-pos { bottom: max(14px, env(safe-area-inset-bottom)); }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     /* =====================================================================
-       iOS 27 LIQUID GLASS DESIGN SYSTEM
+       DARK OBSIDIAN GLASS DESIGN SYSTEM
     ===================================================================== */
-    .ios27-mesh-bg {
+    .obsidian-bg {
       background:
-        radial-gradient(circle at 12% 14%, rgba(255, 182, 213, 0.52) 0%, transparent 45%),
-        radial-gradient(circle at 88% 18%, rgba(162, 210, 255, 0.50) 0%, transparent 48%),
-        radial-gradient(circle at 50% 88%, rgba(224, 195, 252, 0.42) 0%, transparent 55%),
-        linear-gradient(160deg, #FCF8FF 0%, #F5F7FC 52%, #FFF5FA 100%);
+        radial-gradient(circle at 15% 12%, rgba(255, 94, 142, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 86% 20%, rgba(99, 140, 255, 0.15) 0%, transparent 48%),
+        radial-gradient(circle at 50% 92%, rgba(155, 108, 255, 0.12) 0%, transparent 50%),
+        #090A0F;
     }
 
-    .glass-light {
-      background: rgba(255, 255, 255, 0.60);
-      backdrop-filter: blur(26px) saturate(185%);
-      -webkit-backdrop-filter: blur(26px) saturate(185%);
-      border: 1px solid rgba(255, 255, 255, 0.88);
+    .glass-card {
+      background: rgba(255, 255, 255, 0.055);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
       box-shadow:
-        0 10px 30px -10px rgba(31, 38, 135, 0.10),
-        inset 0 1px 1px rgba(255, 255, 255, 0.95);
+        0 14px 36px -12px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.16);
     }
 
-    .glass-pill-nav {
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(32px) saturate(200%);
-      -webkit-backdrop-filter: blur(32px) saturate(200%);
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      box-shadow:
-        0 16px 40px -8px rgba(24, 24, 38, 0.16),
-        inset 0 1.5px 1px rgba(255, 255, 255, 1);
-    }
-
-    .glass-dark-pill {
-      background: rgba(22, 22, 30, 0.62);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0.5px rgba(255, 255, 255, 0.22);
-    }
-
-    .editor-dock-surface {
-      background: rgba(13, 13, 18, 0.96);
+    .glass-pill {
+      background: rgba(22, 23, 32, 0.72);
       backdrop-filter: blur(28px) saturate(180%);
       -webkit-backdrop-filter: blur(28px) saturate(180%);
-      border-top: 1px solid rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 12px 32px -6px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.2);
     }
 
-    .glass-icon-tile {
-      box-shadow: 0 10px 20px -6px rgba(255, 94, 142, 0.28), inset 0 1.5px 1px rgba(255, 255, 255, 0.65);
+    .glass-drawer {
+      background: rgba(14, 15, 21, 0.88);
+      backdrop-filter: blur(30px) saturate(180%);
+      -webkit-backdrop-filter: blur(30px) saturate(180%);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    /* Precision Liquid Glass Range Slider */
-    input[type="range"].ios-slider {
+    /* Slim Rose-Pink Precision Slider */
+    input[type="range"].studio-slider {
       -webkit-appearance: none; appearance: none;
-      width: 100%; height: 3.5px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.22); outline: none; cursor: pointer;
+      width: 100%; height: 3px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2); outline: none; cursor: pointer;
     }
-    input[type="range"].ios-slider::-webkit-slider-thumb {
+    input[type="range"].studio-slider::-webkit-slider-thumb {
       -webkit-appearance: none; appearance: none;
-      width: 20px; height: 20px; border-radius: 50%;
-      background: #FFFFFF;
-      border: 2px solid #FF5E8E;
-      box-shadow: 0 2px 10px rgba(255, 94, 142, 0.55);
+      width: 16px; height: 16px; border-radius: 50%;
+      background: #FF6B9A;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 0 10px rgba(255, 107, 154, 0.65);
       transition: transform 0.12s ease;
     }
-    input[type="range"].ios-slider::-webkit-slider-thumb:active { transform: scale(1.18); }
+    input[type="range"].studio-slider::-webkit-slider-thumb:active { transform: scale(1.2); }
 
     /* Allow iOS PWA Long-Press Save to Photos */
     .allow-save-img {
@@ -125,7 +114,7 @@
     }
 
     @keyframes shutterFlashAnim {
-      0% { opacity: 0.92; }
+      0% { opacity: 0.9; }
       100% { opacity: 0; }
     }
     .shutter-flash-active { animation: shutterFlashAnim 220ms ease-out forwards; }
@@ -139,273 +128,305 @@
   <input type="file" id="collageSlotInput" accept="image/*" class="hidden" />
 
   <!-- =========================================================================
-       VIEW 1: iOS 27 LIQUID GLASS HOME DASHBOARD
+       VIEW 1: DARK OBSIDIAN GLASS HOME DASHBOARD
   ========================================================================== -->
-  <div id="view-home" class="h-[100dvh] w-full ios27-mesh-bg text-zinc-900 flex flex-col lg:max-w-[540px] lg:mx-auto lg:shadow-2xl relative overflow-hidden">
+  <div id="view-home" class="h-[100dvh] w-full obsidian-bg text-white flex flex-col lg:max-w-[480px] lg:mx-auto lg:border-x lg:border-white/10 relative overflow-hidden">
 
     <!-- Top Header -->
     <header class="shrink-0 px-4 pb-3 safe-top flex items-center justify-between z-20">
-      <div class="flex items-center gap-2.5">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#FF5E8E] via-[#FF85A9] to-[#8EC5FC] flex items-center justify-center text-white shadow-lg shadow-pink-400/30 border border-white/60">
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z"/>
+      <div class="flex items-center gap-3">
+        <!-- Glossy Dark-Glass Camera-Sparkle SVG App Icon -->
+        <div class="w-11 h-11 rounded-[14px] glass-card flex items-center justify-center relative overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-br from-[#FF5E8E]/30 via-transparent to-[#60A5FA]/30"></div>
+          <svg class="w-6 h-6 text-white relative z-10" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 12.75a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/>
+            <path fill="#FF6B9A" stroke="none" d="M19 3l.7 1.8L21.5 5.5l-1.8.7L19 8l-.7-1.8-1.8-.7 1.8-.7L19 3z"/>
           </svg>
         </div>
         <div>
-          <h1 class="text-base font-extrabold tracking-tight text-zinc-900 leading-tight">FlashGlow <span class="text-[#FF5E8E]">✨</span></h1>
-          <p class="text-[11px] font-medium text-zinc-500 leading-tight" data-i18n="appSubtitle">iOS 27 Liquid Glass Studio</p>
+          <h1 class="text-[19px] font-extrabold tracking-tight text-white leading-tight">FlashGlow</h1>
+          <p class="text-[11px] font-medium text-white/50 leading-tight" data-i18n="appSubtitle">Photo & Beauty Studio</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <button id="openLangModalBtn" class="glass-light px-3 py-1.5 rounded-full text-xs font-bold text-zinc-800 flex items-center gap-1.5 active:scale-95 transition">
-          <span>🌐</span>
-          <span id="currentLangBadge">မြန်မာ</span>
-        </button>
-        <button id="headerNewEditBtn" class="w-9 h-9 rounded-full bg-gradient-to-tr from-[#FF5E8E] to-[#FF7A59] text-white flex items-center justify-center shadow-md shadow-pink-500/30 active:scale-95 transition" title="New Edit">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
-          </svg>
-        </button>
-      </div>
+      <!-- Compact Dark Frosted Glass Language Selector Pill -->
+      <button id="openLangModalBtn" class="glass-pill px-3 py-1.5 rounded-full text-xs font-semibold text-white/90 flex items-center gap-1.5 active:scale-95 transition">
+        <svg class="w-3.5 h-3.5 text-white/70" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418"/>
+        </svg>
+        <span id="currentLangBadge">မြန်မာ</span>
+        <svg class="w-3 h-3 text-white/50" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+        </svg>
+      </button>
     </header>
 
-    <!-- Scrollable Dashboard Body -->
-    <main class="flex-1 overflow-y-auto no-scrollbar px-4 pt-1 pb-28 space-y-5">
+    <!-- Scrollable Bento Dashboard Body -->
+    <main class="flex-1 overflow-y-auto no-scrollbar px-4 pt-1 pb-28 space-y-3.5">
 
-      <!-- HERO ACTION CARDS -->
-      <section class="grid grid-cols-2 gap-3">
-        <button data-home-action="edit" class="relative overflow-hidden rounded-[28px] p-4 h-36 text-left bg-gradient-to-br from-[#FF5E8E]/92 via-[#FF739E]/92 to-[#FFA0BE]/92 text-white border border-white/60 shadow-xl shadow-pink-500/20 active:scale-[0.97] transition flex flex-col justify-between">
-          <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-white/25 blur-xl"></div>
-          <div class="w-11 h-11 rounded-2xl bg-white/25 backdrop-blur-md border border-white/40 flex items-center justify-center">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>
-            </svg>
-          </div>
-          <div>
-            <div class="text-base font-bold leading-snug" data-i18n="heroEditTitle">ဓာတ်ပုံပြင်ရန်</div>
-            <div class="text-[11px] text-white/90 font-medium" data-i18n="heroEditSub">True HD & Flash Glow</div>
-          </div>
-        </button>
-
-        <button data-home-action="camera" class="relative overflow-hidden rounded-[28px] p-4 h-36 text-left bg-gradient-to-br from-[#5B8DEF]/92 via-[#7C6FF6]/92 to-[#B07CF7]/92 text-white border border-white/60 shadow-xl shadow-indigo-500/20 active:scale-[0.97] transition flex flex-col justify-between">
-          <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-white/25 blur-xl"></div>
-          <div class="w-11 h-11 rounded-2xl bg-white/25 backdrop-blur-md border border-white/40 flex items-center justify-center">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z"/>
-              <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z"/>
-            </svg>
-          </div>
-          <div>
-            <div class="text-base font-bold leading-snug" data-i18n="heroCamTitle">ကင်မရာ</div>
-            <div class="text-[11px] text-white/90 font-medium" data-i18n="heroCamSub">Live Flash Filter</div>
-          </div>
-        </button>
-      </section>
-
-      <!-- QUICK FEATURE ICONS GRID -->
-      <section class="glass-light rounded-[28px] p-4">
-        <div class="grid grid-cols-5 gap-2">
-          <button data-home-action="flash" class="flex flex-col items-center gap-1.5 active:scale-95 transition">
-            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#FF5E8E] to-[#FF8BB0] text-white flex items-center justify-center glass-icon-tile">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
-            </div>
-            <span class="text-[10px] font-semibold text-zinc-800 truncate max-w-full" data-i18n="featFlash">Flash</span>
-          </button>
-
-          <button data-home-action="beautify" class="flex flex-col items-center gap-1.5 active:scale-95 transition">
-            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#FF7A59] to-[#FFB07C] text-white flex items-center justify-center glass-icon-tile">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.182 15.182a4.5 4.5 0 01-6.364 0M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            </div>
-            <span class="text-[10px] font-semibold text-zinc-800 truncate max-w-full" data-i18n="featBeauty">အလှပြင်</span>
-          </button>
-
-          <button data-home-action="bokeh" class="flex flex-col items-center gap-1.5 active:scale-95 transition">
-            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#38BDF8] to-[#60A5FA] text-white flex items-center justify-center glass-icon-tile">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>
-            </div>
-            <span class="text-[10px] font-semibold text-zinc-800 truncate max-w-full" data-i18n="featBokeh">နောက်ခံဝါး</span>
-          </button>
-
-          <button data-home-action="batch" class="flex flex-col items-center gap-1.5 active:scale-95 transition">
-            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#8B5CF6] to-[#A78BFA] text-white flex items-center justify-center glass-icon-tile">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0l4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0l-5.571 3-5.571-3"/></svg>
-            </div>
-            <span class="text-[10px] font-semibold text-zinc-800 truncate max-w-full" data-i18n="featBatch">အများပြင်</span>
-          </button>
-
-          <button data-home-action="collage" class="flex flex-col items-center gap-1.5 active:scale-95 transition">
-            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#6366F1] to-[#818CF8] text-white flex items-center justify-center glass-icon-tile">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/></svg>
-            </div>
-            <span class="text-[10px] font-semibold text-zinc-800 truncate max-w-full" data-i18n="featCollage">ပုံဆက်</span>
-          </button>
+      <!-- a) FULL-WIDTH FROSTED DARK GLASS HERO CARD: EDIT PHOTO -->
+      <button data-home-action="edit" class="w-full glass-card rounded-[26px] px-5 py-5 flex items-center justify-between text-left relative overflow-hidden active:scale-[0.98] transition group">
+        <div class="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-[#FF5E8E]/20 blur-2xl pointer-events-none"></div>
+        <div class="relative z-10 pr-3">
+          <div class="text-[20px] font-extrabold text-white tracking-tight leading-snug" data-i18n="heroEditTitle">ဓာတ်ပုံပြင်ရန်</div>
+          <div class="text-xs text-white/55 font-medium mt-0.5" data-i18n="heroEditSub">HD Retouch & Flash Glow Filters</div>
         </div>
+        <!-- Luminous Rose-Pink Circular Photo-Plus SVG Icon Button -->
+        <div class="relative z-10 w-13 h-13 p-3.5 rounded-full bg-gradient-to-br from-[#FF6B9A] to-[#FF477E] text-white shadow-[0_0_24px_rgba(255,94,142,0.55)] border border-white/30 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/>
+          </svg>
+        </div>
+      </button>
+
+      <!-- b) TWO SIDE-BY-SIDE COMPACT DARK FROSTED GLASS CARDS -->
+      <section class="grid grid-cols-2 gap-3">
+        <!-- Flash Camera -->
+        <button data-home-action="camera" class="glass-card rounded-[24px] p-4 h-[116px] flex flex-col justify-between text-left relative overflow-hidden active:scale-[0.97] transition">
+          <div class="absolute right-2 top-2 w-14 h-14 rounded-full bg-sky-400/15 blur-xl pointer-events-none"></div>
+          <div class="flex justify-end">
+            <div class="w-10 h-10 rounded-xl bg-sky-400/15 border border-sky-300/25 text-sky-300 flex items-center justify-center shadow-[0_0_16px_rgba(56,189,248,0.28)]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 12.75a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/>
+              </svg>
+            </div>
+          </div>
+          <div>
+            <div class="text-[15px] font-bold text-white leading-tight" data-i18n="heroCamTitle">ကင်မရာ</div>
+            <div class="text-[11px] text-white/50 font-medium mt-0.5" data-i18n="heroCamSub">Live Filters</div>
+          </div>
+        </button>
+
+        <!-- Collage -->
+        <button data-home-action="collage" class="glass-card rounded-[24px] p-4 h-[116px] flex flex-col justify-between text-left relative overflow-hidden active:scale-[0.97] transition">
+          <div class="absolute right-2 top-2 w-14 h-14 rounded-full bg-violet-400/15 blur-xl pointer-events-none"></div>
+          <div class="flex justify-end">
+            <div class="w-10 h-10 rounded-xl bg-violet-400/15 border border-violet-300/25 text-violet-300 flex items-center justify-center shadow-[0_0_16px_rgba(167,139,250,0.28)]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/>
+              </svg>
+            </div>
+          </div>
+          <div>
+            <div class="text-[15px] font-bold text-white leading-tight" data-i18n="featCollage">ပုံဆက်</div>
+            <div class="text-[11px] text-white/50 font-medium mt-0.5" data-i18n="collageSub">2–4 Photos</div>
+          </div>
+        </button>
       </section>
 
-      <!-- HISTORY SECTION -->
-      <section class="space-y-2.5">
-        <div class="flex items-center justify-between px-1">
-          <h2 class="text-sm font-bold text-zinc-900 flex items-center gap-1.5">
-            <span>🕒</span>
+      <!-- c) SINGLE ROW OF 4 COMPACT DARK-GLASS SQUIRCLE QUICK-TOOL ICON CARDS -->
+      <section class="grid grid-cols-4 gap-2.5">
+        <button data-home-action="beautify" class="glass-card rounded-[20px] py-3 px-1 flex flex-col items-center gap-2 active:scale-95 transition">
+          <div class="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-400/25 text-rose-300 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.182 15.182a4.5 4.5 0 01-6.364 0M21 12a9 9 0 11-18 0 9 9 0 0118 0zM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75zm-.375 0h.008v.015h-.008V9.75zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75zm-.375 0h.008v.015h-.008V9.75z"/>
+            </svg>
+          </div>
+          <span class="text-[11px] font-semibold text-white/85 truncate max-w-full" data-i18n="featBeauty">အလှပြင်</span>
+        </button>
+
+        <button data-home-action="bokeh" class="glass-card rounded-[20px] py-3 px-1 flex flex-col items-center gap-2 active:scale-95 transition">
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-400/25 text-cyan-300 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="12" cy="12" r="8.5" stroke-dasharray="3 3"/>
+            </svg>
+          </div>
+          <span class="text-[11px] font-semibold text-white/85 truncate max-w-full" data-i18n="featBokeh">နောက်ခံဝါး</span>
+        </button>
+
+        <button data-home-action="batch" class="glass-card rounded-[20px] py-3 px-1 flex flex-col items-center gap-2 active:scale-95 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/25 text-amber-300 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0l4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0l-5.571 3-5.571-3"/>
+            </svg>
+          </div>
+          <span class="text-[11px] font-semibold text-white/85 truncate max-w-full" data-i18n="featBatch">အများပြင်</span>
+        </button>
+
+        <button data-home-action="presets" class="glass-card rounded-[20px] py-3 px-1 flex flex-col items-center gap-2 active:scale-95 transition">
+          <div class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-400/25 text-indigo-300 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75"/>
+            </svg>
+          </div>
+          <span class="text-[11px] font-semibold text-white/85 truncate max-w-full" data-i18n="dockPresets">Presets</span>
+        </button>
+      </section>
+
+      <!-- d) RECENT HISTORY SECTION -->
+      <section class="pt-1 space-y-2.5">
+        <div class="flex items-center justify-between px-0.5">
+          <h2 class="text-sm font-bold text-white flex items-center gap-2">
+            <svg class="w-4 h-4 text-white/60" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
             <span data-i18n="historyTitle">ပြင်ဆင်ထားသော မှတ်တမ်း</span>
           </h2>
-          <button id="clearHistoryBtn" class="hidden text-[11px] font-semibold text-zinc-500 hover:text-[#FF5E8E] transition" data-i18n="clearAll">အားလုံးရှင်း</button>
+          <button id="clearHistoryBtn" class="hidden text-xs font-semibold text-white/45 hover:text-[#FF6B9A] transition" data-i18n="clearAll">အားလုံးရှင်း</button>
         </div>
 
-        <div id="historyEmptyState" class="glass-light rounded-[24px] p-6 text-center space-y-2">
-          <div class="w-12 h-12 mx-auto rounded-2xl bg-pink-100/80 text-[#FF5E8E] flex items-center justify-center text-xl">✨</div>
-          <p class="text-xs font-semibold text-zinc-700" data-i18n="historyEmpty">မှတ်တမ်း မရှိသေးပါ</p>
-          <p class="text-[11px] text-zinc-500" data-i18n="historyEmptySub">ဓာတ်ပုံပြင်ဆင် သို့မဟုတ် ကင်မရာဖြင့်ရိုက်ယူပါက ဤနေရာတွင် အလိုအလျောက် သိမ်းပေးပါမည်။</p>
-          <button id="tryDemoBtn" class="mt-1 px-4 py-1.5 rounded-full bg-white/85 border border-pink-200 text-[11px] font-bold text-[#FF5E8E] shadow-sm active:scale-95 transition" data-i18n="tryDemo">နမူနာပုံဖြင့် စမ်းသပ်ရန်</button>
+        <div id="historyEmptyState" class="glass-card rounded-[22px] p-6 text-center space-y-2.5">
+          <div class="w-11 h-11 mx-auto rounded-2xl bg-white/5 border border-white/10 text-[#FF6B9A] flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5z"/>
+            </svg>
+          </div>
+          <p class="text-xs font-semibold text-white/80" data-i18n="historyEmpty">မှတ်တမ်း မရှိသေးပါ</p>
+          <p class="text-[11px] text-white/45 max-w-[260px] mx-auto" data-i18n="historyEmptySub">ဓာတ်ပုံပြင်ဆင် သို့မဟုတ် ကင်မရာဖြင့်ရိုက်ယူပါက ဤနေရာတွင် အလိုအလျောက် သိမ်းပေးပါမည်။</p>
+          <button id="tryDemoBtn" class="mt-1 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold text-[#FF6B9A] active:scale-95 transition" data-i18n="tryDemo">နမူနာပုံဖြင့် စမ်းသပ်ရန်</button>
         </div>
 
         <div id="historyGrid" class="hidden grid-cols-3 gap-2.5"></div>
       </section>
     </main>
 
-    <!-- FLOATING iOS 27 LIQUID GLASS PILL BOTTOM TAB BAR -->
-    <nav class="fixed floating-nav-pos left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[440px] glass-pill-nav rounded-full p-1.5 grid grid-cols-4 gap-1 z-30">
+    <!-- e) FLOATING DARK FROSTED GLASS PILL BOTTOM TAB BAR -->
+    <nav class="fixed floating-nav-pos left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[420px] glass-pill rounded-full p-1.5 grid grid-cols-4 gap-1 z-30">
       <button data-nav="home" class="pill-nav-btn flex flex-col items-center justify-center py-2 rounded-full transition">
-        <svg class="w-5 h-5 mb-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M11.47 3.84a.75.75 0 011.06 0l8.69 8.69a.75.75 0 101.06-1.06l-8.689-8.69a2.25 2.25 0 00-3.182 0l-8.69 8.69a.75.75 0 001.061 1.06l8.69-8.69z"/><path d="M12 5.432l8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 01-.75-.75v-4.5a.75.75 0 00-.75-.75h-3a.75.75 0 00-.75.75V21a.75.75 0 01-.75.75H5.625a1.875 1.875 0 01-1.875-1.875v-6.198a2.29 2.29 0 00.091-.086L12 5.43z"/></svg>
-        <span class="text-[10px] font-bold" data-i18n="navHome">ပင်မ</span>
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/>
+        </svg>
+        <span class="text-[10px] font-semibold" data-i18n="navHome">ပင်မ</span>
       </button>
       <button data-nav="camera" class="pill-nav-btn flex flex-col items-center justify-center py-2 rounded-full transition">
-        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z"/><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z"/></svg>
-        <span class="text-[10px] font-bold" data-i18n="navCamera">ကင်မရာ</span>
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 12.75a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/>
+        </svg>
+        <span class="text-[10px] font-semibold" data-i18n="navCamera">ကင်မရာ</span>
       </button>
       <button data-nav="batch" class="pill-nav-btn flex flex-col items-center justify-center py-2 rounded-full transition">
-        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0l4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0l-5.571 3-5.571-3"/></svg>
-        <span class="text-[10px] font-bold" data-i18n="navBatch">အများပြင်</span>
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0l4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0l-5.571 3-5.571-3"/>
+        </svg>
+        <span class="text-[10px] font-semibold" data-i18n="navBatch">အများပြင်</span>
       </button>
       <button data-nav="collage" class="pill-nav-btn flex flex-col items-center justify-center py-2 rounded-full transition">
-        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/></svg>
-        <span class="text-[10px] font-bold" data-i18n="navCollage">ပုံဆက်</span>
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/>
+        </svg>
+        <span class="text-[10px] font-semibold" data-i18n="navCollage">ပုံဆက်</span>
       </button>
     </nav>
   </div>
 
   <!-- =========================================================================
-       VIEW 2: ULTRA-CLEAN UNCLUTTERED STUDIO PHOTO EDITOR
-       (Flex Column: Stage takes ~82% cleanly above the 1-row dock, ZERO overlap!)
+       VIEW 2: COMPACT UNCLUTTERED DARK EDITOR UI (78%+ PHOTO VISIBILITY)
   ========================================================================== -->
-  <div id="view-editor" class="hidden fixed inset-0 w-full h-[100dvh] bg-[#09090d] text-white flex-col overflow-hidden">
+  <div id="view-editor" class="hidden fixed inset-0 w-full h-[100dvh] bg-[#090A0F] text-white flex-col overflow-hidden">
 
-    <!-- MINIMAL FLOATING TOP BAR -->
+    <!-- SLIM FLOATING DARK GLASS TOP BAR -->
     <header class="fixed top-0 left-0 right-0 z-30 px-3 pt-2 safe-top pointer-events-none">
-      <div class="max-w-[680px] mx-auto flex items-center justify-between gap-2 pointer-events-auto">
+      <div class="max-w-[640px] mx-auto glass-pill rounded-full px-2 py-1.5 flex items-center justify-between gap-2 pointer-events-auto">
         <!-- Left: Back + Undo/Redo -->
-        <div class="flex items-center gap-1.5">
-          <button id="editorBackBtn" class="w-9 h-9 rounded-full glass-dark-pill flex items-center justify-center active:scale-90 transition">
+        <div class="flex items-center gap-1">
+          <button id="editorBackBtn" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/15 flex items-center justify-center active:scale-90 transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
           </button>
-          <div class="glass-dark-pill rounded-full p-0.5 flex items-center">
-            <button id="undoBtn" disabled class="w-8 h-8 rounded-full flex items-center justify-center disabled:opacity-30 active:bg-white/15 transition">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3"/></svg>
-            </button>
-            <button id="redoBtn" disabled class="w-8 h-8 rounded-full flex items-center justify-center disabled:opacity-30 active:bg-white/15 transition">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 15l6-6m0 0l-6-6m6 6H9a6 6 0 000 12h3"/></svg>
-            </button>
-          </div>
-        </div>
-
-        <!-- Center: 2-Segment Liquid Glass Mode Pill (Flash ✨ | Studio) -->
-        <div class="glass-dark-pill rounded-full p-1 flex items-center text-[11px] font-bold">
-          <button id="modeFlashBtn" class="px-3 py-1 rounded-full bg-white text-zinc-900 shadow-sm transition">Flash ✨</button>
-          <button id="modeStudioBtn" class="px-3 py-1 rounded-full text-white/80 hover:text-white transition">Studio</button>
-        </div>
-
-        <!-- Right: Hold-to-Compare Eye + High-Contrast Save HD -->
-        <div class="flex items-center gap-1.5">
-          <button id="holdBeforeBtn" class="w-9 h-9 rounded-full glass-dark-pill active:bg-[#FF5E8E] flex items-center justify-center transition" title="Hold to Compare">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <button id="undoBtn" disabled class="w-8 h-8 rounded-full flex items-center justify-center disabled:opacity-25 active:bg-white/15 transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3"/></svg>
           </button>
-          <button id="editorSaveHdBtn" class="px-4 h-9 rounded-full bg-white text-zinc-950 text-xs font-extrabold shadow-lg active:scale-95 transition" data-i18n="btnSaveHd">Save HD</button>
+          <button id="redoBtn" disabled class="w-8 h-8 rounded-full flex items-center justify-center disabled:opacity-25 active:bg-white/15 transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 15l6-6m0 0l-6-6m6 6H9a6 6 0 000 12h3"/></svg>
+          </button>
         </div>
+
+        <!-- Center: Hold-to-Compare Eye SVG -->
+        <button id="holdBeforeBtn" class="w-8 h-8 rounded-full bg-white/10 active:bg-[#FF6B9A] flex items-center justify-center transition" title="Hold to Compare">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        </button>
+
+        <!-- Right: Crisp White Pill Save HD -->
+        <button id="editorSaveHdBtn" class="px-4 h-8 rounded-full bg-white text-zinc-950 text-xs font-extrabold shadow-md active:scale-95 transition" data-i18n="btnSaveHd">Save HD</button>
       </div>
     </header>
 
-    <!-- CLEAN ZERO-CLUTTER PHOTO STAGE (Flex-1: Automatically resizes cleanly above dock/drawer!) -->
-    <div id="editorViewport" class="flex-1 min-h-0 w-full relative flex items-center justify-center overflow-hidden touch-none bg-[#09090d]">
+    <!-- EDGE-TO-EDGE FULL-SCREEN PHOTO STAGE -->
+    <div id="editorViewport" class="flex-1 min-h-0 w-full relative flex items-center justify-center overflow-hidden touch-none bg-[#090A0F]">
       <div id="zoomTransformWrap" class="relative w-full h-full flex items-center justify-center will-change-transform" style="transform-origin: center center;">
         <canvas id="previewCanvas" class="max-w-full max-h-full object-contain block"></canvas>
         <canvas id="originalCanvas" class="hidden absolute max-w-full max-h-full object-contain pointer-events-none"></canvas>
       </div>
 
-      <!-- Floating Status Pills (Only appear momentarily when needed) -->
-      <button id="zoomResetBtn" class="hidden absolute top-16 left-1/2 -translate-x-1/2 z-20 px-3 py-1 rounded-full glass-dark-pill text-[11px] font-bold">100%</button>
-      <div id="beforeBadge" class="hidden absolute top-16 left-1/2 -translate-x-1/2 z-20 px-3 py-1 rounded-full glass-dark-pill text-[11px] font-bold pointer-events-none" data-i18n="badgeBefore">မူရင်းပုံ (Before)</div>
-      <button id="deleteLayerBtn" class="hidden absolute top-16 right-4 z-20 px-3 py-1 rounded-full bg-red-500/90 text-white text-xs font-bold shadow-lg">✕ ဖျက်မည်</button>
-      <div id="sliderHud" class="pointer-events-none absolute top-16 left-1/2 -translate-x-1/2 z-20 px-3.5 py-1 rounded-full glass-dark-pill text-xs font-bold opacity-0 transition-opacity flex items-center gap-2">
-        <span id="sliderHudLabel" class="text-white/80">Flash Glow</span>
-        <span id="sliderHudVal" class="font-mono text-[#FF5E8E]">85%</span>
-      </div>
+      <!-- Momentary Floating Pills -->
+      <button id="zoomResetBtn" class="hidden absolute top-16 left-1/2 -translate-x-1/2 z-20 px-3 py-1 rounded-full glass-pill text-[11px] font-bold">100%</button>
+      <div id="beforeBadge" class="hidden absolute top-16 left-1/2 -translate-x-1/2 z-20 px-3 py-1 rounded-full glass-pill text-[11px] font-bold pointer-events-none" data-i18n="badgeBefore">မူရင်းပုံ (Before)</div>
+      <button id="deleteLayerBtn" class="hidden absolute top-16 right-4 z-20 px-3 py-1 rounded-full bg-red-500/90 text-white text-xs font-bold shadow-lg flex items-center gap-1">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        <span data-i18n="btnDelete">ဖျက်မည်</span>
+      </button>
     </div>
 
-    <!-- BOTTOM AREA: EITHER 1-ROW CLEAN DOCK OR COMPACT SLIDE-UP TOOL DRAWER (NEVER BOTH STACKED!) -->
-    <footer class="shrink-0 w-full editor-dock-surface safe-bottom z-30">
-      <div class="max-w-[680px] mx-auto">
+    <!-- BOTTOM DOCK OR ULTRA-COMPACT SLIDE-UP TOOL DRAWER -->
+    <footer class="shrink-0 w-full glass-drawer safe-bottom z-30">
+      <div class="max-w-[640px] mx-auto">
 
-        <!-- STATE A: DEFAULT 1-ROW CLEAN TOOL DOCK -->
-        <div id="editorMainDock" class="px-2 py-2.5 flex items-center gap-1 overflow-x-auto no-scrollbar">
-          <button data-open-tool="flash" class="dock-item shrink-0 w-[62px] flex flex-col items-center gap-1 py-1 rounded-xl text-[#FF5E8E] active:scale-90 transition">
-            <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
-            <span class="text-[10px] font-bold" data-i18n="dockFlash">Flash</span>
+        <!-- STATE A: SINGLE COMPACT BOTTOM ICON ROW (Filters includes Flash Glow) -->
+        <div id="editorMainDock" class="px-2 py-2 flex items-center gap-1 overflow-x-auto no-scrollbar">
+          <button data-open-tool="filters" class="shrink-0 w-[60px] flex flex-col items-center gap-1 py-1 rounded-xl text-[#FF6B9A] active:scale-90 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4.5"/><circle cx="8.5" cy="14.5" r="4.5"/><circle cx="15.5" cy="14.5" r="4.5"/></svg>
+            <span class="text-[10px] font-bold" data-i18n="dockFilters">Filters</span>
           </button>
-          <button data-open-tool="beautify" class="dock-item shrink-0 w-[62px] flex flex-col items-center gap-1 py-1 rounded-xl text-white/80 hover:text-white active:scale-90 transition">
-            <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.182 15.182a4.5 4.5 0 01-6.364 0M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <button data-open-tool="beautify" class="shrink-0 w-[60px] flex flex-col items-center gap-1 py-1 rounded-xl text-white/80 hover:text-white active:scale-90 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.182 15.182a4.5 4.5 0 01-6.364 0M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             <span class="text-[10px] font-medium" data-i18n="dockBeautify">Beautify</span>
           </button>
-          <button data-open-tool="filters" class="dock-item shrink-0 w-[62px] flex flex-col items-center gap-1 py-1 rounded-xl text-white/80 hover:text-white active:scale-90 transition">
-            <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3a5 5 0 100 10 5 5 0 000-10zM7 12a5 5 0 1010 0M17 12a5 5 0 11-10 0"/></svg>
-            <span class="text-[10px] font-medium" data-i18n="dockFilters">Filters</span>
-          </button>
-          <button data-open-tool="adjust" class="dock-item shrink-0 w-[62px] flex flex-col items-center gap-1 py-1 rounded-xl text-white/80 hover:text-white active:scale-90 transition">
-            <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75"/></svg>
+          <button data-open-tool="adjust" class="shrink-0 w-[60px] flex flex-col items-center gap-1 py-1 rounded-xl text-white/80 hover:text-white active:scale-90 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75"/></svg>
             <span class="text-[10px] font-medium" data-i18n="dockAdjust">Adjust</span>
           </button>
-          <button data-open-tool="preset" class="dock-item shrink-0 w-[62px] flex flex-col items-center gap-1 py-1 rounded-xl text-white/80 hover:text-white active:scale-90 transition">
-            <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/></svg>
-            <span class="text-[10px] font-medium" data-i18n="dockPreset">Preset</span>
+          <button data-open-tool="presets" class="shrink-0 w-[60px] flex flex-col items-center gap-1 py-1 rounded-xl text-white/80 hover:text-white active:scale-90 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/></svg>
+            <span class="text-[10px] font-medium" data-i18n="dockPresets">Presets</span>
           </button>
-          <button data-open-tool="bokeh" class="dock-item shrink-0 w-[62px] flex flex-col items-center gap-1 py-1 rounded-xl text-white/80 hover:text-white active:scale-90 transition">
-            <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>
+          <button data-open-tool="bokeh" class="shrink-0 w-[60px] flex flex-col items-center gap-1 py-1 rounded-xl text-white/80 hover:text-white active:scale-90 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="8.5" stroke-dasharray="3 3"/></svg>
             <span class="text-[10px] font-medium" data-i18n="dockBokeh">Bokeh</span>
           </button>
-          <button data-open-tool="crop" class="dock-item shrink-0 w-[62px] flex flex-col items-center gap-1 py-1 rounded-xl text-white/80 hover:text-white active:scale-90 transition">
-            <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 3.75H6A2.25 2.25 0 003.75 6v1.5M16.5 3.75H18A2.25 2.25 0 0120.25 6v1.5m0 9V18A2.25 2.25 0 0118 20.25h-1.5m-9 0H6A2.25 2.25 0 013.75 18v-1.5"/></svg>
+          <button data-open-tool="crop" class="shrink-0 w-[60px] flex flex-col items-center gap-1 py-1 rounded-xl text-white/80 hover:text-white active:scale-90 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 3.75H6A2.25 2.25 0 003.75 6v1.5M16.5 3.75H18A2.25 2.25 0 0120.25 6v1.5m0 9V18A2.25 2.25 0 0118 20.25h-1.5m-9 0H6A2.25 2.25 0 013.75 18v-1.5"/></svg>
             <span class="text-[10px] font-medium" data-i18n="dockCrop">Crop</span>
           </button>
-          <button data-open-tool="text" class="dock-item shrink-0 w-[62px] flex flex-col items-center gap-1 py-1 rounded-xl text-white/80 hover:text-white active:scale-90 transition">
-            <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M12 6v14M8 20h8"/></svg>
+          <button data-open-tool="text" class="shrink-0 w-[60px] flex flex-col items-center gap-1 py-1 rounded-xl text-white/80 hover:text-white active:scale-90 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M12 6v14M8 20h8"/></svg>
             <span class="text-[10px] font-medium" data-i18n="dockText">Text</span>
           </button>
-          <button data-open-tool="stickers" class="dock-item shrink-0 w-[62px] flex flex-col items-center gap-1 py-1 rounded-xl text-white/80 hover:text-white active:scale-90 transition">
-            <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
+          <button data-open-tool="stickers" class="shrink-0 w-[60px] flex flex-col items-center gap-1 py-1 rounded-xl text-white/80 hover:text-white active:scale-90 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
             <span class="text-[10px] font-medium" data-i18n="dockStickers">Stickers</span>
           </button>
-          <button data-open-tool="frame" class="dock-item shrink-0 w-[62px] flex flex-col items-center gap-1 py-1 rounded-xl text-white/80 hover:text-white active:scale-90 transition">
-            <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5z"/></svg>
+          <button data-open-tool="frame" class="shrink-0 w-[60px] flex flex-col items-center gap-1 py-1 rounded-xl text-white/80 hover:text-white active:scale-90 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg>
             <span class="text-[10px] font-medium" data-i18n="dockFrame">Frame</span>
           </button>
         </div>
 
-        <!-- STATE B: COMPACT SLIDE-UP TOOL DRAWER (Max ~178px, Replaces Dock When Tool Tapped) -->
-        <div id="editorToolDrawer" class="hidden px-4 pt-2.5 pb-2 space-y-2.5">
-          <!-- Single Precision Slider Row (Shown only when tool has adjustable value) -->
+        <!-- STATE B: ULTRA-COMPACT TOOL DRAWER (~20-23% height max) -->
+        <div id="editorToolDrawer" class="hidden px-3.5 pt-2 pb-1.5 space-y-2">
+          <!-- Top Row: Active Name + Value + Slim Rose-Pink Slider -->
           <div id="drawerSliderWrap" class="flex items-center gap-3">
-            <span id="drawerSliderVal" class="w-9 text-[11px] font-mono font-bold text-[#FF5E8E] text-right">85%</span>
-            <input type="range" id="masterSlider" min="0" max="100" value="85" class="ios-slider flex-1" />
+            <div class="shrink-0 flex items-center gap-1.5 min-w-[96px]">
+              <span id="drawerActiveLabel" class="text-[11px] font-bold text-white truncate max-w-[72px]">Flash Glow</span>
+              <span id="drawerSliderVal" class="text-[11px] font-mono font-bold text-[#FF6B9A]">85%</span>
+            </div>
+            <input type="range" id="masterSlider" min="0" max="100" value="85" class="studio-slider flex-1" />
           </div>
 
-          <!-- Single Horizontal Option Strip (Contextual to active tool) -->
+          <!-- Middle Row: Live Photo Filter Thumbnails OR Compact Option Strip -->
           <div id="drawerOptionsStrip" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5"></div>
 
-          <!-- Drawer Footer Header: Reset | Tool Title | ✓ Done -->
+          <!-- Slim Bottom Action Row: X (Cancel/Revert) | Title | Checkmark (Confirm) -->
           <div class="pt-1 border-t border-white/10 flex items-center justify-between">
-            <button id="drawerResetBtn" class="px-2.5 py-1 rounded-full bg-white/10 text-[11px] font-semibold text-white/75 active:bg-white/20">Reset</button>
-            <span id="drawerTitle" class="text-xs font-bold text-white/95">Flash Glow</span>
-            <button id="drawerDoneBtn" class="w-8 h-8 rounded-full bg-[#FF5E8E] text-white flex items-center justify-center font-bold shadow-md active:scale-90 transition">✓</button>
+            <button id="drawerCancelBtn" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/15 text-white flex items-center justify-center active:scale-90 transition" title="Cancel">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+            <span id="drawerTitle" class="text-xs font-bold text-white/95">Filters</span>
+            <button id="drawerDoneBtn" class="w-8 h-8 rounded-full bg-white/15 hover:bg-[#FF6B9A] text-white flex items-center justify-center active:scale-90 transition" title="Confirm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+            </button>
           </div>
         </div>
 
@@ -421,22 +442,31 @@
       <video id="cameraVideo" autoplay playsinline muted class="w-full h-full object-cover transition-all duration-200"></video>
       <div id="camScreenFlash" class="hidden absolute inset-0 bg-white/90 pointer-events-none z-20"></div>
       <div id="camShutterBlink" class="pointer-events-none absolute inset-0 bg-white opacity-0 z-20"></div>
-      <div id="camErrorBox" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-zinc-950/95 z-30">
-        <div class="text-3xl mb-3">📷</div>
-        <p class="text-sm font-semibold text-white mb-2" data-i18n="camErrTitle">ကင်မရာ ဖွင့်ခွင့်မရပါ</p>
-        <p class="text-xs text-zinc-400 mb-5 max-w-xs" data-i18n="camErrSub">Browser Settings တွင် Camera Permission ခွင့်ပြုပေးပါ။</p>
-        <button id="camRetryBtn" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#FF5E8E] to-[#FF7A59] text-xs font-bold">Retry</button>
+      <div id="camErrorBox" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-[#090A0F]/95 z-30">
+        <div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center mb-3 text-white/70">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z"/></svg>
+        </div>
+        <p class="text-sm font-semibold text-white mb-1" data-i18n="camErrTitle">ကင်မရာ ဖွင့်ခွင့်မရပါ</p>
+        <p class="text-xs text-white/50 mb-5 max-w-xs" data-i18n="camErrSub">Browser Settings တွင် Camera Permission ခွင့်ပြုပေးပါ။</p>
+        <button id="camRetryBtn" class="px-5 py-2.5 rounded-full bg-[#FF6B9A] text-xs font-bold">Retry</button>
       </div>
     </div>
 
     <header class="fixed top-0 left-0 right-0 z-30 px-4 pt-2 safe-top">
-      <div class="max-w-[520px] mx-auto glass-dark-pill rounded-full px-3 py-2 flex items-center justify-between">
-        <button id="camCloseBtn" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-sm font-bold">✕</button>
+      <div class="max-w-[520px] mx-auto glass-pill rounded-full px-2.5 py-1.5 flex items-center justify-between">
+        <button id="camCloseBtn" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
         <div class="flex items-center gap-2">
-          <button id="camRatioBtn" class="px-3 py-1 rounded-full bg-white/15 text-xs font-bold">9:16</button>
-          <button id="camFlashToggleBtn" class="px-3 py-1 rounded-full bg-white/15 text-xs font-bold">⚡ OFF</button>
+          <button id="camRatioBtn" class="px-3 py-1 rounded-full bg-white/12 text-xs font-bold">9:16</button>
+          <button id="camFlashToggleBtn" class="px-3 py-1 rounded-full bg-white/12 text-xs font-bold flex items-center gap-1">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
+            <span id="camFlashLabel">OFF</span>
+          </button>
         </div>
-        <button id="camFlipBtn" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-sm">🔄</button>
+        <button id="camFlipBtn" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
+        </button>
       </div>
     </header>
 
@@ -444,15 +474,15 @@
       <div class="max-w-[520px] mx-auto space-y-4">
         <div id="camFilterStrip" class="flex items-center gap-2 overflow-x-auto no-scrollbar px-1 py-1"></div>
         <div class="flex items-center justify-between px-6">
-          <button id="camCornerThumbBtn" class="w-[52px] h-[52px] rounded-2xl glass-dark-pill overflow-hidden flex items-center justify-center active:scale-95 transition">
+          <button id="camCornerThumbBtn" class="w-[50px] h-[50px] rounded-2xl glass-pill overflow-hidden flex items-center justify-center active:scale-95 transition">
             <img id="camCornerThumbImg" src="" alt="" class="hidden w-full h-full object-cover" />
-            <span id="camCornerThumbEmpty" class="text-lg opacity-50">🖼️</span>
+            <svg id="camCornerThumbEmpty" class="w-5 h-5 text-white/40" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5z"/></svg>
           </button>
-          <button id="camShutterBtn" class="w-[74px] h-[74px] rounded-full p-1.5 border-[3.5px] border-white bg-white/15 backdrop-blur active:scale-90 transition shadow-2xl">
+          <button id="camShutterBtn" class="w-[72px] h-[72px] rounded-full p-1.5 border-[3.5px] border-white bg-white/15 backdrop-blur active:scale-90 transition shadow-2xl">
             <span class="block w-full h-full rounded-full bg-white"></span>
           </button>
-          <div class="w-[52px] text-center">
-            <span class="px-2 py-1 rounded-full glass-dark-pill text-[9px] font-bold text-pink-200 block">HD</span>
+          <div class="w-[50px] text-center">
+            <span class="px-2 py-1 rounded-full glass-pill text-[9px] font-bold text-white/80 block">HD</span>
           </div>
         </div>
       </div>
@@ -460,148 +490,162 @@
   </div>
 
   <!-- =========================================================================
-       VIEW 4: BATCH APPLY (အများပြင်)
+       VIEW 4: BATCH APPLY (DARK OBSIDIAN GLASS)
   ========================================================================== -->
-  <div id="view-batch" class="hidden h-[100dvh] w-full ios27-mesh-bg text-zinc-900 flex-col lg:max-w-[540px] lg:mx-auto relative overflow-hidden">
+  <div id="view-batch" class="hidden h-[100dvh] w-full obsidian-bg text-white flex-col lg:max-w-[480px] lg:mx-auto relative overflow-hidden">
     <header class="shrink-0 px-4 pb-3 safe-top flex items-center justify-between">
-      <button data-back-home class="glass-light px-3.5 py-1.5 rounded-full text-xs font-bold text-zinc-800">← <span data-i18n="navHome">ပင်မ</span></button>
-      <h2 class="text-sm font-extrabold text-zinc-900" data-i18n="featBatch">အများပြင် (Batch)</h2>
-      <button id="batchAddPhotosBtn" class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#FF5E8E] to-[#FF7A59] text-white text-xs font-bold shadow-md">+ ပုံရွေး</button>
+      <button data-back-home class="glass-pill px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
+        <span data-i18n="navHome">ပင်မ</span>
+      </button>
+      <h2 class="text-sm font-bold" data-i18n="featBatch">အများပြင်</h2>
+      <button id="batchAddPhotosBtn" class="px-3.5 py-1.5 rounded-full bg-[#FF6B9A] text-white text-xs font-bold">+ Add</button>
     </header>
 
     <main class="flex-1 overflow-y-auto no-scrollbar px-4 pb-32 space-y-4">
-      <div class="glass-light rounded-3xl p-3 space-y-2">
-        <div class="text-xs font-bold text-zinc-700 px-1" data-i18n="batchPickFilter">Flash Style ရွေးချယ်ပါ</div>
+      <div class="glass-card rounded-3xl p-3 space-y-2">
+        <div class="text-xs font-semibold text-white/70 px-1" data-i18n="batchPickFilter">Filter ရွေးချယ်ပါ</div>
         <div id="batchFilterStrip" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5"></div>
       </div>
 
-      <div id="batchEmpty" class="glass-light rounded-3xl p-8 text-center space-y-3">
-        <div class="text-3xl">✨📸</div>
-        <p class="text-xs font-semibold text-zinc-700" data-i18n="batchEmptyMsg">ပုံအများကြီးကို တစ်ပြိုင်နက် Flash Glow ထည့်နိုင်ပါသည်</p>
-        <button id="batchEmptyPickBtn" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#FF5E8E] to-[#FF7A59] text-white text-xs font-bold shadow-lg" data-i18n="batchSelectBtn">ပုံများ ရွေးချယ်မည်</button>
+      <div id="batchEmpty" class="glass-card rounded-3xl p-8 text-center space-y-3">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-white/10 text-[#FF6B9A] flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0l4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0l-5.571 3-5.571-3"/></svg>
+        </div>
+        <p class="text-xs font-medium text-white/70" data-i18n="batchEmptyMsg">ပုံအများကြီးကို တစ်ပြိုင်နက် Flash Glow ထည့်နိုင်ပါသည်</p>
+        <button id="batchEmptyPickBtn" class="px-5 py-2.5 rounded-full bg-[#FF6B9A] text-white text-xs font-bold" data-i18n="batchSelectBtn">ပုံများ ရွေးချယ်မည်</button>
       </div>
 
       <div id="batchGrid" class="hidden grid-cols-2 gap-3"></div>
     </main>
 
-    <div id="batchFooterBar" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[440px] z-20">
-      <button id="batchExportAllBtn" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#FF5E8E] to-[#FF7A59] text-white text-sm font-bold shadow-xl shadow-pink-500/30 active:scale-[0.98] transition" data-i18n="batchExportAll">အားလုံး HD သိမ်းဆည်းမည်</button>
+    <div id="batchFooterBar" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[420px] z-20">
+      <button id="batchExportAllBtn" class="w-full py-3.5 rounded-full bg-[#FF6B9A] text-white text-sm font-bold shadow-xl active:scale-[0.98] transition" data-i18n="batchExportAll">အားလုံး HD သိမ်းဆည်းမည်</button>
     </div>
   </div>
 
   <!-- =========================================================================
-       VIEW 5: COLLAGE MAKER (ပုံဆက်)
+       VIEW 5: COLLAGE MAKER (DARK OBSIDIAN GLASS)
   ========================================================================== -->
-  <div id="view-collage" class="hidden h-[100dvh] w-full ios27-mesh-bg text-zinc-900 flex-col lg:max-w-[540px] lg:mx-auto relative overflow-hidden">
+  <div id="view-collage" class="hidden h-[100dvh] w-full obsidian-bg text-white flex-col lg:max-w-[480px] lg:mx-auto relative overflow-hidden">
     <header class="shrink-0 px-4 pb-3 safe-top flex items-center justify-between">
-      <button data-back-home class="glass-light px-3.5 py-1.5 rounded-full text-xs font-bold text-zinc-800">← <span data-i18n="navHome">ပင်မ</span></button>
-      <h2 class="text-sm font-extrabold text-zinc-900" data-i18n="featCollage">ပုံဆက် (Collage)</h2>
-      <button id="collageSaveBtn" class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#FF5E8E] to-[#FF7A59] text-white text-xs font-bold shadow-md" data-i18n="btnSaveHd">Save HD</button>
+      <button data-back-home class="glass-pill px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
+        <span data-i18n="navHome">ပင်မ</span>
+      </button>
+      <h2 class="text-sm font-bold" data-i18n="featCollage">ပုံဆက်</h2>
+      <button id="collageSaveBtn" class="px-4 py-1.5 rounded-full bg-white text-zinc-950 text-xs font-extrabold" data-i18n="btnSaveHd">Save HD</button>
     </header>
 
     <main class="flex-1 min-h-0 flex items-center justify-center px-4 py-2">
-      <div class="w-full max-w-[360px] aspect-square rounded-3xl overflow-hidden shadow-2xl border-2 border-white bg-white">
+      <div class="w-full max-w-[350px] aspect-square rounded-3xl overflow-hidden shadow-2xl border border-white/15 bg-zinc-900">
         <canvas id="collagePreviewCanvas" class="w-full h-full block cursor-pointer"></canvas>
       </div>
     </main>
 
-    <section class="shrink-0 glass-light rounded-t-[32px] px-4 pt-3 pb-24 space-y-3">
+    <section class="shrink-0 glass-drawer rounded-t-[28px] px-4 pt-3 pb-24 space-y-3">
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
-        <button data-clayout="2v" class="clayout-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border">2 (ဘေးချင်း)</button>
-        <button data-clayout="2h" class="clayout-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border">2 (အပေါ်အောက်)</button>
+        <button data-clayout="2v" class="clayout-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border">2 Vertical</button>
+        <button data-clayout="2h" class="clayout-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border">2 Horizontal</button>
         <button data-clayout="3g" class="clayout-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border">3 Grid</button>
         <button data-clayout="4g" class="clayout-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border">4 Grid</button>
-        <button id="collageFlashToggleBtn" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-[#FF5E8E] text-white">⚡ Flash: ON</button>
+        <button id="collageFlashToggleBtn" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-[#FF6B9A] text-white">Flash: ON</button>
       </div>
       <div class="grid grid-cols-2 gap-3">
         <div>
-          <div class="flex justify-between text-[11px] font-semibold text-zinc-600 mb-1"><span>Gap</span><span id="cGapVal">14</span></div>
-          <input type="range" id="collageGapSlider" min="0" max="44" value="14" class="ios-slider" style="background:rgba(0,0,0,0.12);" />
+          <div class="flex justify-between text-[11px] font-semibold text-white/60 mb-1"><span>Gap</span><span id="cGapVal">14</span></div>
+          <input type="range" id="collageGapSlider" min="0" max="44" value="14" class="studio-slider" />
         </div>
         <div>
-          <div class="flex justify-between text-[11px] font-semibold text-zinc-600 mb-1"><span>Radius</span><span id="cRadVal">18</span></div>
-          <input type="range" id="collageRadSlider" min="0" max="60" value="18" class="ios-slider" style="background:rgba(0,0,0,0.12);" />
+          <div class="flex justify-between text-[11px] font-semibold text-white/60 mb-1"><span>Radius</span><span id="cRadVal">18</span></div>
+          <input type="range" id="collageRadSlider" min="0" max="60" value="18" class="studio-slider" />
         </div>
       </div>
       <div class="flex items-center justify-between">
         <div id="collageBgSwatches" class="flex items-center gap-2"></div>
-        <button id="collageToEditorBtn" class="px-3.5 py-1.5 rounded-full bg-zinc-900 text-white text-xs font-bold">Editor ✨</button>
+        <button id="collageToEditorBtn" class="px-3.5 py-1.5 rounded-full bg-white/15 text-white text-xs font-bold">Open Editor</button>
       </div>
     </section>
   </div>
 
   <!-- =========================================================================
-       MODALS: LANGUAGE, HISTORY, ADD TEXT, SAVE CUSTOM PRESET, TRUE HD SAVE
+       MODALS (ALL DARK OBSIDIAN GLASS, ZERO EMOJIS)
   ========================================================================== -->
 
   <!-- 1. LANGUAGE PICKER MODAL (13 LANGUAGES) -->
-  <div id="langModal" class="fixed inset-0 z-50 bg-black/45 backdrop-blur-md hidden items-end sm:items-center justify-center sm:p-4">
-    <div class="w-full sm:max-w-md glass-light rounded-t-[32px] sm:rounded-[32px] p-5 safe-bottom max-h-[80dvh] flex flex-col">
+  <div id="langModal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-md hidden items-end sm:items-center justify-center sm:p-4">
+    <div class="w-full sm:max-w-md glass-card rounded-t-[28px] sm:rounded-[28px] p-5 safe-bottom max-h-[80dvh] flex flex-col">
       <div class="flex items-center justify-between mb-3">
-        <h3 class="text-sm font-extrabold text-zinc-900">🌐 <span data-i18n="selectLang">ဘာသာစကား ရွေးချယ်ပါ</span></h3>
-        <button id="closeLangModalBtn" class="w-8 h-8 rounded-full bg-black/10 text-zinc-800 font-bold">✕</button>
+        <h3 class="text-sm font-bold text-white" data-i18n="selectLang">ဘာသာစကား ရွေးချယ်ပါ</h3>
+        <button id="closeLangModalBtn" class="w-8 h-8 rounded-full bg-white/10 text-white flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
       </div>
       <div id="langListGrid" class="grid grid-cols-2 gap-2 overflow-y-auto no-scrollbar pb-2"></div>
     </div>
   </div>
 
-  <!-- 2. HISTORY QUICK PREVIEW SHEET -->
-  <div id="historyModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md hidden items-end sm:items-center justify-center sm:p-4">
-    <div class="w-full sm:max-w-md glass-dark-pill rounded-t-[32px] sm:rounded-[32px] p-4 safe-bottom flex flex-col gap-3 text-white">
+  <!-- 2. CAMERA CORNER / HISTORY QUICK PREVIEW SHEET -->
+  <div id="historyModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-end sm:items-center justify-center sm:p-4">
+    <div class="w-full sm:max-w-md glass-card rounded-t-[28px] sm:rounded-[28px] p-4 safe-bottom flex flex-col gap-3 text-white">
       <div class="flex items-center justify-between">
-        <span id="histModalMeta" class="text-xs font-semibold text-white/75">History Photo</span>
-        <button id="closeHistModalBtn" class="w-8 h-8 rounded-full bg-white/15 text-white font-bold">✕</button>
+        <span id="histModalMeta" class="text-xs font-semibold text-white/70">Saved Photo</span>
+        <button id="closeHistModalBtn" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
       </div>
       <div class="bg-black/50 rounded-2xl overflow-hidden flex items-center justify-center p-1">
         <img id="histPreviewImg" src="" alt="History HD" class="allow-save-img max-h-[46dvh] w-auto object-contain rounded-xl" />
       </div>
-      <p class="text-[11px] text-center text-pink-200/90" data-i18n="longPressHint">ပုံပေါ်ဖိထားပြီး Save to Photos နှိပ်၍လည်း သိမ်းနိုင်ပါသည်</p>
+      <p class="text-[11px] text-center text-white/60" data-i18n="longPressHint">ပုံပေါ်ဖိထားပြီး Save to Photos နှိပ်၍လည်း သိမ်းနိုင်ပါသည်</p>
       <div class="grid grid-cols-3 gap-2">
-        <button id="histReEditBtn" class="py-2.5 rounded-2xl bg-white/15 text-xs font-bold" data-i18n="btnReEdit">ပြန်ပြင်မည်</button>
-        <button id="histSaveBtn" class="py-2.5 rounded-2xl bg-gradient-to-r from-[#FF5E8E] to-[#FF7A59] text-xs font-bold" data-i18n="btnSavePhotos">Save HD</button>
-        <button id="histDeleteBtn" class="py-2.5 rounded-2xl bg-red-500/25 text-red-300 text-xs font-bold" data-i18n="btnDelete">ဖျက်မည်</button>
+        <button id="histReEditBtn" class="py-2.5 rounded-2xl bg-white/12 text-xs font-bold" data-i18n="btnReEdit">ပြန်ပြင်မည်</button>
+        <button id="histSaveBtn" class="py-2.5 rounded-2xl bg-[#FF6B9A] text-xs font-bold" data-i18n="btnSavePhotos">Save HD</button>
+        <button id="histDeleteBtn" class="py-2.5 rounded-2xl bg-red-500/20 text-red-300 text-xs font-bold" data-i18n="btnDelete">ဖျက်မည်</button>
       </div>
     </div>
   </div>
 
   <!-- 3. ADD TEXT MODAL -->
-  <div id="textModal" class="fixed inset-0 z-50 bg-black/65 backdrop-blur-md hidden items-center justify-center p-4">
-    <div class="w-full max-w-xs glass-dark-pill rounded-3xl p-5 text-white space-y-3">
+  <div id="textModal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="w-full max-w-xs glass-card rounded-3xl p-5 text-white space-y-3">
       <h3 class="text-sm font-bold">Add Text</h3>
-      <input type="text" id="textModalInput" placeholder="စာသားရိုက်ထည့်ပါ..." class="w-full bg-white/10 border border-white/20 rounded-xl px-3 py-2 text-xs text-white placeholder-white/40 focus:outline-none focus:border-[#FF5E8E]" />
+      <input type="text" id="textModalInput" placeholder="စာသားရိုက်ထည့်ပါ..." class="w-full bg-white/10 border border-white/15 rounded-xl px-3 py-2 text-xs text-white placeholder-white/40 focus:outline-none focus:border-[#FF6B9A]" />
       <div class="flex gap-2">
         <button id="cancelTextBtn" class="flex-1 py-2 rounded-xl bg-white/10 text-xs font-bold">Cancel</button>
-        <button id="confirmTextBtn" class="flex-1 py-2 rounded-xl bg-[#FF5E8E] text-xs font-bold">Add</button>
+        <button id="confirmTextBtn" class="flex-1 py-2 rounded-xl bg-[#FF6B9A] text-xs font-bold">Add</button>
       </div>
     </div>
   </div>
 
   <!-- 4. SAVE CUSTOM PRESET MODAL -->
-  <div id="presetModal" class="fixed inset-0 z-50 bg-black/65 backdrop-blur-md hidden items-center justify-center p-4">
-    <div class="w-full max-w-xs glass-dark-pill rounded-3xl p-5 text-white space-y-3">
-      <h3 class="text-sm font-bold" data-i18n="savePresetTitle">⭐ ကိုယ်ပိုင် Preset သိမ်းရန်</h3>
-      <input type="text" id="customPresetNameInput" placeholder="ဥပမာ - My Flash Glow" class="w-full bg-white/10 border border-white/20 rounded-xl px-3 py-2 text-xs text-white placeholder-white/40 focus:outline-none focus:border-[#FF5E8E]" />
+  <div id="presetModal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="w-full max-w-xs glass-card rounded-3xl p-5 text-white space-y-3">
+      <h3 class="text-sm font-bold" data-i18n="savePresetTitle">ကိုယ်ပိုင် Preset သိမ်းရန်</h3>
+      <input type="text" id="customPresetNameInput" placeholder="My Flash Glow" class="w-full bg-white/10 border border-white/15 rounded-xl px-3 py-2 text-xs text-white placeholder-white/40 focus:outline-none focus:border-[#FF6B9A]" />
       <div class="flex gap-2">
         <button id="cancelPresetBtn" class="flex-1 py-2 rounded-xl bg-white/10 text-xs font-bold">Cancel</button>
-        <button id="confirmPresetBtn" class="flex-1 py-2 rounded-xl bg-[#FF5E8E] text-xs font-bold">Save</button>
+        <button id="confirmPresetBtn" class="flex-1 py-2 rounded-xl bg-[#FF6B9A] text-xs font-bold">Save</button>
       </div>
     </div>
   </div>
 
   <!-- 5. TRUE HD PWA SAVE SHEET -->
-  <div id="saveModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md hidden items-end sm:items-center justify-center sm:p-4">
-    <div class="w-full sm:max-w-md glass-dark-pill rounded-t-[32px] sm:rounded-[32px] text-white overflow-hidden flex flex-col max-h-[92dvh] safe-bottom">
+  <div id="saveModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-end sm:items-center justify-center sm:p-4">
+    <div class="w-full sm:max-w-md glass-card rounded-t-[28px] sm:rounded-[28px] text-white overflow-hidden flex flex-col max-h-[92dvh] safe-bottom">
       <div class="px-5 py-3.5 border-b border-white/10 flex items-center justify-between">
         <div>
-          <h3 class="text-sm font-extrabold" data-i18n="saveModalTitle">True HD ပုံသိမ်းဆည်းရန်</h3>
-          <p id="exportDimBadge" class="text-[11px] font-mono text-pink-300">100% Original Resolution</p>
+          <h3 class="text-sm font-bold" data-i18n="saveModalTitle">True HD ပုံသိမ်းဆည်းရန်</h3>
+          <p id="exportDimBadge" class="text-[11px] font-mono text-[#FF6B9A]">100% Original Resolution</p>
         </div>
         <div class="flex items-center gap-2">
           <div class="flex bg-white/10 p-0.5 rounded-full text-[10px]">
-            <button id="fmtPngBtn" class="px-2.5 py-1 rounded-full bg-[#FF5E8E] text-white font-bold">PNG HD</button>
+            <button id="fmtPngBtn" class="px-2.5 py-1 rounded-full bg-[#FF6B9A] text-white font-bold">PNG HD</button>
             <button id="fmtJpgBtn" class="px-2.5 py-1 rounded-full text-white/70 font-semibold">JPG 98%</button>
           </div>
-          <button id="closeSaveModalBtn" class="w-8 h-8 rounded-full bg-white/15 font-bold">✕</button>
+          <button id="closeSaveModalBtn" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
         </div>
       </div>
 
@@ -609,48 +653,54 @@
         <div class="w-full bg-black/50 rounded-2xl border border-white/10 overflow-hidden flex items-center justify-center p-1">
           <img id="exportPreviewImg" src="" alt="FlashGlow True HD" class="allow-save-img max-h-[42dvh] w-auto object-contain rounded-xl" />
         </div>
-        <p class="text-[11px] text-pink-200/90 text-center" data-i18n="longPressHint">ပုံပေါ်ဖိထားပြီး Save to Photos နှိပ်၍လည်း သိမ်းနိုင်ပါသည်</p>
-        <button id="nativeShareBtn" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#FF5E8E] to-[#FF7A59] text-white text-sm font-bold shadow-lg shadow-pink-500/30 active:scale-[0.98] transition" data-i18n="btnShareSave">Photos ထဲသိမ်းရန် (Share / Save)</button>
-        <a id="directDownloadLink" href="#" download="FlashGlow_HD.png" class="w-full py-2.5 rounded-full bg-white/12 border border-white/15 text-white text-xs font-bold text-center">Download File</a>
+        <p class="text-[11px] text-white/65 text-center" data-i18n="longPressHint">ပုံပေါ်ဖိထားပြီး Save to Photos နှိပ်၍လည်း သိမ်းနိုင်ပါသည်</p>
+        <button id="nativeShareBtn" class="w-full py-3.5 rounded-full bg-[#FF6B9A] text-white text-sm font-bold shadow-lg active:scale-[0.98] transition" data-i18n="btnShareSave">Photos ထဲသိမ်းရန် (Share / Save)</button>
+        <a id="directDownloadLink" href="#" download="FlashGlow_HD.png" class="w-full py-2.5 rounded-full bg-white/10 border border-white/15 text-white text-xs font-bold text-center">Download File</a>
       </div>
     </div>
   </div>
 
   <!-- Processing Overlay & Toast -->
-  <div id="loadingOverlay" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex-col items-center justify-center gap-3 text-white">
-    <div class="w-10 h-10 border-[3px] border-white/20 border-t-[#FF5E8E] rounded-full animate-spin"></div>
-    <p class="text-xs font-bold">True HD ပြင်ဆင်နေပါသည်...</p>
+  <div id="loadingOverlay" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden flex-col items-center justify-center gap-3 text-white">
+    <div class="w-9 h-9 border-[3px] border-white/20 border-t-[#FF6B9A] rounded-full animate-spin"></div>
+    <p class="text-xs font-semibold">Rendering True HD...</p>
   </div>
 
-  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full glass-dark-pill text-white text-xs font-semibold opacity-0 pointer-events-none transition-opacity duration-200 flex items-center gap-2">
-    <span class="w-2 h-2 rounded-full bg-[#FF5E8E]"></span>
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full glass-pill text-white text-xs font-semibold opacity-0 pointer-events-none transition-opacity duration-200 flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-[#FF6B9A]"></span>
     <span id="toastMsg">Ready</span>
   </div>
 
   <script>
     /**
      * =========================================================================
-     * FLASHGLOW iOS 27 — CLEAN UNCLUTTERED STUDIO & AUTHENTIC MEITU FLASH ENGINE
+     * FLASHGLOW — DARK OBSIDIAN GLASS STUDIO & AUTHENTIC MEITU FLASH ENGINE
      * =========================================================================
      */
     const $ = (id) => document.getElementById(id);
 
-    // Generate sleek PNG App Icon via Canvas for iOS apple-touch-icon & favicon
+    // Generate sleek dark-glass PNG App Icon via Canvas for iOS apple-touch-icon & favicon
     (function generateAppIcon() {
       try {
         const c = document.createElement('canvas'); c.width = 512; c.height = 512;
         const ctx = c.getContext('2d');
         const bg = ctx.createLinearGradient(0, 0, 512, 512);
-        bg.addColorStop(0, '#FF5E8E'); bg.addColorStop(0.55, '#FF8FB8'); bg.addColorStop(1, '#8EC5FC');
+        bg.addColorStop(0, '#181822'); bg.addColorStop(1, '#090A0F');
         ctx.fillStyle = bg; ctx.beginPath(); ctx.roundRect(0, 0, 512, 512, 112); ctx.fill();
-        const gl = ctx.createLinearGradient(0, 48, 0, 464);
-        gl.addColorStop(0, 'rgba(255,255,255,0.55)'); gl.addColorStop(1, 'rgba(255,255,255,0.12)');
-        ctx.fillStyle = gl; ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 6;
-        ctx.beginPath(); ctx.roundRect(48, 48, 416, 416, 88); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#FFFFFF';
+        const glow = ctx.createRadialGradient(380, 130, 10, 380, 130, 220);
+        glow.addColorStop(0, 'rgba(255,107,154,0.45)'); glow.addColorStop(1, 'rgba(255,107,154,0)');
+        ctx.fillStyle = glow; ctx.fillRect(0, 0, 512, 512);
+        ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.roundRect(44, 44, 424, 424, 88); ctx.stroke();
+        // Camera body + lens
+        ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 18; ctx.lineJoin = 'round';
+        ctx.beginPath(); ctx.roundRect(128, 176, 256, 180, 36); ctx.stroke();
+        ctx.beginPath(); ctx.arc(256, 266, 54, 0, Math.PI * 2); ctx.stroke();
+        // Rose-pink sparkle
+        ctx.fillStyle = '#FF6B9A';
         ctx.beginPath();
-        ctx.moveTo(256, 126); ctx.lineTo(282, 230); ctx.lineTo(386, 256); ctx.lineTo(282, 282);
-        ctx.lineTo(256, 386); ctx.lineTo(230, 282); ctx.lineTo(126, 256); ctx.lineTo(230, 230);
+        ctx.moveTo(372, 112); ctx.lineTo(382, 146); ctx.lineTo(416, 156); ctx.lineTo(382, 166);
+        ctx.lineTo(372, 200); ctx.lineTo(362, 166); ctx.lineTo(328, 156); ctx.lineTo(362, 146);
         ctx.closePath(); ctx.fill();
         const url = c.toDataURL('image/png');
         $('dynamicFavicon').href = url;
@@ -659,58 +709,64 @@
     })();
 
     // ==========================================
-    // 1. MULTI-LANGUAGE I18N (13 LANGUAGES)
+    // 1. MULTI-LANGUAGE I18N (13 LANGUAGES, ZERO EMOJIS)
     // ==========================================
     const LANGUAGES = [
-      { code: 'my', label: 'မြန်မာ', flag: '🇲🇲' }, { code: 'en', label: 'English', flag: '🇺🇸' },
-      { code: 'th', label: 'ไทย', flag: '🇹🇭' }, { code: 'zh', label: '中文', flag: '🇨🇳' },
-      { code: 'ja', label: '日本語', flag: '🇯🇵' }, { code: 'ko', label: '한국어', flag: '🇰🇷' },
-      { code: 'vi', label: 'Tiếng Việt', flag: '🇻🇳' }, { code: 'id', label: 'Bahasa Indonesia', flag: '🇮🇩' },
-      { code: 'ms', label: 'Bahasa Melayu', flag: '🇲🇾' }, { code: 'tl', label: 'Filipino', flag: '🇵🇭' },
-      { code: 'km', label: 'ភាសាខ្មែរ', flag: '🇰🇭' }, { code: 'lo', label: 'ລາວ', flag: '🇱🇦' },
-      { code: 'hi', label: 'हिन्दी', flag: '🇮🇳' }
+      { code: 'my', badge: 'MM', label: 'မြန်မာ' },
+      { code: 'en', badge: 'EN', label: 'English' },
+      { code: 'th', badge: 'TH', label: 'ไทย' },
+      { code: 'zh', badge: 'ZH', label: '中文' },
+      { code: 'ja', badge: 'JA', label: '日本語' },
+      { code: 'ko', badge: 'KO', label: '한국어' },
+      { code: 'vi', badge: 'VI', label: 'Tiếng Việt' },
+      { code: 'id', badge: 'ID', label: 'Bahasa Indonesia' },
+      { code: 'ms', badge: 'MS', label: 'Bahasa Melayu' },
+      { code: 'tl', badge: 'TL', label: 'Filipino' },
+      { code: 'km', badge: 'KM', label: 'ភាសាខ្មែរ' },
+      { code: 'lo', badge: 'LO', label: 'ລາວ' },
+      { code: 'hi', badge: 'HI', label: 'हिन्दी' }
     ];
 
     const I18N = {
       my: {
-        appSubtitle: 'iOS 27 Liquid Glass Studio', heroEditTitle: 'ဓာတ်ပုံပြင်ရန်', heroEditSub: 'True HD & Flash Glow',
-        heroCamTitle: 'ကင်မရာ', heroCamSub: 'Live Flash Filter', featFlash: 'Flash', featBeauty: 'အလှပြင်',
-        featBokeh: 'နောက်ခံဝါး', featBatch: 'အများပြင်', featCollage: 'ပုံဆက်', historyTitle: 'ပြင်ဆင်ထားသော မှတ်တမ်း',
+        appSubtitle: 'Photo & Beauty Studio', heroEditTitle: 'ဓာတ်ပုံပြင်ရန်', heroEditSub: 'HD Retouch & Flash Glow Filters',
+        heroCamTitle: 'Flash Camera', heroCamSub: 'Live Filters', featBeauty: 'အလှပြင်', featBokeh: 'နောက်ခံဝါး',
+        featBatch: 'အများပြင်', featCollage: 'ပုံဆက်', collageSub: '2–4 Photos', historyTitle: 'ပြင်ဆင်ထားသော မှတ်တမ်း',
         clearAll: 'အားလုံးရှင်း', historyEmpty: 'မှတ်တမ်း မရှိသေးပါ', historyEmptySub: 'ဓာတ်ပုံပြင်ဆင် သို့မဟုတ် ကင်မရာဖြင့်ရိုက်ယူပါက ဤနေရာတွင် အလိုအလျောက် သိမ်းပေးပါမည်။',
         tryDemo: 'နမူနာပုံဖြင့် စမ်းသပ်ရန်', navHome: 'ပင်မ', navCamera: 'ကင်မရာ', navBatch: 'အများပြင်', navCollage: 'ပုံဆက်',
-        btnSaveHd: 'Save HD', badgeBefore: 'မူရင်းပုံ (Before)', dockFlash: 'Flash', dockBeautify: 'အလှပြင်',
-        dockFilters: 'ဖစ်တာ', dockAdjust: 'ချိန်ညှိ', dockPreset: 'Preset', dockBokeh: 'နောက်ခံဝါး', dockCrop: 'ဖြတ်/လှည့်',
+        btnSaveHd: 'Save HD', badgeBefore: 'မူရင်းပုံ (Before)', dockFilters: 'ဖစ်တာ', dockBeautify: 'အလှပြင်',
+        dockAdjust: 'ချိန်ညှိ', dockPresets: 'Presets', dockBokeh: 'နောက်ခံဝါး', dockCrop: 'ဖြတ်/လှည့်',
         dockText: 'စာသား', dockStickers: 'စတစ်ကာ', dockFrame: 'ဘောင်', selectLang: 'ဘာသာစကား ရွေးချယ်ပါ',
         saveModalTitle: 'True HD ပုံသိမ်းဆည်းရန်', longPressHint: 'ပုံပေါ်ဖိထားပြီး Save to Photos နှိပ်၍လည်း သိမ်းနိုင်ပါသည်',
         btnShareSave: 'Photos ထဲသိမ်းရန် (Share / Save)', btnReEdit: 'ပြန်ပြင်မည်', btnSavePhotos: 'Save HD', btnDelete: 'ဖျက်မည်',
-        batchPickFilter: 'Flash Style ရွေးချယ်ပါ', batchEmptyMsg: 'ပုံအများကြီးကို တစ်ပြိုင်နက် Flash Glow ထည့်နိုင်ပါသည်',
-        batchSelectBtn: 'ပုံများ ရွေးချယ်မည်', batchExportAll: 'အားလုံး HD သိမ်းဆည်းမည်', savePresetTitle: '⭐ ကိုယ်ပိုင် Preset သိမ်းရန်'
+        batchPickFilter: 'Filter ရွေးချယ်ပါ', batchEmptyMsg: 'ပုံအများကြီးကို တစ်ပြိုင်နက် Flash Glow ထည့်နိုင်ပါသည်',
+        batchSelectBtn: 'ပုံများ ရွေးချယ်မည်', batchExportAll: 'အားလုံး HD သိမ်းဆည်းမည်', savePresetTitle: 'ကိုယ်ပိုင် Preset သိမ်းရန်'
       },
       en: {
-        appSubtitle: 'iOS 27 Liquid Glass Studio', heroEditTitle: 'Edit Photo', heroEditSub: 'True HD & Flash Glow',
-        heroCamTitle: 'Flash Camera', heroCamSub: 'Direct Save Filters', featFlash: 'Flash', featBeauty: 'Beautify',
-        featBokeh: 'Bokeh', featBatch: 'Batch', featCollage: 'Collage', historyTitle: 'Recent History',
+        appSubtitle: 'Photo & Beauty Studio', heroEditTitle: 'Edit Photo', heroEditSub: 'HD Retouch & Flash Glow Filters',
+        heroCamTitle: 'Flash Camera', heroCamSub: 'Live Filters', featBeauty: 'Beautify', featBokeh: 'Bokeh',
+        featBatch: 'Batch', featCollage: 'Collage', collageSub: '2–4 Photos', historyTitle: 'Recent History',
         clearAll: 'Clear All', historyEmpty: 'No History Yet', historyEmptySub: 'Edited photos and camera captures are automatically saved here.',
         tryDemo: 'Try Demo Portrait', navHome: 'Home', navCamera: 'Camera', navBatch: 'Batch', navCollage: 'Collage',
-        btnSaveHd: 'Save HD', badgeBefore: 'Original (Before)', dockFlash: 'Flash', dockBeautify: 'Beautify',
-        dockFilters: 'Filters', dockAdjust: 'Adjust', dockPreset: 'Preset', dockBokeh: 'Bokeh', dockCrop: 'Crop',
+        btnSaveHd: 'Save HD', badgeBefore: 'Original (Before)', dockFilters: 'Filters', dockBeautify: 'Beautify',
+        dockAdjust: 'Adjust', dockPresets: 'Presets', dockBokeh: 'Bokeh', dockCrop: 'Crop',
         dockText: 'Text', dockStickers: 'Stickers', dockFrame: 'Frame', selectLang: 'Select Language',
         saveModalTitle: 'True HD Export', longPressHint: 'Long-press image and tap Save to Photos on iPhone PWA',
         btnShareSave: 'Save to Photos (Share)', btnReEdit: 'Re-Edit', btnSavePhotos: 'Save HD', btnDelete: 'Delete',
-        batchPickFilter: 'Select Flash Style', batchEmptyMsg: 'Apply Flash Glow to multiple photos at once',
-        batchSelectBtn: 'Select Photos', batchExportAll: 'Export All in HD', savePresetTitle: '⭐ Save Custom Preset'
+        batchPickFilter: 'Select Filter', batchEmptyMsg: 'Apply Flash Glow to multiple photos at once',
+        batchSelectBtn: 'Select Photos', batchExportAll: 'Export All in HD', savePresetTitle: 'Save Custom Preset'
       },
-      th: { heroEditTitle: 'แต่งรูปภาพ', heroCamTitle: 'กล้องสด', featBeauty: 'บิวตี้', featBokeh: 'เบลอหลัง', featBatch: 'แต่งหลายรูป', featCollage: 'รวมภาพ', historyTitle: 'ประวัติ', navHome: 'หน้าหลัก', navCamera: 'กล้อง', navBatch: 'หลายรูป', navCollage: 'รวมภาพ', btnSaveHd: 'บันทึก HD', selectLang: 'เลือกภาษา' },
-      zh: { heroEditTitle: '美化图片', heroCamTitle: '闪光相机', featBeauty: '美颜', featBokeh: '虚化', featBatch: '批量', featCollage: '拼图', historyTitle: '历史记录', navHome: '首页', navCamera: '相机', navBatch: '批量', navCollage: '拼图', btnSaveHd: '保存HD', selectLang: '选择语言' },
-      ja: { heroEditTitle: '写真編集', heroCamTitle: 'カメラ', featBeauty: '美肌', featBokeh: 'ボケ', featBatch: '一括', featCollage: 'コラージュ', historyTitle: '履歴', navHome: 'ホーム', navCamera: 'カメラ', navBatch: '一括', navCollage: 'コラージュ', btnSaveHd: 'HD保存', selectLang: '言語を選択' },
-      ko: { heroEditTitle: '사진 편집', heroCamTitle: '카메라', featBeauty: '뷰티', featBokeh: '보케', featBatch: '일괄', featCollage: '콜라주', historyTitle: '기록', navHome: '홈', navCamera: '카메라', navBatch: '일괄', navCollage: '콜라주', btnSaveHd: 'HD 저장', selectLang: '언어 선택' },
-      vi: { heroEditTitle: 'Chỉnh sửa ảnh', heroCamTitle: 'Máy ảnh', featBeauty: 'Làm đẹp', featBokeh: 'Xóa phông', featBatch: 'Hàng loạt', featCollage: 'Ghép ảnh', historyTitle: 'Lịch sử', navHome: 'Trang chủ', navCamera: 'Máy ảnh', navBatch: 'Hàng loạt', navCollage: 'Ghép ảnh', btnSaveHd: 'Lưu HD', selectLang: 'Chọn ngôn ngữ' },
-      id: { heroEditTitle: 'Edit Foto', heroCamTitle: 'Kamera', featBeauty: 'Cantik', featBokeh: 'Bokeh', featBatch: 'Massal', featCollage: 'Kolase', historyTitle: 'Riwayat', navHome: 'Beranda', navCamera: 'Kamera', navBatch: 'Massal', navCollage: 'Kolase', btnSaveHd: 'Simpan HD', selectLang: 'Pilih Bahasa' },
-      ms: { heroEditTitle: 'Sunting Foto', heroCamTitle: 'Kamera', featBeauty: 'Cantik', featBokeh: 'Kabur', featBatch: 'Kelompok', featCollage: 'Kolaj', historyTitle: 'Sejarah', navHome: 'Utama', navCamera: 'Kamera', navBatch: 'Kelompok', navCollage: 'Kolaj', btnSaveHd: 'Simpan HD', selectLang: 'Pilih Bahasa' },
-      tl: { heroEditTitle: 'I-edit', heroCamTitle: 'Kamera', featBeauty: 'Beauty', featBokeh: 'Bokeh', featBatch: 'Batch', featCollage: 'Collage', historyTitle: 'Kasaysayan', navHome: 'Home', navCamera: 'Kamera', navBatch: 'Batch', navCollage: 'Collage', btnSaveHd: 'Save HD', selectLang: 'Pumili ng Wika' },
+      th: { heroEditTitle: 'แต่งรูปภาพ', heroCamTitle: 'กล้องแฟลช', featBeauty: 'บิวตี้', featBokeh: 'เบลอหลัง', featBatch: 'แต่งหลายรูป', featCollage: 'รวมภาพ', historyTitle: 'ประวัติล่าสุด', navHome: 'หน้าหลัก', navCamera: 'กล้อง', navBatch: 'หลายรูป', navCollage: 'รวมภาพ', btnSaveHd: 'บันทึก HD', selectLang: 'เลือกภาษา' },
+      zh: { heroEditTitle: '美化图片', heroCamTitle: '闪光相机', featBeauty: '美颜', featBokeh: '虚化', featBatch: '批量', featCollage: '拼图', historyTitle: '最近记录', navHome: '首页', navCamera: '相机', navBatch: '批量', navCollage: '拼图', btnSaveHd: '保存HD', selectLang: '选择语言' },
+      ja: { heroEditTitle: '写真編集', heroCamTitle: 'カメラ', featBeauty: '美肌', featBokeh: 'ボケ', featBatch: '一括', featCollage: 'コラージュ', historyTitle: '最近の履歴', navHome: 'ホーム', navCamera: 'カメラ', navBatch: '一括', navCollage: 'コラージュ', btnSaveHd: 'HD保存', selectLang: '言語を選択' },
+      ko: { heroEditTitle: '사진 편집', heroCamTitle: '카메라', featBeauty: '뷰티', featBokeh: '보케', featBatch: '일괄', featCollage: '콜라주', historyTitle: '최근 기록', navHome: '홈', navCamera: '카메라', navBatch: '일괄', navCollage: '콜라주', btnSaveHd: 'HD 저장', selectLang: '언어 선택' },
+      vi: { heroEditTitle: 'Chỉnh sửa ảnh', heroCamTitle: 'Máy ảnh', featBeauty: 'Làm đẹp', featBokeh: 'Xóa phông', featBatch: 'Hàng loạt', featCollage: 'Ghép ảnh', historyTitle: 'Lịch sử gần đây', navHome: 'Trang chủ', navCamera: 'Máy ảnh', navBatch: 'Hàng loạt', navCollage: 'Ghép ảnh', btnSaveHd: 'Lưu HD', selectLang: 'Chọn ngôn ngữ' },
+      id: { heroEditTitle: 'Edit Foto', heroCamTitle: 'Kamera', featBeauty: 'Cantik', featBokeh: 'Bokeh', featBatch: 'Massal', featCollage: 'Kolase', historyTitle: 'Riwayat Terbaru', navHome: 'Beranda', navCamera: 'Kamera', navBatch: 'Massal', navCollage: 'Kolase', btnSaveHd: 'Simpan HD', selectLang: 'Pilih Bahasa' },
+      ms: { heroEditTitle: 'Sunting Foto', heroCamTitle: 'Kamera', featBeauty: 'Cantik', featBokeh: 'Kabur', featBatch: 'Kelompok', featCollage: 'Kolaj', historyTitle: 'Sejarah Terkini', navHome: 'Utama', navCamera: 'Kamera', navBatch: 'Kelompok', navCollage: 'Kolaj', btnSaveHd: 'Simpan HD', selectLang: 'Pilih Bahasa' },
+      tl: { heroEditTitle: 'I-edit', heroCamTitle: 'Kamera', featBeauty: 'Beauty', featBokeh: 'Bokeh', featBatch: 'Batch', featCollage: 'Collage', historyTitle: 'Kamakailan', navHome: 'Home', navCamera: 'Kamera', navBatch: 'Batch', navCollage: 'Collage', btnSaveHd: 'Save HD', selectLang: 'Pumili ng Wika' },
       km: { heroEditTitle: 'កែរូបភាព', heroCamTitle: 'កាមេរ៉ា', featBeauty: 'សម្រស់', featBokeh: 'ព្រិល', featBatch: 'ច្រើនរូប', featCollage: 'ផ្គុំរូប', historyTitle: 'ប្រវត្តិ', navHome: 'ទំព័រដើម', navCamera: 'កាមេរ៉ា', navBatch: 'ច្រើនរូប', navCollage: 'ផ្គុំរូប', btnSaveHd: 'រក្សាទុក HD', selectLang: 'ជ្រើសរើសភាសា' },
       lo: { heroEditTitle: 'ແກ້ໄຂຮູບ', heroCamTitle: 'ກ້ອງ', featBeauty: 'ຄວາມງາມ', featBokeh: 'ມົວ', featBatch: 'ຫຼາຍຮູບ', featCollage: 'ລວມຮູບ', historyTitle: 'ປະຫວັດ', navHome: 'ໜ້າຫຼັກ', navCamera: 'ກ້ອງ', navBatch: 'ຫຼາຍຮູບ', navCollage: 'ລວມຮູບ', btnSaveHd: 'ບັນທຶກ HD', selectLang: 'ເລືອກພາສា' },
-      hi: { heroEditTitle: 'फ़ोटो एडिट', heroCamTitle: 'कैमरा', featBeauty: 'ब्यूटी', featBokeh: 'बोकेह', featBatch: 'बैच', featCollage: 'कोलाज', historyTitle: 'इतिहास', navHome: 'होम', navCamera: 'कैमरा', navBatch: 'बैच', navCollage: 'कोलाज', btnSaveHd: 'HD सेव', selectLang: 'भाषा चुनें' }
+      hi: { heroEditTitle: 'फ़ोटो एडिट', heroCamTitle: 'कैमरा', featBeauty: 'ब्यूटी', featBokeh: 'बोकेह', featBatch: 'बैच', featCollage: 'कोलाज', historyTitle: 'हाल का इतिहास', navHome: 'होम', navCamera: 'कैमरा', navBatch: 'बैच', navCollage: 'कोलाज', btnSaveHd: 'HD सेव', selectLang: 'भाषा चुनें' }
     };
 
     function t(key) {
@@ -725,55 +781,63 @@
     }
 
     // ==========================================
-    // 2. AUTHENTIC MEITU FLASH GLOW PRESETS
-    // (Calibrated: Zero blown highlights, True-Black anchor, Clean Porcelain Skin)
+    // 2. AUTHENTIC MEITU FLASH GLOW & CLASSIC FILTERS
+    // (Original + 6 Flash Styles + 6 Classic Styles — all inside Filters)
     // ==========================================
-    const FLASH_STYLES = [
-      { id: 'flash-glow',     name: 'Flash Glow',     css: 'brightness(1.06) contrast(1.08) saturate(1.02)', cfg: { skinLift: 0.44, coolSkin: 0.32, rosy: 0.08, blackDeep: 0.16, midLift: 0.10, hiRoll: 0.28, glowOp: 0.10, sat: 2,  warmth: -3, grain: 0 } },
-      { id: 'porcelain-cool', name: 'Porcelain Cool', css: 'brightness(1.07) contrast(1.07) saturate(0.95)', cfg: { skinLift: 0.50, coolSkin: 0.46, rosy: 0.05, blackDeep: 0.15, midLift: 0.11, hiRoll: 0.30, glowOp: 0.12, sat: -4, warmth: -10, grain: 0 } },
-      { id: 'peach-flash',    name: 'Peach Flash',    css: 'brightness(1.06) contrast(1.05) saturate(1.06)', cfg: { skinLift: 0.42, coolSkin: 0.18, rosy: 0.22, blackDeep: 0.12, midLift: 0.10, hiRoll: 0.26, glowOp: 0.14, sat: 5,  warmth: 4,  grain: 0 } },
-      { id: 'ccd-flash',      name: 'CCD Flash',      css: 'brightness(1.04) contrast(1.15) saturate(1.04)', cfg: { skinLift: 0.40, coolSkin: 0.38, rosy: 0.04, blackDeep: 0.24, midLift: 0.08, hiRoll: 0.24, glowOp: 0.15, sat: 4,  warmth: -7, grain: 10 } },
-      { id: 'warm-film',      name: 'Warm Film',      css: 'brightness(1.05) contrast(1.08) sepia(0.08)',    cfg: { skinLift: 0.36, coolSkin: 0.12, rosy: 0.08, blackDeep: 0.15, midLift: 0.08, hiRoll: 0.26, glowOp: 0.11, sat: 6,  warmth: 12, grain: 8 } },
-      { id: 'natural-fill',   name: 'Natural Fill',   css: 'brightness(1.05) contrast(1.06) saturate(1.04)', cfg: { skinLift: 0.28, coolSkin: 0.20, rosy: 0.06, blackDeep: 0.12, midLift: 0.07, hiRoll: 0.22, glowOp: 0.07, sat: 4,  warmth: 0,  grain: 0 } }
+    const FILTERS = [
+      { id: 'original',       name: 'Original',       css: 'none', cfg: { skinLift: 0,    coolSkin: 0,    rosy: 0,    blackDeep: 0,    midLift: 0,    hiRoll: 0,    glowOp: 0,    sat: 0,   warmth: 0,   grain: 0 } },
+      // 6 Flash Styles
+      { id: 'flash-glow',     name: 'Flash Glow',     css: 'brightness(1.06) contrast(1.08) saturate(1.02)', cfg: { skinLift: 0.44, coolSkin: 0.32, rosy: 0.08, blackDeep: 0.16, midLift: 0.10, hiRoll: 0.28, glowOp: 0.10, sat: 2,   warmth: -3,  grain: 0 } },
+      { id: 'porcelain',      name: 'Porcelain',      css: 'brightness(1.07) contrast(1.07) saturate(0.95)', cfg: { skinLift: 0.50, coolSkin: 0.46, rosy: 0.05, blackDeep: 0.15, midLift: 0.11, hiRoll: 0.30, glowOp: 0.12, sat: -4,  warmth: -10, grain: 0 } },
+      { id: 'soft-peach',     name: 'Soft Peach',     css: 'brightness(1.06) contrast(1.05) saturate(1.06)', cfg: { skinLift: 0.42, coolSkin: 0.18, rosy: 0.22, blackDeep: 0.12, midLift: 0.10, hiRoll: 0.26, glowOp: 0.14, sat: 5,   warmth: 4,   grain: 0 } },
+      { id: 'ccd-night',      name: 'CCD Night',      css: 'brightness(1.04) contrast(1.15) saturate(1.04)', cfg: { skinLift: 0.40, coolSkin: 0.38, rosy: 0.04, blackDeep: 0.24, midLift: 0.08, hiRoll: 0.24, glowOp: 0.15, sat: 4,   warmth: -7,  grain: 10 } },
+      { id: 'warm-film',      name: 'Warm Film',      css: 'brightness(1.05) contrast(1.08) sepia(0.08)',    cfg: { skinLift: 0.36, coolSkin: 0.12, rosy: 0.08, blackDeep: 0.15, midLift: 0.08, hiRoll: 0.26, glowOp: 0.11, sat: 6,   warmth: 12,  grain: 8 } },
+      { id: 'crisp-daylight', name: 'Crisp Daylight', css: 'brightness(1.05) contrast(1.06) saturate(1.04)', cfg: { skinLift: 0.28, coolSkin: 0.20, rosy: 0.06, blackDeep: 0.12, midLift: 0.07, hiRoll: 0.22, glowOp: 0.07, sat: 4,   warmth: 0,   grain: 0 } },
+      // 6 Classic Styles
+      { id: 'milky-soft',     name: 'Milky Soft',     css: 'brightness(1.07) contrast(1.02) saturate(0.92)', cfg: { skinLift: 0.34, coolSkin: 0.15, rosy: 0.10, blackDeep: 0.06, midLift: 0.11, hiRoll: 0.30, glowOp: 0.15, sat: -8,  warmth: 6,   grain: 0 } },
+      { id: 'fuji-pro',       name: 'Fuji Pro',       css: 'contrast(1.10) saturate(1.10)',                  cfg: { skinLift: 0.18, coolSkin: 0.18, rosy: 0.04, blackDeep: 0.16, midLift: 0.06, hiRoll: 0.20, glowOp: 0.06, sat: 8,   warmth: -4,  grain: 8 } },
+      { id: 'kodak-gold',     name: 'Kodak Gold',     css: 'contrast(1.08) sepia(0.12)',                     cfg: { skinLift: 0.16, coolSkin: 0.05, rosy: 0.06, blackDeep: 0.14, midLift: 0.06, hiRoll: 0.22, glowOp: 0.08, sat: 10,  warmth: 16,  grain: 10 } },
+      { id: 'tokyo-cool',     name: 'Tokyo Cool',     css: 'brightness(1.04) contrast(1.08) saturate(0.92)', cfg: { skinLift: 0.24, coolSkin: 0.40, rosy: 0.02, blackDeep: 0.16, midLift: 0.07, hiRoll: 0.24, glowOp: 0.08, sat: -6,  warmth: -14, grain: 0 } },
+      { id: 'vintage-90s',    name: 'Vintage 90s',    css: 'contrast(1.12) sepia(0.16)',                     cfg: { skinLift: 0.12, coolSkin: 0.0,  rosy: 0.05, blackDeep: 0.18, midLift: 0.04, hiRoll: 0.20, glowOp: 0.08, sat: -4,  warmth: 14,  grain: 16 } },
+      { id: 'bw-soft',        name: 'B&W Soft',       css: 'grayscale(1) contrast(1.16)',                    cfg: { skinLift: 0.22, coolSkin: 0.0,  rosy: 0.0,  blackDeep: 0.22, midLift: 0.06, hiRoll: 0.24, glowOp: 0.08, sat: -100, warmth: 0,  grain: 8, bw: 1 } }
     ];
-
-    const CLASSIC_FILTERS = [
-      { id: 'original',   name: 'Original',   css: 'none', cfg: { skinLift: 0, coolSkin: 0, rosy: 0, blackDeep: 0, midLift: 0, hiRoll: 0, glowOp: 0, sat: 0, warmth: 0, grain: 0 } },
-      { id: 'fuji-pro',   name: 'Fuji Pro',   css: 'contrast(1.10) saturate(1.10)', cfg: { skinLift: 0.18, coolSkin: 0.18, rosy: 0.04, blackDeep: 0.16, midLift: 0.06, hiRoll: 0.20, glowOp: 0.06, sat: 8,  warmth: -4, grain: 8 } },
-      { id: 'kodak-gold', name: 'Kodak Gold', css: 'contrast(1.08) sepia(0.12)',    cfg: { skinLift: 0.16, coolSkin: 0.05, rosy: 0.06, blackDeep: 0.14, midLift: 0.06, hiRoll: 0.22, glowOp: 0.08, sat: 10, warmth: 16, grain: 10 } },
-      { id: 'tokyo-cool', name: 'Tokyo Cool', css: 'brightness(1.04) contrast(1.08) saturate(0.92)', cfg: { skinLift: 0.24, coolSkin: 0.40, rosy: 0.02, blackDeep: 0.16, midLift: 0.07, hiRoll: 0.24, glowOp: 0.08, sat: -6, warmth: -14, grain: 0 } },
-      { id: 'creamy',     name: 'Creamy',     css: 'brightness(1.07) contrast(1.02) saturate(0.92)', cfg: { skinLift: 0.34, coolSkin: 0.15, rosy: 0.10, blackDeep: 0.06, midLift: 0.11, hiRoll: 0.30, glowOp: 0.15, sat: -8, warmth: 6, grain: 0 } },
-      { id: 'vintage-90s',name: 'Vintage 90s',css: 'contrast(1.12) sepia(0.16)',    cfg: { skinLift: 0.12, coolSkin: 0.0,  rosy: 0.05, blackDeep: 0.18, midLift: 0.04, hiRoll: 0.20, glowOp: 0.08, sat: -4, warmth: 14, grain: 16 } },
-      { id: 'soft-bw',    name: 'Soft B&W',   css: 'grayscale(1) contrast(1.16)',   cfg: { skinLift: 0.22, coolSkin: 0.0,  rosy: 0.0,  blackDeep: 0.22, midLift: 0.06, hiRoll: 0.24, glowOp: 0.08, sat: -100, warmth: 0, grain: 8, bw: 1 } }
-    ];
-
-    const ALL_PRESETS = [...FLASH_STYLES, ...CLASSIC_FILTERS];
 
     const BEAUTY_TOOLS = [
-      { key: 'skinFair',   label: 'Porcelain', min: 0,   max: 100, def: 0 },
-      { key: 'skinSmooth', label: 'Smooth',    min: 0,   max: 100, def: 0 },
-      { key: 'rosy',       label: 'Blush',     min: 0,   max: 100, def: 0 },
-      { key: 'bloom',      label: 'Sheen',     min: 0,   max: 100, def: 0 },
-      { key: 'clarity',    label: 'Clarity',   min: 0,   max: 100, def: 0 }
+      { key: 'skinFair',   label: 'Porcelain', min: 0, max: 100 },
+      { key: 'skinSmooth', label: 'Smooth',    min: 0, max: 100 },
+      { key: 'rosy',       label: 'Blush',     min: 0, max: 100 },
+      { key: 'bloom',      label: 'Sheen',     min: 0, max: 100 },
+      { key: 'clarity',    label: 'Clarity',   min: 0, max: 100 }
     ];
 
     const ADJUST_TOOLS = [
-      { key: 'brightness', label: 'Exposure',   min: -50, max: 50,  def: 0 },
-      { key: 'contrast',   label: 'Contrast',   min: -50, max: 50,  def: 0 },
-      { key: 'saturation', label: 'Saturation', min: -50, max: 50,  def: 0 },
-      { key: 'warmth',     label: 'Temp',       min: -50, max: 50,  def: 0 },
-      { key: 'highlights', label: 'Highlights', min: -50, max: 50,  def: 0 },
-      { key: 'shadows',    label: 'Shadows',    min: -50, max: 50,  def: 0 },
-      { key: 'sharpen',    label: 'Sharpen',    min: 0,   max: 100, def: 0 },
-      { key: 'grain',      label: 'Grain',      min: 0,   max: 100, def: 0 },
-      { key: 'vignette',   label: 'Vignette',   min: 0,   max: 100, def: 0 }
+      { key: 'brightness', label: 'Exposure',   min: -50, max: 50 },
+      { key: 'contrast',   label: 'Contrast',   min: -50, max: 50 },
+      { key: 'saturation', label: 'Saturation', min: -50, max: 50 },
+      { key: 'warmth',     label: 'Temp',       min: -50, max: 50 },
+      { key: 'highlights', label: 'Highlights', min: -50, max: 50 },
+      { key: 'shadows',    label: 'Shadows',    min: -50, max: 50 },
+      { key: 'sharpen',    label: 'Sharpen',    min: 0,   max: 100 },
+      { key: 'grain',      label: 'Grain',      min: 0,   max: 100 },
+      { key: 'vignette',   label: 'Vignette',   min: 0,   max: 100 }
     ];
 
     const BLUR_MODES = [{ id: 'off', label: 'Off' }, { id: 'radial', label: 'Radial' }, { id: 'tilt', label: 'Linear' }, { id: 'dreamy', label: 'Dreamy' }];
-    const STICKERS = ['✨', '💖', '🎀', '🦋', '🌸', '⭐', '🌙', '💫', '🍓', 'REC ●', 'FLASH', 'HD'];
     const FRAMES = [{ id: 'none', label: 'None' }, { id: 'white', label: 'White' }, { id: 'polaroid', label: 'Polaroid' }, { id: 'film', label: 'Film' }, { id: 'blur', label: 'Blur BG' }];
     const COLLAGE_BGS = ['#FFFFFF', '#111115', '#FFE4EE', '#FDF6EC', '#EFE8FF'];
     const TODAY_STR = (() => { const d = new Date(); return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`; })();
+
+    // Custom Vector SVG Graphic Stickers (ZERO OS Emojis)
+    const VECTOR_STICKERS = [
+      { id: 'sparkle', label: 'Sparkle', svg: '<path fill="#FFF" d="M12 2l2.3 7.7L22 12l-7.7 2.3L12 22l-2.3-7.7L2 12l7.7-2.3L12 2z"/>' },
+      { id: 'heart',   label: 'Heart',   svg: '<path fill="#FF6B9A" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>' },
+      { id: 'star',    label: 'Star',    svg: '<path fill="#FFD166" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>' },
+      { id: 'butterfly', label: 'Butterfly', svg: '<path fill="#C4B5FD" d="M12 11c-2-5-8-7-9-3s2 6 5 7c-3 1-4 4-2 6s5-1 6-5c1 4 4 7 6 5s1-5-2-6c3-1 6-3 5-7s-7-2-9 3z"/>' },
+      { id: 'halo',    label: 'Halo',    svg: '<ellipse cx="12" cy="12" rx="9" ry="3.5" fill="none" stroke="#FDE68A" stroke-width="2.2"/>' },
+      { id: 'ribbon',  label: 'Ribbon',  svg: '<path fill="#FF85A9" d="M12 12c-3-4-8-4-8 0s5 4 8 0zm0 0c3-4 8-4 8 0s-5 4-8 0zm-1 1l-3 7h2.5l1.5-4 1.5 4H16l-3-7h-2z"/>' },
+      { id: 'rec',     label: 'REC',     badge: 'REC' },
+      { id: 'date',    label: 'DATE',    badge: TODAY_STR }
+    ];
 
     // ==========================================
     // 3. STATE & INDEXEDDB HISTORY
@@ -783,7 +847,7 @@
         presetId: 'flash-glow', filterIntensity: 85,
         skinFair: 0, skinSmooth: 0, rosy: 0, bloom: 0, clarity: 0,
         brightness: 0, contrast: 0, saturation: 0, warmth: 0, highlights: 0, shadows: 0, sharpen: 0, grain: 0, vignette: 0,
-        blurMode: 'off', blurStrength: 45, blurFocusSize: 35, blurCenterX: 0.5, blurCenterY: 0.45,
+        blurMode: 'off', blurStrength: 45, blurCenterX: 0.5, blurCenterY: 0.45,
         ratio: 'original', rotate: 0, flipH: false, frame: 'none',
         layers: []
       };
@@ -794,7 +858,9 @@
       view: 'home',
       pendingTool: null,
       originalImage: null,
-      openTool: null, // null = clean 1-row dock, or 'flash'|'beautify'|'filters'|'adjust'|'preset'|'bokeh'|'crop'|'text'|'stickers'|'frame'
+      filterThumbCache: {}, // Live generated 56x56 dataURLs per filter
+      openTool: null,
+      drawerSnapshot: null, // For X (Cancel/Revert) inside compact drawer
       activeBeautyKey: 'skinFair',
       activeAdjustKey: 'brightness',
       selectedLayerId: null,
@@ -814,7 +880,7 @@
     function initHistoryDB() {
       return new Promise((resolve) => {
         try {
-          const req = indexedDB.open('FlashGlowDB_v3', 1);
+          const req = indexedDB.open('FlashGlowDB_v4', 1);
           req.onupgradeneeded = (e) => {
             const db = e.target.result;
             if (!db.objectStoreNames.contains('history')) db.createObjectStore('history', { keyPath: 'id' });
@@ -867,10 +933,15 @@
       state.historyItems.forEach((item) => {
         const url = URL.createObjectURL(item.blob);
         const btn = document.createElement('button');
-        btn.className = 'relative aspect-[3/4] rounded-2xl overflow-hidden glass-light active:scale-95 transition';
+        btn.className = 'relative aspect-[3/4] rounded-[18px] overflow-hidden border border-white/10 active:scale-95 transition bg-zinc-900';
         const ts = new Date(item.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        btn.innerHTML = `<img src="${url}" class="w-full h-full object-cover" /><span class="absolute bottom-1.5 left-1.5 px-2 py-0.5 rounded-full bg-black/55 backdrop-blur text-[9px] font-bold text-white">${ts}</span>`;
-        btn.onclick = () => openHistoryPreview(item, url);
+        btn.innerHTML = `<img src="${url}" class="w-full h-full object-cover" /><span class="absolute bottom-1.5 left-1.5 px-2 py-0.5 rounded-full bg-black/65 backdrop-blur-md border border-white/10 text-[9px] font-semibold text-white/95">${ts}</span>`;
+        // Clicking a history item reopens it directly in the Editor
+        btn.onclick = () => {
+          const img = new Image();
+          img.onload = () => openEditor(img, null, 'original');
+          img.src = url;
+        };
         grid.appendChild(btn);
       });
     }
@@ -893,14 +964,6 @@
       toastTimer = setTimeout(() => { $('toast').classList.remove('opacity-100'); $('toast').classList.add('opacity-0'); }, 1800);
     }
 
-    let hudTimer = null;
-    function showHud(label, val) {
-      $('sliderHudLabel').textContent = label; $('sliderHudVal').textContent = val;
-      $('sliderHud').classList.remove('opacity-0'); $('sliderHud').classList.add('opacity-100');
-      clearTimeout(hudTimer);
-      hudTimer = setTimeout(() => { $('sliderHud').classList.remove('opacity-100'); $('sliderHud').classList.add('opacity-0'); }, 750);
-    }
-
     function switchView(v) {
       if (state.view === 'camera' && v !== 'camera') stopCameraStream();
       state.view = v;
@@ -910,11 +973,13 @@
         el.classList.toggle('hidden', !act);
         if (name !== 'camera') el.classList.toggle('flex', act);
       });
-      $('themeColorMeta').content = (v === 'editor' || v === 'camera') ? '#09090d' : '#F7F4FB';
       document.querySelectorAll('.pill-nav-btn').forEach((b) => {
         const act = b.dataset.nav === v;
-        b.classList.toggle('bg-gradient-to-tr', act); b.classList.toggle('from-[#FF5E8E]', act); b.classList.toggle('to-[#FF7A59]', act);
-        b.classList.toggle('text-white', act); b.classList.toggle('shadow-md', act); b.classList.toggle('text-zinc-600', !act);
+        b.classList.toggle('bg-white/15', act);
+        b.classList.toggle('border', act);
+        b.classList.toggle('border-white/15', act);
+        b.classList.toggle('text-white', act);
+        b.classList.toggle('text-white/45', !act);
       });
       if (v === 'camera') startCamera();
       if (v === 'collage') renderCollageCanvas($('collagePreviewCanvas'), 900);
@@ -923,13 +988,11 @@
 
     // ==========================================
     // 5. AUTHENTIC MEITU FLASH GLOW PIXEL ENGINE
-    // (Soft-Shoulder Skin Lift + True-Black Anchor + Highlight Roll-Off + Selective Bloom)
     // ==========================================
     function getSkinMask(r, g, b) {
       const cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
       const cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
       if (cb < 77 || cb > 127 || cr < 133 || cr > 173 || r < 50 || r < g || r < b) return 0;
-      // Smooth feathered bell curve for zero harsh edges
       const cbW = Math.max(0, 1 - Math.abs(cb - 102) / 26);
       const crW = Math.max(0, 1 - Math.abs(cr - 152) / 22);
       const m = cbW * crW * 2.1;
@@ -962,7 +1025,7 @@
 
     function runMeituFlashPipeline(srcCanvas, outCanvas, params, isExport = false) {
       const w = srcCanvas.width, h = srcCanvas.height;
-      const preset = ALL_PRESETS.find(p => p.id === params.presetId) || FLASH_STYLES[0];
+      const preset = FILTERS.find(p => p.id === params.presetId) || FILTERS[0];
       const fInt = params.presetId === 'original' ? 0 : (params.filterIntensity / 100);
       const pc = preset.cfg;
 
@@ -984,7 +1047,7 @@
       const grainAmt   = Math.min(100, pc.grain * fInt + params.grain);
       const vignette   = params.vignette;
       const bwMix      = (pc.bw || 0) * fInt;
-      const sharpAmt   = (params.sharpen / 100) * 0.45 + (params.clarity / 100) * 0.18 + (isExport ? 0.28 : 0.08);
+      const sharpAmt   = (params.sharpen / 100) * 0.45 + (params.clarity / 100) * 0.18 + (isExport ? 0.28 : 0.06);
 
       const procC = document.createElement('canvas'); procC.width = w; procC.height = h;
       const pCtx = procC.getContext('2d', { willReadFrequently: true });
@@ -1014,7 +1077,6 @@
         let r = d[i], g = d[i + 1], b = d[i + 2];
         const skin = (skinLift > 0 || coolSkin > 0 || rosyAmt > 0 || smStr > 0) ? getSkinMask(r, g, b) : 0;
 
-        // 1. Edge-Preserving Skin Smooth
         if (blurData && skin > 0.04) {
           const br = blurData[i], bg = blurData[i + 1], bb = blurData[i + 2];
           const diff = (Math.abs(r - br) + Math.abs(g - bg) + Math.abs(b - bb)) / 3;
@@ -1022,7 +1084,7 @@
           r += (br - r) * mix; g += (bg - g) * mix; b += (bb - b) * mix;
         }
 
-        // 2. Soft-Shoulder Porcelain Skin Lift: x + lift * x * (1 - x) => NEVER clips to blown white!
+        // Soft-Shoulder Skin Lift (luminous fair skin without clipping highlights)
         if (skin > 0.02 && skinLift > 0) {
           const rn = r / 255, gn = g / 255, bn = b / 255;
           const l = skin * skinLift;
@@ -1031,37 +1093,30 @@
           b = (bn + l * bn * (1 - bn)) * 255;
         }
 
-        // 3. Clean Cool-Porcelain Tone Correction on Skin (Removes muddy orange/yellow cast)
         if (skin > 0.02 && coolSkin > 0) {
           const cs = skin * coolSkin;
-          g -= 5.5 * cs;
-          b += 11.5 * cs;
-          r += 2.5 * cs;
+          g -= 5.5 * cs; b += 11.5 * cs; r += 2.5 * cs;
         }
         if (skin > 0.02 && rosyAmt > 0) {
           const ra = skin * rosyAmt * 22;
           r += ra; b += ra * 0.25;
         }
 
-        // 4. True-Black Direct-Flash S-Curve (Normalized 0..1)
+        // True-Black Anchor + Highlight Roll-Off
         const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
         if (lum < 0.18 && blackDeep > 0 && skin < 0.15) {
-          // Firmly anchor jet blacks (hair, eyelashes, dark outfits)
           const pull = ((0.18 - lum) / 0.18) * blackDeep * 38;
           r -= pull; g -= pull; b -= pull;
         } else if (lum >= 0.35 && lum <= 0.78 && midLift > 0) {
-          // Gentle luminous upper-midtone lift
           const bell = Math.sin(((lum - 0.35) / 0.43) * Math.PI);
           const boost = bell * midLift * 24;
           r += boost; g += boost; b += boost;
         } else if (lum > 0.85 && hiRoll > 0) {
-          // Smooth highlight compression (waterfalls, bright skies, white shirts keep full detail!)
           const excess = (lum - 0.85) / 0.15;
           const comp = excess * excess * hiRoll * 22;
           r -= comp; g -= comp; b -= comp;
         }
 
-        // 5. Manual Adjustments
         r += bOff + warmR; g += bOff; b += bOff + warmB;
         const l255 = lum * 255;
         if (hiF !== 0 && l255 > 135) { const dl = hiF * ((l255 - 135) / 120); r += dl; g += dl; b += dl; }
@@ -1082,8 +1137,8 @@
       }
       pCtx.putImageData(imgData, 0, 0);
 
-      // 6. Selective Localized Highlight Glow (Threshold ONLY lum > 0.72, low controlled opacity 0.06..0.18)
-      if (glowOp > 0.01) {
+      // Selective Highlight Glow
+      if (glowOp > 0.01 && w > 80) {
         const bw = Math.max(1, Math.round(w * 0.25)), bh = Math.max(1, Math.round(h * 0.25));
         const hiC = document.createElement('canvas'); hiC.width = bw; hiC.height = bh;
         const hCtx = hiC.getContext('2d', { willReadFrequently: true });
@@ -1104,23 +1159,14 @@
         pCtx.drawImage(blC, 0, 0, w, h); pCtx.restore();
       }
 
-      // 7. Micro-Sharpen / Unsharp Mask (Razor-sharp clarity on HD Export)
-      if (sharpAmt > 0.05) applyUnsharpMask(pCtx, w, h, sharpAmt);
-
-      // 8. Bokeh Blur
+      if (sharpAmt > 0.05 && w > 80) applyUnsharpMask(pCtx, w, h, sharpAmt);
       if (params.blurMode !== 'off' && params.blurStrength > 0) applyBokeh(pCtx, procC, w, h, params);
-
-      // 9. Vignette
       if (vignette > 0) {
         const grad = pCtx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.34, w / 2, h / 2, Math.max(w, h) * 0.72);
         grad.addColorStop(0, 'rgba(0,0,0,0)'); grad.addColorStop(1, `rgba(0,0,0,${(vignette / 100) * 0.65})`);
         pCtx.fillStyle = grad; pCtx.fillRect(0, 0, w, h);
       }
-
-      // 10. Text & Stickers
       if (params.layers && params.layers.length > 0) renderLayers(pCtx, w, h, params.layers, !isExport);
-
-      // 11. Frame
       if (params.frame && params.frame !== 'none') renderFrame(procC, outCanvas, params.frame);
       else { outCanvas.width = w; outCanvas.height = h; outCanvas.getContext('2d').drawImage(procC, 0, 0); }
     }
@@ -1167,22 +1213,45 @@
       bCtx.restore(); pCtx.drawImage(bC, 0, 0);
     }
 
+    // Draw crisp custom SVG graphic stickers or text onto canvas
     function renderLayers(ctx, w, h, layers, showSel) {
       const minSide = Math.min(w, h);
       layers.forEach((l) => {
         ctx.save(); ctx.translate(l.x * w, l.y * h);
         const fs = Math.round(minSide * 0.08 * (l.scale || 1));
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        let bw = fs * 2, bh = fs * 1.3;
+        let bw = fs * 1.6, bh = fs * 1.6;
         if (l.type === 'sticker') {
-          if (l.text.length > 2) {
-            ctx.font = `800 ${Math.round(fs * 0.55)}px Inter, monospace`;
-            bw = ctx.measureText(l.text).width + fs * 0.6; bh = fs * 0.95;
-            ctx.fillStyle = l.text.includes('REC') ? 'rgba(220,38,38,0.9)' : 'rgba(18,18,24,0.85)';
+          const st = VECTOR_STICKERS.find(s => s.id === l.stickerId);
+          if (st && st.badge) {
+            ctx.font = `800 ${Math.round(fs * 0.52)}px Inter, monospace`;
+            bw = ctx.measureText(st.badge).width + fs * 0.6; bh = fs * 0.9;
+            ctx.fillStyle = st.id === 'rec' ? 'rgba(220,38,38,0.92)' : 'rgba(15,16,22,0.85)';
             ctx.beginPath(); ctx.roundRect(-bw / 2, -bh / 2, bw, bh, bh * 0.3); ctx.fill();
-            ctx.fillStyle = '#FFF'; ctx.fillText(l.text, 0, 1);
+            ctx.fillStyle = '#FFF'; ctx.fillText(st.badge, 0, 1);
           } else {
-            ctx.font = `${Math.round(fs * 1.4)}px sans-serif`; bw = fs * 1.5; bh = fs * 1.5; ctx.fillText(l.text, 0, 0);
+            const s = fs * 1.4 / 24;
+            ctx.save(); ctx.scale(s, s); ctx.translate(-12, -12);
+            if (l.stickerId === 'sparkle') {
+              ctx.fillStyle = '#FFFFFF';
+              ctx.fill(new Path2D('M12 2l2.3 7.7L22 12l-7.7 2.3L12 22l-2.3-7.7L2 12l7.7-2.3L12 2z'));
+            } else if (l.stickerId === 'heart') {
+              ctx.fillStyle = '#FF6B9A';
+              ctx.fill(new Path2D('M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'));
+            } else if (l.stickerId === 'star') {
+              ctx.fillStyle = '#FFD166';
+              ctx.fill(new Path2D('M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'));
+            } else if (l.stickerId === 'butterfly') {
+              ctx.fillStyle = '#C4B5FD';
+              ctx.fill(new Path2D('M12 11c-2-5-8-7-9-3s2 6 5 7c-3 1-4 4-2 6s5-1 6-5c1 4 4 7 6 5s1-5-2-6c3-1 6-3 5-7s-7-2-9 3z'));
+            } else if (l.stickerId === 'halo') {
+              ctx.strokeStyle = '#FDE68A'; ctx.lineWidth = 2.2;
+              ctx.beginPath(); ctx.ellipse(12, 12, 9, 3.5, 0, 0, Math.PI * 2); ctx.stroke();
+            } else if (l.stickerId === 'ribbon') {
+              ctx.fillStyle = '#FF85A9';
+              ctx.fill(new Path2D('M12 12c-3-4-8-4-8 0s5 4 8 0zm0 0c3-4 8-4 8 0s-5 4-8 0zm-1 1l-3 7h2.5l1.5-4 1.5 4H16l-3-7h-2z'));
+            }
+            ctx.restore();
           }
         } else {
           ctx.font = `700 ${fs}px "Noto Sans Myanmar", Inter, sans-serif`;
@@ -1190,7 +1259,7 @@
           ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = fs * 0.16; ctx.fillStyle = '#FFFFFF'; ctx.fillText(l.text, 0, 0);
         }
         if (showSel && l.id === state.selectedLayerId) {
-          ctx.strokeStyle = '#FF5E8E'; ctx.lineWidth = Math.max(2, minSide * 0.004); ctx.setLineDash([6, 4]);
+          ctx.strokeStyle = '#FF6B9A'; ctx.lineWidth = Math.max(2, minSide * 0.004); ctx.setLineDash([6, 4]);
           ctx.strokeRect(-bw / 2 - 6, -bh / 2 - 6, bw + 12, bh + 12);
         }
         ctx.restore();
@@ -1223,8 +1292,25 @@
       }
     }
 
+    // Generate Live Photo Preview Thumbnails (56x56) for all Filters
+    function generateFilterThumbnails(img) {
+      state.filterThumbCache = {};
+      const sq = document.createElement('canvas'); sq.width = 76; sq.height = 76;
+      const sCtx = sq.getContext('2d');
+      const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+      const sc = Math.max(76 / iw, 76 / ih);
+      sCtx.drawImage(img, (76 - iw * sc) / 2, (76 - ih * sc) / 2, iw * sc, ih * sc);
+
+      const out = document.createElement('canvas');
+      FILTERS.forEach((f) => {
+        const tp = defaultParams(); tp.presetId = f.id; tp.filterIntensity = 85;
+        runMeituFlashPipeline(sq, out, tp, false);
+        state.filterThumbCache[f.id] = out.toDataURL('image/jpeg', 0.82);
+      });
+    }
+
     // ==========================================
-    // 6. EDITOR RENDER, PINCH-TO-ZOOM & CLEAN DRAWER
+    // 6. EDITOR RENDER, PINCH-TO-ZOOM & ULTRA-COMPACT DRAWER
     // ==========================================
     function scheduleRender() {
       if (!state.originalImage || state.renderQueued) return;
@@ -1312,7 +1398,6 @@
     window.addEventListener('touchend', () => { pinchDist = 0; isPanning = false; if (dragLayer) { dragLayer = null; pushHistory(); } });
     window.addEventListener('mouseup', () => { isPanning = false; if (dragLayer) { dragLayer = null; pushHistory(); } });
 
-    // Undo / Redo
     function pushHistory() {
       const snap = JSON.stringify(state.params);
       if (state.historyIdx >= 0 && state.historyStack[state.historyIdx] === snap) return;
@@ -1326,84 +1411,99 @@
     $('undoBtn').onclick = () => { if (state.historyIdx > 0) { state.historyIdx--; state.params = JSON.parse(state.historyStack[state.historyIdx]); syncDrawerUI(); scheduleRender(); } };
     $('redoBtn').onclick = () => { if (state.historyIdx < state.historyStack.length - 1) { state.historyIdx++; state.params = JSON.parse(state.historyStack[state.historyIdx]); syncDrawerUI(); scheduleRender(); } };
 
-    // Top 2-Segment Mode Pill: Flash ✨ | Studio
-    $('modeFlashBtn').onclick = () => {
-      $('modeFlashBtn').className = 'px-3 py-1 rounded-full bg-white text-zinc-900 shadow-sm transition';
-      $('modeStudioBtn').className = 'px-3 py-1 rounded-full text-white/80 hover:text-white transition';
-      openToolDrawer('flash');
-    };
-    $('modeStudioBtn').onclick = () => {
-      $('modeStudioBtn').className = 'px-3 py-1 rounded-full bg-white text-zinc-900 shadow-sm transition';
-      $('modeFlashBtn').className = 'px-3 py-1 rounded-full text-white/80 hover:text-white transition';
-      closeToolDrawer();
-    };
-
-    // CLEAN DRAWER CONTROLLER (Opens 1 compact panel, closes back to 1-row dock)
+    // COMPACT DRAWER CONTROLLER (X = Cancel/Revert, Checkmark = Confirm/Close)
     function openToolDrawer(tool) {
       state.openTool = tool;
+      state.drawerSnapshot = JSON.stringify(state.params);
       $('editorMainDock').classList.add('hidden');
       $('editorToolDrawer').classList.remove('hidden');
       syncDrawerUI();
     }
 
-    function closeToolDrawer() {
+    function closeToolDrawer(revert = false) {
+      if (revert && state.drawerSnapshot) {
+        state.params = JSON.parse(state.drawerSnapshot);
+        scheduleRender();
+      } else if (!revert) {
+        pushHistory();
+      }
       state.openTool = null;
+      state.drawerSnapshot = null;
       $('editorToolDrawer').classList.add('hidden');
       $('editorMainDock').classList.remove('hidden');
     }
 
     document.querySelectorAll('[data-open-tool]').forEach(b => b.onclick = () => openToolDrawer(b.dataset.openTool));
-    $('drawerDoneBtn').onclick = closeToolDrawer;
+    $('drawerCancelBtn').onclick = () => closeToolDrawer(true);
+    $('drawerDoneBtn').onclick = () => closeToolDrawer(false);
 
     function syncDrawerUI() {
       const tool = state.openTool;
       if (!tool) return;
-      const strip = $('drawerOptionsStrip'), slWrap = $('drawerSliderWrap'), sl = $('masterSlider'), slVal = $('drawerSliderVal'), title = $('drawerTitle');
+      const strip = $('drawerOptionsStrip'), slWrap = $('drawerSliderWrap'), sl = $('masterSlider');
+      const slLabel = $('drawerActiveLabel'), slVal = $('drawerSliderVal'), title = $('drawerTitle');
       strip.innerHTML = '';
       slWrap.classList.remove('hidden');
 
-      if (tool === 'flash' || tool === 'filters') {
-        const list = tool === 'flash' ? FLASH_STYLES : CLASSIC_FILTERS;
-        title.textContent = tool === 'flash' ? '⚡ Flash Styles' : 'Classic Filters';
-        sl.min = 0; sl.max = 100; sl.value = state.params.filterIntensity; slVal.textContent = `${state.params.filterIntensity}%`;
-        list.forEach((p) => {
-          const act = state.params.presetId === p.id;
-          const b = document.createElement('button');
-          b.className = `shrink-0 px-3.5 py-2 rounded-full text-[11px] font-bold border transition ${act ? 'bg-[#FF5E8E] border-[#FF5E8E] text-white' : 'bg-white/10 border-white/10 text-white/80'}`;
-          b.textContent = p.name;
-          b.onclick = () => { state.params.presetId = p.id; if (p.id !== 'original' && state.params.filterIntensity === 0) state.params.filterIntensity = 85; pushHistory(); syncDrawerUI(); scheduleRender(); };
-          strip.appendChild(b);
+      if (tool === 'filters') {
+        title.textContent = t('dockFilters');
+        const activeF = FILTERS.find(f => f.id === state.params.presetId) || FILTERS[0];
+        slLabel.textContent = activeF.name;
+        sl.min = 0; sl.max = 100; sl.value = state.params.filterIntensity;
+        slVal.textContent = `${state.params.filterIntensity}%`;
+        slWrap.classList.toggle('hidden', activeF.id === 'original');
+
+        // LIVE 56x56 PHOTO PREVIEW THUMBNAILS
+        FILTERS.forEach((f) => {
+          const act = state.params.presetId === f.id;
+          const btn = document.createElement('button');
+          btn.className = 'shrink-0 flex flex-col items-center gap-1 active:scale-95 transition';
+          const thumbSrc = state.filterThumbCache[f.id] || '';
+          btn.innerHTML = `
+            <div class="w-[56px] h-[56px] rounded-[14px] overflow-hidden border-2 transition ${act ? 'border-[#FF6B9A] shadow-[0_0_12px_rgba(255,107,154,0.65)]' : 'border-white/10'}">
+              <img src="${thumbSrc}" class="w-full h-full object-cover block" alt="${f.name}" />
+            </div>
+            <span class="text-[10px] font-semibold max-w-[60px] truncate ${act ? 'text-[#FF6B9A]' : 'text-white/75'}">${f.name}</span>
+          `;
+          btn.onclick = () => {
+            state.params.presetId = f.id;
+            if (f.id !== 'original' && state.params.filterIntensity === 0) state.params.filterIntensity = 85;
+            syncDrawerUI(); scheduleRender();
+          };
+          strip.appendChild(btn);
         });
       } else if (tool === 'beautify') {
-        title.textContent = 'Beautify';
+        title.textContent = t('dockBeautify');
         const cur = BEAUTY_TOOLS.find(x => x.key === state.activeBeautyKey);
+        slLabel.textContent = cur.label;
         sl.min = cur.min; sl.max = cur.max; sl.value = state.params[cur.key]; slVal.textContent = `${state.params[cur.key]}`;
         BEAUTY_TOOLS.forEach((it) => {
           const act = it.key === state.activeBeautyKey;
           const b = document.createElement('button');
-          b.className = `shrink-0 px-3.5 py-2 rounded-full text-[11px] font-bold border transition ${act ? 'bg-[#FF5E8E] border-[#FF5E8E] text-white' : 'bg-white/10 border-white/10 text-white/80'}`;
+          b.className = `shrink-0 px-3.5 py-2 rounded-full text-[11px] font-bold border transition ${act ? 'bg-[#FF6B9A] border-[#FF6B9A] text-white' : 'bg-white/10 border-white/10 text-white/80'}`;
           b.textContent = it.label;
           b.onclick = () => { state.activeBeautyKey = it.key; syncDrawerUI(); };
           strip.appendChild(b);
         });
       } else if (tool === 'adjust') {
-        title.textContent = 'Adjust';
+        title.textContent = t('dockAdjust');
         const cur = ADJUST_TOOLS.find(x => x.key === state.activeAdjustKey);
         const v = state.params[cur.key];
+        slLabel.textContent = cur.label;
         sl.min = cur.min; sl.max = cur.max; sl.value = v; slVal.textContent = v > 0 ? `+${v}` : `${v}`;
         ADJUST_TOOLS.forEach((it) => {
           const act = it.key === state.activeAdjustKey;
           const b = document.createElement('button');
-          b.className = `shrink-0 px-3.5 py-2 rounded-full text-[11px] font-bold border transition ${act ? 'bg-[#FF5E8E] border-[#FF5E8E] text-white' : 'bg-white/10 border-white/10 text-white/80'}`;
+          b.className = `shrink-0 px-3.5 py-2 rounded-full text-[11px] font-bold border transition ${act ? 'bg-[#FF6B9A] border-[#FF6B9A] text-white' : 'bg-white/10 border-white/10 text-white/80'}`;
           b.textContent = it.label;
           b.onclick = () => { state.activeAdjustKey = it.key; syncDrawerUI(); };
           strip.appendChild(b);
         });
-      } else if (tool === 'preset') {
-        title.textContent = '⭐ My Presets';
+      } else if (tool === 'presets') {
+        title.textContent = t('dockPresets');
         slWrap.classList.add('hidden');
         const addBtn = document.createElement('button');
-        addBtn.className = 'shrink-0 px-3.5 py-2 rounded-full bg-[#FF5E8E] text-white text-[11px] font-bold';
+        addBtn.className = 'shrink-0 px-3.5 py-2 rounded-full bg-[#FF6B9A] text-white text-[11px] font-bold';
         addBtn.textContent = '+ Save Current';
         addBtn.onclick = () => { $('presetModal').classList.remove('hidden'); $('presetModal').classList.add('flex'); $('customPresetNameInput').focus(); };
         strip.appendChild(addBtn);
@@ -1411,69 +1511,78 @@
           const wrap = document.createElement('div');
           wrap.className = 'shrink-0 flex items-center bg-white/10 border border-white/15 rounded-full pl-3 pr-1.5 py-1 gap-1.5';
           const btn = document.createElement('button'); btn.className = 'text-[11px] font-bold text-white'; btn.textContent = cp.name;
-          btn.onclick = () => { Object.assign(state.params, cp.recipe); pushHistory(); scheduleRender(); showToast(`Applied ${cp.name}`); };
-          const del = document.createElement('button'); del.className = 'w-5 h-5 rounded-full bg-white/10 text-[10px] text-white/70'; del.textContent = '✕';
+          btn.onclick = () => { Object.assign(state.params, cp.recipe); scheduleRender(); showToast(`Applied ${cp.name}`); };
+          const del = document.createElement('button'); del.className = 'w-5 h-5 rounded-full bg-white/10 text-[10px] text-white/70 flex items-center justify-center';
+          del.innerHTML = '<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>';
           del.onclick = () => { state.customPresets = state.customPresets.filter(x => x.id !== cp.id); localStorage.setItem('fg_custom_presets', JSON.stringify(state.customPresets)); syncDrawerUI(); };
           wrap.appendChild(btn); wrap.appendChild(del); strip.appendChild(wrap);
         });
       } else if (tool === 'bokeh') {
-        title.textContent = 'Bokeh Blur';
+        title.textContent = t('dockBokeh');
+        slLabel.textContent = 'Blur';
         sl.min = 0; sl.max = 100; sl.value = state.params.blurStrength; slVal.textContent = `${state.params.blurStrength}%`;
         BLUR_MODES.forEach((m) => {
           const act = state.params.blurMode === m.id;
           const b = document.createElement('button');
-          b.className = `shrink-0 px-3.5 py-2 rounded-full text-[11px] font-bold border ${act ? 'bg-[#FF5E8E] border-[#FF5E8E] text-white' : 'bg-white/10 border-white/10 text-white/80'}`;
+          b.className = `shrink-0 px-3.5 py-2 rounded-full text-[11px] font-bold border ${act ? 'bg-[#FF6B9A] border-[#FF6B9A] text-white' : 'bg-white/10 border-white/10 text-white/80'}`;
           b.textContent = m.label;
-          b.onclick = () => { state.params.blurMode = m.id; pushHistory(); syncDrawerUI(); scheduleRender(); };
+          b.onclick = () => { state.params.blurMode = m.id; syncDrawerUI(); scheduleRender(); };
           strip.appendChild(b);
         });
       } else if (tool === 'crop') {
-        title.textContent = 'Crop & Rotate';
+        title.textContent = t('dockCrop');
         slWrap.classList.add('hidden');
         ['original', '9:16', '3:4', '4:5', '1:1'].forEach((r) => {
           const act = state.params.ratio === r;
           const b = document.createElement('button');
-          b.className = `shrink-0 px-3 py-2 rounded-full text-[11px] font-bold border ${act ? 'bg-[#FF5E8E] border-[#FF5E8E] text-white' : 'bg-white/10 border-white/10 text-white/80'}`;
+          b.className = `shrink-0 px-3 py-2 rounded-full text-[11px] font-bold border ${act ? 'bg-[#FF6B9A] border-[#FF6B9A] text-white' : 'bg-white/10 border-white/10 text-white/80'}`;
           b.textContent = r === 'original' ? 'Free' : r;
-          b.onclick = () => { state.params.ratio = r; pushHistory(); syncDrawerUI(); scheduleRender(); };
+          b.onclick = () => { state.params.ratio = r; syncDrawerUI(); scheduleRender(); };
           strip.appendChild(b);
         });
-        const rot = document.createElement('button'); rot.className = 'shrink-0 px-3 py-2 rounded-full bg-white/15 text-[11px] font-bold text-pink-200'; rot.textContent = '↻ 90°';
-        rot.onclick = () => { state.params.rotate = (state.params.rotate + 90) % 360; pushHistory(); scheduleRender(); };
-        const flip = document.createElement('button'); flip.className = 'shrink-0 px-3 py-2 rounded-full bg-white/15 text-[11px] font-bold'; flip.textContent = '⇄ Flip';
-        flip.onclick = () => { state.params.flipH = !state.params.flipH; pushHistory(); scheduleRender(); };
+        const rot = document.createElement('button'); rot.className = 'shrink-0 px-3 py-2 rounded-full bg-white/15 text-[11px] font-bold text-white'; rot.textContent = 'Rotate 90';
+        rot.onclick = () => { state.params.rotate = (state.params.rotate + 90) % 360; scheduleRender(); };
+        const flip = document.createElement('button'); flip.className = 'shrink-0 px-3 py-2 rounded-full bg-white/15 text-[11px] font-bold text-white'; flip.textContent = 'Flip H';
+        flip.onclick = () => { state.params.flipH = !state.params.flipH; scheduleRender(); };
         strip.appendChild(rot); strip.appendChild(flip);
       } else if (tool === 'text') {
-        title.textContent = 'Text';
+        title.textContent = t('dockText');
+        slLabel.textContent = 'Size';
         const sel = state.params.layers.find(l => l.id === state.selectedLayerId);
         const sc = sel ? Math.round((sel.scale || 1) * 100) : 100;
         sl.min = 40; sl.max = 220; sl.value = sc; slVal.textContent = `${sc}%`;
         const addBtn = document.createElement('button');
-        addBtn.className = 'shrink-0 px-4 py-2 rounded-full bg-[#FF5E8E] text-white text-xs font-bold';
+        addBtn.className = 'shrink-0 px-4 py-2 rounded-full bg-[#FF6B9A] text-white text-xs font-bold';
         addBtn.textContent = '+ Add Text';
         addBtn.onclick = () => { $('textModal').classList.remove('hidden'); $('textModal').classList.add('flex'); $('textModalInput').focus(); };
         strip.appendChild(addBtn);
       } else if (tool === 'stickers') {
-        title.textContent = 'Stickers';
+        title.textContent = t('dockStickers');
+        slLabel.textContent = 'Size';
         const sel = state.params.layers.find(l => l.id === state.selectedLayerId);
         const sc = sel ? Math.round((sel.scale || 1) * 100) : 100;
         sl.min = 40; sl.max = 220; sl.value = sc; slVal.textContent = `${sc}%`;
-        STICKERS.forEach((st) => {
+        VECTOR_STICKERS.forEach((st) => {
           const b = document.createElement('button');
-          b.className = 'shrink-0 h-9 min-w-[38px] px-2.5 rounded-xl bg-white/12 text-sm font-bold active:scale-90';
-          b.textContent = st;
-          b.onclick = () => { const id = 'st_' + Date.now(); state.params.layers.push({ id, type: 'sticker', text: st, x: 0.5, y: 0.45, scale: 1 }); state.selectedLayerId = id; $('deleteLayerBtn').classList.remove('hidden'); pushHistory(); scheduleRender(); };
+          b.className = 'shrink-0 h-10 min-w-[44px] px-2.5 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center active:scale-90';
+          if (st.badge) b.innerHTML = `<span class="text-[10px] font-extrabold text-white">${st.badge}</span>`;
+          else b.innerHTML = `<svg class="w-5 h-5" viewBox="0 0 24 24">${st.svg}</svg>`;
+          b.onclick = () => {
+            const id = 'st_' + Date.now();
+            state.params.layers.push({ id, type: 'sticker', stickerId: st.id, x: 0.5, y: 0.45, scale: 1 });
+            state.selectedLayerId = id; $('deleteLayerBtn').classList.remove('hidden'); scheduleRender();
+          };
           strip.appendChild(b);
         });
       } else if (tool === 'frame') {
-        title.textContent = 'Frames';
+        title.textContent = t('dockFrame');
         slWrap.classList.add('hidden');
         FRAMES.forEach((f) => {
           const act = state.params.frame === f.id;
           const b = document.createElement('button');
-          b.className = `shrink-0 px-3.5 py-2 rounded-full text-[11px] font-bold border ${act ? 'bg-[#FF5E8E] border-[#FF5E8E] text-white' : 'bg-white/10 border-white/10 text-white/80'}`;
+          b.className = `shrink-0 px-3.5 py-2 rounded-full text-[11px] font-bold border ${act ? 'bg-[#FF6B9A] border-[#FF6B9A] text-white' : 'bg-white/10 border-white/10 text-white/80'}`;
           b.textContent = f.label;
-          b.onclick = () => { state.params.frame = f.id; pushHistory(); syncDrawerUI(); scheduleRender(); };
+          b.onclick = () => { state.params.frame = f.id; syncDrawerUI(); scheduleRender(); };
           strip.appendChild(b);
         });
       }
@@ -1481,24 +1590,12 @@
 
     $('masterSlider').oninput = (e) => {
       const v = Number(e.target.value), tool = state.openTool;
-      if (tool === 'flash' || tool === 'filters') { state.params.filterIntensity = v; $('drawerSliderVal').textContent = `${v}%`; showHud('Intensity', `${v}%`); }
-      else if (tool === 'beautify') { state.params[state.activeBeautyKey] = v; $('drawerSliderVal').textContent = `${v}`; showHud(state.activeBeautyKey, `${v}`); }
-      else if (tool === 'adjust') { state.params[state.activeAdjustKey] = v; $('drawerSliderVal').textContent = v > 0 ? `+${v}` : `${v}`; showHud(state.activeAdjustKey, $('drawerSliderVal').textContent); }
+      if (tool === 'filters') { state.params.filterIntensity = v; $('drawerSliderVal').textContent = `${v}%`; }
+      else if (tool === 'beautify') { state.params[state.activeBeautyKey] = v; $('drawerSliderVal').textContent = `${v}`; }
+      else if (tool === 'adjust') { state.params[state.activeAdjustKey] = v; $('drawerSliderVal').textContent = v > 0 ? `+${v}` : `${v}`; }
       else if (tool === 'bokeh') { state.params.blurStrength = v; $('drawerSliderVal').textContent = `${v}%`; }
       else if (tool === 'text' || tool === 'stickers') { const sel = state.params.layers.find(l => l.id === state.selectedLayerId); if (sel) { sel.scale = v / 100; $('drawerSliderVal').textContent = `${v}%`; } }
       scheduleRender();
-    };
-    $('masterSlider').onchange = () => pushHistory();
-
-    $('drawerResetBtn').onclick = () => {
-      const tool = state.openTool;
-      if (tool === 'flash' || tool === 'filters') { state.params.presetId = 'original'; state.params.filterIntensity = 0; }
-      else if (tool === 'beautify') state.params[state.activeBeautyKey] = 0;
-      else if (tool === 'adjust') state.params[state.activeAdjustKey] = 0;
-      else if (tool === 'bokeh') state.params.blurMode = 'off';
-      else if (tool === 'crop') { state.params.ratio = 'original'; state.params.rotate = 0; state.params.flipH = false; }
-      else if (tool === 'frame') state.params.frame = 'none';
-      pushHistory(); syncDrawerUI(); scheduleRender();
     };
 
     $('cancelTextBtn').onclick = () => { $('textModal').classList.add('hidden'); $('textModal').classList.remove('flex'); };
@@ -1508,9 +1605,9 @@
       state.params.layers.push({ id, type: 'text', text: txt, x: 0.5, y: 0.5, scale: 1 });
       state.selectedLayerId = id; $('deleteLayerBtn').classList.remove('hidden'); $('textModalInput').value = '';
       $('textModal').classList.add('hidden'); $('textModal').classList.remove('flex');
-      pushHistory(); scheduleRender();
+      scheduleRender();
     };
-    $('deleteLayerBtn').onclick = () => { state.params.layers = state.params.layers.filter(l => l.id !== state.selectedLayerId); state.selectedLayerId = null; $('deleteLayerBtn').classList.add('hidden'); pushHistory(); scheduleRender(); };
+    $('deleteLayerBtn').onclick = () => { state.params.layers = state.params.layers.filter(l => l.id !== state.selectedLayerId); state.selectedLayerId = null; $('deleteLayerBtn').classList.add('hidden'); scheduleRender(); };
 
     $('cancelPresetBtn').onclick = () => { $('presetModal').classList.add('hidden'); $('presetModal').classList.remove('flex'); };
     $('confirmPresetBtn').onclick = () => {
@@ -1534,16 +1631,16 @@
     // ==========================================
     function renderCamFilterStrip() {
       const strip = $('camFilterStrip'); strip.innerHTML = '';
-      const list = [CLASSIC_FILTERS[0], ...FLASH_STYLES];
+      const list = FILTERS.slice(0, 7); // Original + 6 Flash Styles
       list.forEach((p) => {
         const act = state.camFilterId === p.id;
         const b = document.createElement('button');
-        b.className = `shrink-0 px-3.5 py-1.5 rounded-full text-[11px] font-bold transition ${act ? 'bg-[#FF5E8E] text-white shadow-lg' : 'glass-dark-pill text-white/85'}`;
+        b.className = `shrink-0 px-3.5 py-1.5 rounded-full text-[11px] font-bold transition ${act ? 'bg-[#FF6B9A] text-white shadow-lg' : 'glass-pill text-white/85'}`;
         b.textContent = p.name;
         b.onclick = () => { state.camFilterId = p.id; $('cameraVideo').style.filter = p.css || 'none'; renderCamFilterStrip(); };
         strip.appendChild(b);
       });
-      const cur = ALL_PRESETS.find(p => p.id === state.camFilterId);
+      const cur = FILTERS.find(p => p.id === state.camFilterId);
       $('cameraVideo').style.filter = cur ? cur.css : 'none';
     }
 
@@ -1561,7 +1658,7 @@
     $('camCloseBtn').onclick = () => switchView('home');
     $('camRetryBtn').onclick = startCamera;
     $('camFlipBtn').onclick = () => { state.camFacing = state.camFacing === 'user' ? 'environment' : 'user'; startCamera(); };
-    $('camFlashToggleBtn').onclick = () => { state.camFlashOn = !state.camFlashOn; $('camFlashToggleBtn').textContent = state.camFlashOn ? '⚡ ON' : '⚡ OFF'; $('camFlashToggleBtn').classList.toggle('bg-[#FF5E8E]', state.camFlashOn); };
+    $('camFlashToggleBtn').onclick = () => { state.camFlashOn = !state.camFlashOn; $('camFlashLabel').textContent = state.camFlashOn ? 'ON' : 'OFF'; $('camFlashToggleBtn').classList.toggle('bg-[#FF6B9A]', state.camFlashOn); };
     $('camRatioBtn').onclick = () => { const o = ['9:16', '3:4', '1:1']; state.camRatio = o[(o.indexOf(state.camRatio) + 1) % o.length]; $('camRatioBtn').textContent = state.camRatio; };
 
     $('camShutterBtn').onclick = async () => {
@@ -1583,7 +1680,7 @@
       outC.toBlob(async (blob) => {
         if (!blob) return;
         await saveToHistory(blob, 'Camera');
-        showToast('Saved HD ✨');
+        showToast('Saved HD');
         if (!/iPad|iPhone|iPod/.test(navigator.userAgent)) {
           const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `FlashGlow_Cam_${Date.now()}.jpg`; a.click();
         }
@@ -1618,7 +1715,7 @@
             state.exportBlob = blob; state.exportUrl = URL.createObjectURL(blob);
             $('exportPreviewImg').src = state.exportUrl;
             $('directDownloadLink').href = state.exportUrl; $('directDownloadLink').download = state.exportFilename;
-            $('exportDimBadge').textContent = `${outFull.width} × ${outFull.height} • ${isPng ? 'PNG Lossless' : 'JPG 98% HD'}`;
+            $('exportDimBadge').textContent = `${outFull.width} x ${outFull.height} • ${isPng ? 'PNG Lossless' : 'JPG 98% HD'}`;
             await saveToHistory(blob, source === 'collage' ? 'Collage' : 'Edited');
 
             let canShare = false;
@@ -1640,13 +1737,13 @@
     $('fmtJpgBtn').onclick = () => { if (state.exportFormat !== 'jpeg') { state.exportFormat = 'jpeg'; updateFmtBtns(); openExportSheet(state.exportSource); } };
     function updateFmtBtns() {
       const p = state.exportFormat === 'png';
-      $('fmtPngBtn').className = p ? 'px-2.5 py-1 rounded-full bg-[#FF5E8E] text-white font-bold' : 'px-2.5 py-1 rounded-full text-white/70 font-semibold';
-      $('fmtJpgBtn').className = !p ? 'px-2.5 py-1 rounded-full bg-[#FF5E8E] text-white font-bold' : 'px-2.5 py-1 rounded-full text-white/70 font-semibold';
+      $('fmtPngBtn').className = p ? 'px-2.5 py-1 rounded-full bg-[#FF6B9A] text-white font-bold' : 'px-2.5 py-1 rounded-full text-white/70 font-semibold';
+      $('fmtJpgBtn').className = !p ? 'px-2.5 py-1 rounded-full bg-[#FF6B9A] text-white font-bold' : 'px-2.5 py-1 rounded-full text-white/70 font-semibold';
     }
     $('nativeShareBtn').onclick = async () => {
       if (!state.exportBlob) return;
       const mime = state.exportFormat === 'png' ? 'image/png' : 'image/jpeg';
-      try { await navigator.share({ files: [new File([state.exportBlob], state.exportFilename, { type: mime })], title: 'FlashGlow HD' }); showToast('Saved!'); } catch (_) {}
+      try { await navigator.share({ files: [new File([state.exportBlob], state.exportFilename, { type: mime })], title: 'FlashGlow HD' }); showToast('Saved'); } catch (_) {}
     };
 
     // ==========================================
@@ -1654,10 +1751,10 @@
     // ==========================================
     function renderBatchFilterStrip() {
       const s = $('batchFilterStrip'); s.innerHTML = '';
-      FLASH_STYLES.forEach((p) => {
+      FILTERS.slice(1, 7).forEach((p) => {
         const act = state.batchPresetId === p.id;
         const b = document.createElement('button');
-        b.className = `shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border ${act ? 'bg-[#FF5E8E] text-white border-[#FF5E8E]' : 'bg-white/70 text-zinc-700 border-white'}`;
+        b.className = `shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border ${act ? 'bg-[#FF6B9A] text-white border-[#FF6B9A]' : 'bg-white/10 text-white/75 border-white/10'}`;
         b.textContent = p.name; b.onclick = () => { state.batchPresetId = p.id; renderBatchFilterStrip(); renderBatchGrid(); };
         s.appendChild(b);
       });
@@ -1675,11 +1772,11 @@
       grid.innerHTML = '';
       const bp = defaultParams(); bp.presetId = state.batchPresetId;
       state.batchItems.forEach((img, idx) => {
-        const card = document.createElement('div'); card.className = 'glass-light rounded-2xl overflow-hidden relative aspect-[3/4]';
+        const card = document.createElement('div'); card.className = 'glass-card rounded-2xl overflow-hidden relative aspect-[3/4]';
         const c = document.createElement('canvas'); c.className = 'w-full h-full object-cover block';
         runMeituFlashPipeline(buildTransformedSource(img, bp, 420), c, bp, false);
         card.appendChild(c);
-        const dl = document.createElement('button'); dl.className = 'absolute bottom-2 right-2 px-2.5 py-1 rounded-full bg-black/65 text-white text-[10px] font-bold'; dl.textContent = 'HD ↓';
+        const dl = document.createElement('button'); dl.className = 'absolute bottom-2 right-2 px-2.5 py-1 rounded-full bg-black/70 text-white text-[10px] font-bold'; dl.textContent = 'HD';
         dl.onclick = () => exportSingleBatch(img, idx); card.appendChild(dl); grid.appendChild(card);
       });
     }
@@ -1709,7 +1806,7 @@
         ctx.save(); ctx.beginPath(); ctx.roundRect(r.x, r.y, r.w, r.h, rad); ctx.clip();
         const img = state.collageImages[idx];
         if (img) { const s = Math.max(r.w / img.width, r.h / img.height); ctx.drawImage(img, r.x + (r.w - img.width * s) / 2, r.y + (r.h - img.height * s) / 2, img.width * s, img.height * s); }
-        else { ctx.fillStyle = '#E5E7EB'; ctx.fillRect(r.x, r.y, r.w, r.h); if (!isExport) { ctx.fillStyle = '#6B7280'; ctx.font = `700 ${Math.round(28 * sc)}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(`+ ${idx + 1}`, r.x + r.w / 2, r.y + r.h / 2); } }
+        else { ctx.fillStyle = '#1E1F28'; ctx.fillRect(r.x, r.y, r.w, r.h); if (!isExport) { ctx.fillStyle = '#9CA3AF'; ctx.font = `700 ${Math.round(28 * sc)}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(`+ ${idx + 1}`, r.x + r.w / 2, r.y + r.h / 2); } }
         ctx.restore();
       });
       if (state.collageFlash && state.collageImages.some(Boolean)) {
@@ -1732,12 +1829,12 @@
     document.querySelectorAll('.clayout-btn').forEach(b => b.onclick = () => { state.collageLayout = b.dataset.clayout; syncCollageUI(); renderCollageCanvas($('collagePreviewCanvas'), 900); });
     $('collageGapSlider').oninput = (e) => { state.collageGap = Number(e.target.value); $('cGapVal').textContent = state.collageGap; renderCollageCanvas($('collagePreviewCanvas'), 900); };
     $('collageRadSlider').oninput = (e) => { state.collageRadius = Number(e.target.value); $('cRadVal').textContent = state.collageRadius; renderCollageCanvas($('collagePreviewCanvas'), 900); };
-    $('collageFlashToggleBtn').onclick = () => { state.collageFlash = !state.collageFlash; $('collageFlashToggleBtn').textContent = state.collageFlash ? '⚡ Flash: ON' : 'Flash: OFF'; $('collageFlashToggleBtn').className = `shrink-0 px-3 py-1.5 rounded-full text-xs font-bold ${state.collageFlash ? 'bg-[#FF5E8E] text-white' : 'bg-white/70 text-zinc-700'}`; renderCollageCanvas($('collagePreviewCanvas'), 900); };
+    $('collageFlashToggleBtn').onclick = () => { state.collageFlash = !state.collageFlash; $('collageFlashToggleBtn').textContent = state.collageFlash ? 'Flash: ON' : 'Flash: OFF'; $('collageFlashToggleBtn').className = `shrink-0 px-3 py-1.5 rounded-full text-xs font-bold ${state.collageFlash ? 'bg-[#FF6B9A] text-white' : 'bg-white/10 text-white/70'}`; renderCollageCanvas($('collagePreviewCanvas'), 900); };
     $('collageToEditorBtn').onclick = () => { const c = document.createElement('canvas'); renderCollageCanvas(c, 1800, true); const img = new Image(); img.onload = () => openEditor(img, null, 'original'); img.src = c.toDataURL('image/png'); };
     function syncCollageUI() {
-      document.querySelectorAll('.clayout-btn').forEach(b => { const act = b.dataset.clayout === state.collageLayout; b.className = `clayout-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border ${act ? 'bg-zinc-900 text-white border-zinc-900' : 'bg-white/70 text-zinc-700 border-white'}`; });
+      document.querySelectorAll('.clayout-btn').forEach(b => { const act = b.dataset.clayout === state.collageLayout; b.className = `clayout-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border ${act ? 'bg-white text-zinc-950 border-white' : 'bg-white/10 text-white/75 border-white/10'}`; });
       const sw = $('collageBgSwatches'); sw.innerHTML = '';
-      COLLAGE_BGS.forEach(c => { const b = document.createElement('button'); b.className = `w-6 h-6 rounded-full border-2 ${state.collageBg === c ? 'border-[#FF5E8E] scale-110' : 'border-zinc-300'}`; b.style.backgroundColor = c; b.onclick = () => { state.collageBg = c; syncCollageUI(); renderCollageCanvas($('collagePreviewCanvas'), 900); }; sw.appendChild(b); });
+      COLLAGE_BGS.forEach(c => { const b = document.createElement('button'); b.className = `w-6 h-6 rounded-full border-2 ${state.collageBg === c ? 'border-[#FF6B9A] scale-110' : 'border-white/25'}`; b.style.backgroundColor = c; b.onclick = () => { state.collageBg = c; syncCollageUI(); renderCollageCanvas($('collagePreviewCanvas'), 900); }; sw.appendChild(b); });
     }
 
     // ==========================================
@@ -1747,8 +1844,9 @@
       state.originalImage = img; state.params = defaultParams(); state.params.presetId = presetId;
       state.selectedLayerId = null; $('deleteLayerBtn').classList.add('hidden');
       state.historyStack = []; state.historyIdx = -1; resetZoom();
+      generateFilterThumbnails(img);
       pushHistory(); switchView('editor');
-      if (initialTool) openToolDrawer(initialTool); else closeToolDrawer();
+      if (initialTool) openToolDrawer(initialTool); else closeToolDrawer(false);
       scheduleRender();
     }
 
@@ -1764,12 +1862,11 @@
       if (act === 'camera') switchView('camera');
       else if (act === 'batch') switchView('batch');
       else if (act === 'collage') switchView('collage');
-      else if (act === 'edit') triggerPicker(null);
-      else triggerPicker(act);
+      else if (act === 'edit') triggerPicker(null); // Direct photo picker -> Editor
+      else triggerPicker(act); // beautify, bokeh, presets -> Direct picker -> tool drawer
     });
     document.querySelectorAll('.pill-nav-btn').forEach(b => b.onclick = () => switchView(b.dataset.nav));
     document.querySelectorAll('[data-back-home]').forEach(b => b.onclick = () => switchView('home'));
-    $('headerNewEditBtn').onclick = () => triggerPicker(null);
     $('editorBackBtn').onclick = () => switchView('home');
 
     function openHistoryPreview(item, url) {
@@ -1797,8 +1894,8 @@
       LANGUAGES.forEach((l) => {
         const act = state.lang === l.code;
         const b = document.createElement('button');
-        b.className = `px-3 py-2.5 rounded-2xl text-xs font-bold flex items-center gap-2 border transition ${act ? 'bg-[#FF5E8E] text-white border-[#FF5E8E]' : 'bg-white/70 text-zinc-800 border-white'}`;
-        b.innerHTML = `<span>${l.flag}</span><span>${l.label}</span>`;
+        b.className = `px-3 py-2.5 rounded-2xl text-xs font-bold flex items-center gap-2 border transition ${act ? 'bg-[#FF6B9A] text-white border-[#FF6B9A]' : 'bg-white/10 text-white/85 border-white/10'}`;
+        b.innerHTML = `<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-black/25">${l.badge}</span><span>${l.label}</span>`;
         b.onclick = () => { state.lang = l.code; localStorage.setItem('fg_lang', l.code); applyTranslations(); $('langModal').classList.add('hidden'); $('langModal').classList.remove('flex'); };
         grid.appendChild(b);
       });
@@ -1819,7 +1916,7 @@
       ctx.fillStyle = '#18181F'; ctx.beginPath(); ctx.moveTo(275, 830); ctx.quadraticCurveTo(450, 795, 625, 830); ctx.lineTo(680, 1600); ctx.lineTo(220, 1600); ctx.fill();
       const fg = ctx.createRadialGradient(435, 560, 20, 450, 585, 150); fg.addColorStop(0, '#E3B098'); fg.addColorStop(1, '#BE836B');
       ctx.fillStyle = fg; ctx.beginPath(); ctx.ellipse(450, 585, 118, 145, 0, 0, Math.PI * 2); ctx.fill();
-      const img = new Image(); img.onload = () => openEditor(img, null, 'flash-glow'); img.src = c.toDataURL('image/jpeg', 0.95);
+      const img = new Image(); img.onload = () => openEditor(img, 'filters', 'flash-glow'); img.src = c.toDataURL('image/jpeg', 0.95);
     };
 
     // Boot
