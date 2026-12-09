@@ -10,9 +10,9 @@
   <meta name="theme-color" content="#F7F4FB" id="themeColorMeta" />
   <title>FlashGlow ✨ — iOS 27 Liquid Glass Studio</title>
 
-  <!-- Embedded High-Res Glassmorphic FlashGlow App Icon & Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FF5E9C'/%3E%3Cstop offset='50%25' stop-color='%23FF8FB8'/%3E%3Cstop offset='100%25' stop-color='%238EC5FC'/%3E%3C/linearGradient%3E%3ClinearGradient id='glass' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='rgba(255,255,255,0.65)'/%3E%3Cstop offset='100%25' stop-color='rgba(255,255,255,0.12)'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='120' fill='url(%23bg)'/%3E%3Crect x='48' y='48' width='416' height='416' rx='96' fill='url(%23glass)' stroke='rgba(255,255,255,0.85)' stroke-width='6'/%3E%3Ccircle cx='256' cy='256' r='116' fill='rgba(255,255,255,0.22)' stroke='rgba(255,255,255,0.9)' stroke-width='8'/%3E%3Cpath d='M256 140 L276 236 L372 256 L276 276 L256 372 L236 276 L140 256 L236 236 Z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FF5E9C'/%3E%3Cstop offset='50%25' stop-color='%23FF8FB8'/%3E%3Cstop offset='100%25' stop-color='%238EC5FC'/%3E%3C/linearGradient%3E%3ClinearGradient id='glass' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='rgba(255,255,255,0.65)'/%3E%3Cstop offset='100%25' stop-color='rgba(255,255,255,0.12)'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='120' fill='url(%23bg)'/%3E%3Crect x='48' y='48' width='416' height='416' rx='96' fill='url(%23glass)' stroke='rgba(255,255,255,0.85)' stroke-width='6'/%3E%3Ccircle cx='256' cy='256' r='116' fill='rgba(255,255,255,0.22)' stroke='rgba(255,255,255,0.9)' stroke-width='8'/%3E%3Cpath d='M256 140 L276 236 L372 256 L276 276 L256 372 L236 276 L140 256 L236 236 Z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <!-- Dynamic PNG App Icon Links (Populated on Boot via Canvas) -->
+  <link id="dynamicFavicon" rel="icon" type="image/png" href="" />
+  <link id="dynamicAppleIcon" rel="apple-touch-icon" href="" />
 
   <!-- Fonts: Inter + Noto Sans Myanmar -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,7 +39,7 @@
       margin: 0; padding: 0; width: 100%; height: 100%;
       font-family: 'Noto Sans Myanmar', 'Inter', -apple-system, sans-serif;
       overscroll-behavior: none; overflow: hidden;
-      background: #F7F4FB;
+      background: #09090d;
     }
 
     /* Safe Area Utilities */
@@ -55,24 +55,24 @@
     ===================================================================== */
     .ios27-mesh-bg {
       background:
-        radial-gradient(circle at 12% 14%, rgba(255, 182, 213, 0.55) 0%, transparent 45%),
-        radial-gradient(circle at 88% 18%, rgba(162, 210, 255, 0.52) 0%, transparent 48%),
-        radial-gradient(circle at 50% 88%, rgba(224, 195, 252, 0.45) 0%, transparent 55%),
+        radial-gradient(circle at 12% 14%, rgba(255, 182, 213, 0.52) 0%, transparent 45%),
+        radial-gradient(circle at 88% 18%, rgba(162, 210, 255, 0.50) 0%, transparent 48%),
+        radial-gradient(circle at 50% 88%, rgba(224, 195, 252, 0.42) 0%, transparent 55%),
         linear-gradient(160deg, #FCF8FF 0%, #F5F7FC 52%, #FFF5FA 100%);
     }
 
     .glass-light {
-      background: rgba(255, 255, 255, 0.58);
-      backdrop-filter: blur(28px) saturate(185%);
-      -webkit-backdrop-filter: blur(28px) saturate(185%);
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.60);
+      backdrop-filter: blur(26px) saturate(185%);
+      -webkit-backdrop-filter: blur(26px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.88);
       box-shadow:
         0 10px 30px -10px rgba(31, 38, 135, 0.10),
         inset 0 1px 1px rgba(255, 255, 255, 0.95);
     }
 
     .glass-pill-nav {
-      background: rgba(255, 255, 255, 0.68);
+      background: rgba(255, 255, 255, 0.72);
       backdrop-filter: blur(32px) saturate(200%);
       -webkit-backdrop-filter: blur(32px) saturate(200%);
       border: 1px solid rgba(255, 255, 255, 0.92);
@@ -81,34 +81,37 @@
         inset 0 1.5px 1px rgba(255, 255, 255, 1);
     }
 
-    .glass-dark {
-      background: rgba(18, 18, 24, 0.62);
+    .glass-dark-pill {
+      background: rgba(22, 22, 30, 0.62);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0.5px rgba(255, 255, 255, 0.22);
+    }
+
+    .editor-dock-surface {
+      background: rgba(13, 13, 18, 0.96);
       backdrop-filter: blur(28px) saturate(180%);
       -webkit-backdrop-filter: blur(28px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow:
-        0 12px 32px -8px rgba(0, 0, 0, 0.55),
-        inset 0 1px 0.5px rgba(255, 255, 255, 0.22);
+      border-top: 1px solid rgba(255, 255, 255, 0.10);
     }
 
     .glass-icon-tile {
-      box-shadow:
-        0 10px 20px -6px rgba(255, 77, 141, 0.25),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.65);
+      box-shadow: 0 10px 20px -6px rgba(255, 94, 142, 0.28), inset 0 1.5px 1px rgba(255, 255, 255, 0.65);
     }
 
     /* Precision Liquid Glass Range Slider */
     input[type="range"].ios-slider {
       -webkit-appearance: none; appearance: none;
-      width: 100%; height: 4px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.24); outline: none; cursor: pointer;
+      width: 100%; height: 3.5px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22); outline: none; cursor: pointer;
     }
     input[type="range"].ios-slider::-webkit-slider-thumb {
       -webkit-appearance: none; appearance: none;
-      width: 22px; height: 22px; border-radius: 50%;
-      background: rgba(255, 255, 255, 0.95);
-      border: 2px solid #FF4D8D;
-      box-shadow: 0 3px 12px rgba(255, 77, 141, 0.55);
+      width: 20px; height: 20px; border-radius: 50%;
+      background: #FFFFFF;
+      border: 2px solid #FF5E8E;
+      box-shadow: 0 2px 10px rgba(255, 94, 142, 0.55);
       transition: transform 0.12s ease;
     }
     input[type="range"].ios-slider::-webkit-slider-thumb:active { transform: scale(1.18); }
@@ -121,12 +124,11 @@
       pointer-events: auto !important;
     }
 
-    /* Shutter Flash Animation */
     @keyframes shutterFlashAnim {
-      0% { opacity: 0.95; }
+      0% { opacity: 0.92; }
       100% { opacity: 0; }
     }
-    .shutter-flash-active { animation: shutterFlashAnim 240ms ease-out forwards; }
+    .shutter-flash-active { animation: shutterFlashAnim 220ms ease-out forwards; }
   </style>
 </head>
 <body class="select-none">
@@ -141,28 +143,26 @@
   ========================================================================== -->
   <div id="view-home" class="h-[100dvh] w-full ios27-mesh-bg text-zinc-900 flex flex-col lg:max-w-[540px] lg:mx-auto lg:shadow-2xl relative overflow-hidden">
 
-    <!-- Liquid Glass Top Header -->
+    <!-- Top Header -->
     <header class="shrink-0 px-4 pb-3 safe-top flex items-center justify-between z-20">
       <div class="flex items-center gap-2.5">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#FF4D8D] via-[#FF7A9C] to-[#8EC5FC] flex items-center justify-center text-white shadow-lg shadow-pink-400/30 border border-white/60">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#FF5E8E] via-[#FF85A9] to-[#8EC5FC] flex items-center justify-center text-white shadow-lg shadow-pink-400/30 border border-white/60">
           <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
             <path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z"/>
           </svg>
         </div>
         <div>
-          <h1 class="text-base font-extrabold tracking-tight text-zinc-900 leading-tight">FlashGlow <span class="text-[#FF4D8D]">✨</span></h1>
+          <h1 class="text-base font-extrabold tracking-tight text-zinc-900 leading-tight">FlashGlow <span class="text-[#FF5E8E]">✨</span></h1>
           <p class="text-[11px] font-medium text-zinc-500 leading-tight" data-i18n="appSubtitle">iOS 27 Liquid Glass Studio</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2">
-        <!-- Language Switcher Pill -->
         <button id="openLangModalBtn" class="glass-light px-3 py-1.5 rounded-full text-xs font-bold text-zinc-800 flex items-center gap-1.5 active:scale-95 transition">
           <span>🌐</span>
           <span id="currentLangBadge">မြန်မာ</span>
         </button>
-        <!-- Quick New Edit -->
-        <button id="headerNewEditBtn" class="w-9 h-9 rounded-full bg-gradient-to-tr from-[#FF4D8D] to-[#FF7A59] text-white flex items-center justify-center shadow-md shadow-pink-500/30 active:scale-95 transition" title="New Edit">
+        <button id="headerNewEditBtn" class="w-9 h-9 rounded-full bg-gradient-to-tr from-[#FF5E8E] to-[#FF7A59] text-white flex items-center justify-center shadow-md shadow-pink-500/30 active:scale-95 transition" title="New Edit">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
           </svg>
@@ -170,13 +170,12 @@
       </div>
     </header>
 
-    <!-- Scrollable Dashboard Body (extra bottom padding for Floating Pill Nav) -->
+    <!-- Scrollable Dashboard Body -->
     <main class="flex-1 overflow-y-auto no-scrollbar px-4 pt-1 pb-28 space-y-5">
 
-      <!-- HERO LIQUID GLASS BENTO CARDS -->
+      <!-- HERO ACTION CARDS -->
       <section class="grid grid-cols-2 gap-3">
-        <!-- Card 1: Edit Photo -->
-        <button data-home-action="edit" class="relative overflow-hidden rounded-[28px] p-4 h-36 text-left bg-gradient-to-br from-[#FF4D8D]/90 via-[#FF6B9E]/90 to-[#FF94B8]/90 text-white border border-white/60 shadow-xl shadow-pink-500/20 active:scale-[0.97] transition flex flex-col justify-between">
+        <button data-home-action="edit" class="relative overflow-hidden rounded-[28px] p-4 h-36 text-left bg-gradient-to-br from-[#FF5E8E]/92 via-[#FF739E]/92 to-[#FFA0BE]/92 text-white border border-white/60 shadow-xl shadow-pink-500/20 active:scale-[0.97] transition flex flex-col justify-between">
           <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-white/25 blur-xl"></div>
           <div class="w-11 h-11 rounded-2xl bg-white/25 backdrop-blur-md border border-white/40 flex items-center justify-center">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -189,8 +188,7 @@
           </div>
         </button>
 
-        <!-- Card 2: Live Camera -->
-        <button data-home-action="camera" class="relative overflow-hidden rounded-[28px] p-4 h-36 text-left bg-gradient-to-br from-[#5B8DEF]/90 via-[#7C6FF6]/90 to-[#B07CF7]/90 text-white border border-white/60 shadow-xl shadow-indigo-500/20 active:scale-[0.97] transition flex flex-col justify-between">
+        <button data-home-action="camera" class="relative overflow-hidden rounded-[28px] p-4 h-36 text-left bg-gradient-to-br from-[#5B8DEF]/92 via-[#7C6FF6]/92 to-[#B07CF7]/92 text-white border border-white/60 shadow-xl shadow-indigo-500/20 active:scale-[0.97] transition flex flex-col justify-between">
           <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-white/25 blur-xl"></div>
           <div class="w-11 h-11 rounded-2xl bg-white/25 backdrop-blur-md border border-white/40 flex items-center justify-center">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -205,91 +203,68 @@
         </button>
       </section>
 
-      <!-- 8 GLASS FEATURE ICONS GRID -->
+      <!-- QUICK FEATURE ICONS GRID -->
       <section class="glass-light rounded-[28px] p-4">
-        <div class="grid grid-cols-4 gap-y-4 gap-x-2">
-          <button data-home-action="flash-glow" class="flex flex-col items-center gap-1.5 active:scale-95 transition">
-            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#FF4D8D] to-[#FF85B3] text-white flex items-center justify-center glass-icon-tile">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
+        <div class="grid grid-cols-5 gap-2">
+          <button data-home-action="flash" class="flex flex-col items-center gap-1.5 active:scale-95 transition">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#FF5E8E] to-[#FF8BB0] text-white flex items-center justify-center glass-icon-tile">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
             </div>
-            <span class="text-[11px] font-semibold text-zinc-800 truncate max-w-full" data-i18n="featFlash">Flash Glow</span>
+            <span class="text-[10px] font-semibold text-zinc-800 truncate max-w-full" data-i18n="featFlash">Flash</span>
           </button>
 
-          <button data-home-action="beauty" class="flex flex-col items-center gap-1.5 active:scale-95 transition">
-            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#FF7A59] to-[#FFB07C] text-white flex items-center justify-center glass-icon-tile">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.182 15.182a4.5 4.5 0 01-6.364 0M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <button data-home-action="beautify" class="flex flex-col items-center gap-1.5 active:scale-95 transition">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#FF7A59] to-[#FFB07C] text-white flex items-center justify-center glass-icon-tile">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.182 15.182a4.5 4.5 0 01-6.364 0M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             </div>
-            <span class="text-[11px] font-semibold text-zinc-800 truncate max-w-full" data-i18n="featBeauty">အလှပြင်</span>
+            <span class="text-[10px] font-semibold text-zinc-800 truncate max-w-full" data-i18n="featBeauty">အလှပြင်</span>
           </button>
 
-          <button data-home-action="blur" class="flex flex-col items-center gap-1.5 active:scale-95 transition">
-            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#38BDF8] to-[#60A5FA] text-white flex items-center justify-center glass-icon-tile">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>
+          <button data-home-action="bokeh" class="flex flex-col items-center gap-1.5 active:scale-95 transition">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#38BDF8] to-[#60A5FA] text-white flex items-center justify-center glass-icon-tile">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>
             </div>
-            <span class="text-[11px] font-semibold text-zinc-800 truncate max-w-full" data-i18n="featBokeh">နောက်ခံဝါး</span>
-          </button>
-
-          <button data-home-action="text" class="flex flex-col items-center gap-1.5 active:scale-95 transition">
-            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#F59E0B] to-[#FBBF24] text-white flex items-center justify-center glass-icon-tile">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M12 6v14M8 20h8"/></svg>
-            </div>
-            <span class="text-[11px] font-semibold text-zinc-800 truncate max-w-full" data-i18n="featText">စာသား</span>
-          </button>
-
-          <button data-home-action="stickers" class="flex flex-col items-center gap-1.5 active:scale-95 transition">
-            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#EC4899] to-[#F472B6] text-white flex items-center justify-center glass-icon-tile">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
-            </div>
-            <span class="text-[11px] font-semibold text-zinc-800 truncate max-w-full" data-i18n="featSticker">စတစ်ကာ</span>
-          </button>
-
-          <button data-home-action="crop" class="flex flex-col items-center gap-1.5 active:scale-95 transition">
-            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#10B981] to-[#34D399] text-white flex items-center justify-center glass-icon-tile">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5z"/></svg>
-            </div>
-            <span class="text-[11px] font-semibold text-zinc-800 truncate max-w-full" data-i18n="featFrame">ဘောင်</span>
+            <span class="text-[10px] font-semibold text-zinc-800 truncate max-w-full" data-i18n="featBokeh">နောက်ခံဝါး</span>
           </button>
 
           <button data-home-action="batch" class="flex flex-col items-center gap-1.5 active:scale-95 transition">
-            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#8B5CF6] to-[#A78BFA] text-white flex items-center justify-center glass-icon-tile">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0l4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0l-5.571 3-5.571-3"/></svg>
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#8B5CF6] to-[#A78BFA] text-white flex items-center justify-center glass-icon-tile">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0l4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0l-5.571 3-5.571-3"/></svg>
             </div>
-            <span class="text-[11px] font-semibold text-zinc-800 truncate max-w-full" data-i18n="featBatch">အများပြင်</span>
+            <span class="text-[10px] font-semibold text-zinc-800 truncate max-w-full" data-i18n="featBatch">အများပြင်</span>
           </button>
 
           <button data-home-action="collage" class="flex flex-col items-center gap-1.5 active:scale-95 transition">
-            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#6366F1] to-[#818CF8] text-white flex items-center justify-center glass-icon-tile">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/></svg>
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#6366F1] to-[#818CF8] text-white flex items-center justify-center glass-icon-tile">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/></svg>
             </div>
-            <span class="text-[11px] font-semibold text-zinc-800 truncate max-w-full" data-i18n="featCollage">ပုံဆက်</span>
+            <span class="text-[10px] font-semibold text-zinc-800 truncate max-w-full" data-i18n="featCollage">ပုံဆက်</span>
           </button>
         </div>
       </section>
 
-      <!-- HISTORY SECTION (REPLACES TRENDING FILTERS) -->
+      <!-- HISTORY SECTION -->
       <section class="space-y-2.5">
         <div class="flex items-center justify-between px-1">
           <h2 class="text-sm font-bold text-zinc-900 flex items-center gap-1.5">
             <span>🕒</span>
-            <span data-i18n="historyTitle">ပြင်ဆင်ထားသော မှတ်တမ်း (History)</span>
+            <span data-i18n="historyTitle">ပြင်ဆင်ထားသော မှတ်တမ်း</span>
           </h2>
-          <button id="clearHistoryBtn" class="hidden text-[11px] font-semibold text-zinc-500 hover:text-[#FF4D8D] transition" data-i18n="clearAll">အားလုံးရှင်း</button>
+          <button id="clearHistoryBtn" class="hidden text-[11px] font-semibold text-zinc-500 hover:text-[#FF5E8E] transition" data-i18n="clearAll">အားလုံးရှင်း</button>
         </div>
 
-        <!-- Empty History State -->
         <div id="historyEmptyState" class="glass-light rounded-[24px] p-6 text-center space-y-2">
-          <div class="w-12 h-12 mx-auto rounded-2xl bg-pink-100/80 text-[#FF4D8D] flex items-center justify-center text-xl">✨</div>
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-pink-100/80 text-[#FF5E8E] flex items-center justify-center text-xl">✨</div>
           <p class="text-xs font-semibold text-zinc-700" data-i18n="historyEmpty">မှတ်တမ်း မရှိသေးပါ</p>
           <p class="text-[11px] text-zinc-500" data-i18n="historyEmptySub">ဓာတ်ပုံပြင်ဆင် သို့မဟုတ် ကင်မရာဖြင့်ရိုက်ယူပါက ဤနေရာတွင် အလိုအလျောက် သိမ်းပေးပါမည်။</p>
-          <button id="tryDemoBtn" class="mt-1 px-4 py-1.5 rounded-full bg-white/80 border border-pink-200 text-[11px] font-bold text-[#FF4D8D] shadow-sm active:scale-95 transition" data-i18n="tryDemo">နမူနာပုံဖြင့် စမ်းသပ်ရန်</button>
+          <button id="tryDemoBtn" class="mt-1 px-4 py-1.5 rounded-full bg-white/85 border border-pink-200 text-[11px] font-bold text-[#FF5E8E] shadow-sm active:scale-95 transition" data-i18n="tryDemo">နမူနာပုံဖြင့် စမ်းသပ်ရန်</button>
         </div>
 
-        <!-- History Grid -->
         <div id="historyGrid" class="hidden grid-cols-3 gap-2.5"></div>
       </section>
     </main>
 
-    <!-- FLOATING iOS 27 LIQUID GLASS PILL BOTTOM NAV -->
+    <!-- FLOATING iOS 27 LIQUID GLASS PILL BOTTOM TAB BAR -->
     <nav class="fixed floating-nav-pos left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[440px] glass-pill-nav rounded-full p-1.5 grid grid-cols-4 gap-1 z-30">
       <button data-nav="home" class="pill-nav-btn flex flex-col items-center justify-center py-2 rounded-full transition">
         <svg class="w-5 h-5 mb-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M11.47 3.84a.75.75 0 011.06 0l8.69 8.69a.75.75 0 101.06-1.06l-8.689-8.69a2.25 2.25 0 00-3.182 0l-8.69 8.69a.75.75 0 001.061 1.06l8.69-8.69z"/><path d="M12 5.432l8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 01-.75-.75v-4.5a.75.75 0 00-.75-.75h-3a.75.75 0 00-.75.75V21a.75.75 0 01-.75.75H5.625a1.875 1.875 0 01-1.875-1.875v-6.198a2.29 2.29 0 00.091-.086L12 5.43z"/></svg>
@@ -311,182 +286,151 @@
   </div>
 
   <!-- =========================================================================
-       VIEW 2: FULL-SCREEN 9:16 EDGE-TO-EDGE LIQUID GLASS EDITOR
+       VIEW 2: ULTRA-CLEAN UNCLUTTERED STUDIO PHOTO EDITOR
+       (Flex Column: Stage takes ~82% cleanly above the 1-row dock, ZERO overlap!)
   ========================================================================== -->
-  <div id="view-editor" class="hidden fixed inset-0 w-full h-[100dvh] bg-black text-white overflow-hidden">
+  <div id="view-editor" class="hidden fixed inset-0 w-full h-[100dvh] bg-[#09090d] text-white flex-col overflow-hidden">
 
-    <!-- EDGE-TO-EDGE FULL-SCREEN CANVAS STAGE (Supports Pinch-to-Zoom & Pan) -->
-    <div id="editorViewport" class="absolute inset-0 flex items-center justify-center overflow-hidden touch-none">
-      <div id="zoomTransformWrap" class="relative w-full h-full flex items-center justify-center will-change-transform" style="transform-origin: center center;">
-        <canvas id="previewCanvas" class="max-w-full max-h-full object-contain block"></canvas>
-        <canvas id="originalCanvas" class="hidden absolute max-w-full max-h-full object-contain pointer-events-none"></canvas>
-      </div>
-    </div>
-
-    <!-- FLOATING LIQUID GLASS TOP BAR -->
+    <!-- MINIMAL FLOATING TOP BAR -->
     <header class="fixed top-0 left-0 right-0 z-30 px-3 pt-2 safe-top pointer-events-none">
-      <div class="max-w-[640px] mx-auto glass-dark rounded-full px-2.5 py-1.5 flex items-center justify-between gap-1.5 pointer-events-auto">
-        <div class="flex items-center gap-1">
-          <button id="editorBackBtn" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition">
+      <div class="max-w-[680px] mx-auto flex items-center justify-between gap-2 pointer-events-auto">
+        <!-- Left: Back + Undo/Redo -->
+        <div class="flex items-center gap-1.5">
+          <button id="editorBackBtn" class="w-9 h-9 rounded-full glass-dark-pill flex items-center justify-center active:scale-90 transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
           </button>
-          <button id="undoBtn" disabled class="w-8 h-8 rounded-full bg-white/10 disabled:opacity-30 flex items-center justify-center transition">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3"/></svg>
-          </button>
-          <button id="redoBtn" disabled class="w-8 h-8 rounded-full bg-white/10 disabled:opacity-30 flex items-center justify-center transition">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 15l6-6m0 0l-6-6m6 6H9a6 6 0 000 12h3"/></svg>
-          </button>
+          <div class="glass-dark-pill rounded-full p-0.5 flex items-center">
+            <button id="undoBtn" disabled class="w-8 h-8 rounded-full flex items-center justify-center disabled:opacity-30 active:bg-white/15 transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3"/></svg>
+            </button>
+            <button id="redoBtn" disabled class="w-8 h-8 rounded-full flex items-center justify-center disabled:opacity-30 active:bg-white/15 transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 15l6-6m0 0l-6-6m6 6H9a6 6 0 000 12h3"/></svg>
+            </button>
+          </div>
         </div>
 
+        <!-- Center: 2-Segment Liquid Glass Mode Pill (Flash ✨ | Studio) -->
+        <div class="glass-dark-pill rounded-full p-1 flex items-center text-[11px] font-bold">
+          <button id="modeFlashBtn" class="px-3 py-1 rounded-full bg-white text-zinc-900 shadow-sm transition">Flash ✨</button>
+          <button id="modeStudioBtn" class="px-3 py-1 rounded-full text-white/80 hover:text-white transition">Studio</button>
+        </div>
+
+        <!-- Right: Hold-to-Compare Eye + High-Contrast Save HD -->
         <div class="flex items-center gap-1.5">
-          <button id="zoomResetBtn" class="hidden px-2.5 h-7 rounded-full bg-white/15 text-[10px] font-bold">100%</button>
-          <button id="holdBeforeBtn" class="px-2.5 h-8 rounded-full bg-white/10 active:bg-[#FF4D8D] text-[11px] font-semibold transition" data-i18n="btnBefore">မူရင်း</button>
-          <button id="editorSaveHdBtn" class="px-3.5 h-8 rounded-full bg-gradient-to-r from-[#FF4D8D] to-[#FF7A59] text-xs font-bold text-white shadow-lg shadow-pink-500/30 active:scale-95 transition" data-i18n="btnSaveHd">HD သိမ်း</button>
+          <button id="holdBeforeBtn" class="w-9 h-9 rounded-full glass-dark-pill active:bg-[#FF5E8E] flex items-center justify-center transition" title="Hold to Compare">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </button>
+          <button id="editorSaveHdBtn" class="px-4 h-9 rounded-full bg-white text-zinc-950 text-xs font-extrabold shadow-lg active:scale-95 transition" data-i18n="btnSaveHd">Save HD</button>
         </div>
       </div>
     </header>
 
-    <!-- Floating Badges (Before / Delete Layer / Slider HUD) -->
-    <div id="beforeBadge" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-30 px-3 py-1 rounded-full glass-dark text-[11px] font-bold pointer-events-none" data-i18n="badgeBefore">မူရင်းပုံ (Before)</div>
-    <button id="deleteLayerBtn" class="hidden fixed top-20 right-4 z-30 px-3 py-1 rounded-full bg-red-500/90 text-white text-xs font-bold shadow-lg">✕ ဖျက်မည်</button>
-    <div id="sliderHud" class="pointer-events-none fixed top-20 left-1/2 -translate-x-1/2 z-30 px-3.5 py-1 rounded-full glass-dark text-xs font-bold opacity-0 transition-opacity flex items-center gap-2">
-      <span id="sliderHudLabel" class="text-white/80">Flash</span>
-      <span id="sliderHudVal" class="font-mono text-[#FF6B9E]">85%</span>
+    <!-- CLEAN ZERO-CLUTTER PHOTO STAGE (Flex-1: Automatically resizes cleanly above dock/drawer!) -->
+    <div id="editorViewport" class="flex-1 min-h-0 w-full relative flex items-center justify-center overflow-hidden touch-none bg-[#09090d]">
+      <div id="zoomTransformWrap" class="relative w-full h-full flex items-center justify-center will-change-transform" style="transform-origin: center center;">
+        <canvas id="previewCanvas" class="max-w-full max-h-full object-contain block"></canvas>
+        <canvas id="originalCanvas" class="hidden absolute max-w-full max-h-full object-contain pointer-events-none"></canvas>
+      </div>
+
+      <!-- Floating Status Pills (Only appear momentarily when needed) -->
+      <button id="zoomResetBtn" class="hidden absolute top-16 left-1/2 -translate-x-1/2 z-20 px-3 py-1 rounded-full glass-dark-pill text-[11px] font-bold">100%</button>
+      <div id="beforeBadge" class="hidden absolute top-16 left-1/2 -translate-x-1/2 z-20 px-3 py-1 rounded-full glass-dark-pill text-[11px] font-bold pointer-events-none" data-i18n="badgeBefore">မူရင်းပုံ (Before)</div>
+      <button id="deleteLayerBtn" class="hidden absolute top-16 right-4 z-20 px-3 py-1 rounded-full bg-red-500/90 text-white text-xs font-bold shadow-lg">✕ ဖျက်မည်</button>
+      <div id="sliderHud" class="pointer-events-none absolute top-16 left-1/2 -translate-x-1/2 z-20 px-3.5 py-1 rounded-full glass-dark-pill text-xs font-bold opacity-0 transition-opacity flex items-center gap-2">
+        <span id="sliderHudLabel" class="text-white/80">Flash Glow</span>
+        <span id="sliderHudVal" class="font-mono text-[#FF5E8E]">85%</span>
+      </div>
     </div>
 
-    <!-- FLOATING LIQUID GLASS BOTTOM EDITOR DOCK -->
-    <aside class="fixed bottom-0 left-0 right-0 z-30 px-2.5 pb-2 safe-bottom pointer-events-none">
-      <div class="max-w-[640px] mx-auto glass-dark rounded-[28px] overflow-hidden pointer-events-auto">
+    <!-- BOTTOM AREA: EITHER 1-ROW CLEAN DOCK OR COMPACT SLIDE-UP TOOL DRAWER (NEVER BOTH STACKED!) -->
+    <footer class="shrink-0 w-full editor-dock-surface safe-bottom z-30">
+      <div class="max-w-[680px] mx-auto">
 
-        <!-- TIER 1: PRECISION SLIDER -->
-        <div id="sliderDockBar" class="px-4 pt-2.5 pb-2 border-b border-white/10">
-          <div class="flex items-center justify-between mb-1">
-            <div class="flex items-center gap-2">
-              <span id="activeSliderLabel" class="text-[11px] font-semibold text-white/90">Meitu Flash Glow</span>
-              <span id="activeSliderVal" class="text-[11px] font-mono font-bold text-[#FF6B9E]">85%</span>
-            </div>
-            <button id="resetSliderBtn" class="hidden text-[10px] font-bold text-white/70 hover:text-[#FF6B9E] px-2 py-0.5 rounded-full bg-white/10">Reset</button>
-          </div>
-          <input type="range" id="masterSlider" min="0" max="100" value="85" class="ios-slider" />
+        <!-- STATE A: DEFAULT 1-ROW CLEAN TOOL DOCK -->
+        <div id="editorMainDock" class="px-2 py-2.5 flex items-center gap-1 overflow-x-auto no-scrollbar">
+          <button data-open-tool="flash" class="dock-item shrink-0 w-[62px] flex flex-col items-center gap-1 py-1 rounded-xl text-[#FF5E8E] active:scale-90 transition">
+            <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
+            <span class="text-[10px] font-bold" data-i18n="dockFlash">Flash</span>
+          </button>
+          <button data-open-tool="beautify" class="dock-item shrink-0 w-[62px] flex flex-col items-center gap-1 py-1 rounded-xl text-white/80 hover:text-white active:scale-90 transition">
+            <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.182 15.182a4.5 4.5 0 01-6.364 0M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span class="text-[10px] font-medium" data-i18n="dockBeautify">Beautify</span>
+          </button>
+          <button data-open-tool="filters" class="dock-item shrink-0 w-[62px] flex flex-col items-center gap-1 py-1 rounded-xl text-white/80 hover:text-white active:scale-90 transition">
+            <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3a5 5 0 100 10 5 5 0 000-10zM7 12a5 5 0 1010 0M17 12a5 5 0 11-10 0"/></svg>
+            <span class="text-[10px] font-medium" data-i18n="dockFilters">Filters</span>
+          </button>
+          <button data-open-tool="adjust" class="dock-item shrink-0 w-[62px] flex flex-col items-center gap-1 py-1 rounded-xl text-white/80 hover:text-white active:scale-90 transition">
+            <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75"/></svg>
+            <span class="text-[10px] font-medium" data-i18n="dockAdjust">Adjust</span>
+          </button>
+          <button data-open-tool="preset" class="dock-item shrink-0 w-[62px] flex flex-col items-center gap-1 py-1 rounded-xl text-white/80 hover:text-white active:scale-90 transition">
+            <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/></svg>
+            <span class="text-[10px] font-medium" data-i18n="dockPreset">Preset</span>
+          </button>
+          <button data-open-tool="bokeh" class="dock-item shrink-0 w-[62px] flex flex-col items-center gap-1 py-1 rounded-xl text-white/80 hover:text-white active:scale-90 transition">
+            <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>
+            <span class="text-[10px] font-medium" data-i18n="dockBokeh">Bokeh</span>
+          </button>
+          <button data-open-tool="crop" class="dock-item shrink-0 w-[62px] flex flex-col items-center gap-1 py-1 rounded-xl text-white/80 hover:text-white active:scale-90 transition">
+            <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 3.75H6A2.25 2.25 0 003.75 6v1.5M16.5 3.75H18A2.25 2.25 0 0120.25 6v1.5m0 9V18A2.25 2.25 0 0118 20.25h-1.5m-9 0H6A2.25 2.25 0 013.75 18v-1.5"/></svg>
+            <span class="text-[10px] font-medium" data-i18n="dockCrop">Crop</span>
+          </button>
+          <button data-open-tool="text" class="dock-item shrink-0 w-[62px] flex flex-col items-center gap-1 py-1 rounded-xl text-white/80 hover:text-white active:scale-90 transition">
+            <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M12 6v14M8 20h8"/></svg>
+            <span class="text-[10px] font-medium" data-i18n="dockText">Text</span>
+          </button>
+          <button data-open-tool="stickers" class="dock-item shrink-0 w-[62px] flex flex-col items-center gap-1 py-1 rounded-xl text-white/80 hover:text-white active:scale-90 transition">
+            <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
+            <span class="text-[10px] font-medium" data-i18n="dockStickers">Stickers</span>
+          </button>
+          <button data-open-tool="frame" class="dock-item shrink-0 w-[62px] flex flex-col items-center gap-1 py-1 rounded-xl text-white/80 hover:text-white active:scale-90 transition">
+            <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5z"/></svg>
+            <span class="text-[10px] font-medium" data-i18n="dockFrame">Frame</span>
+          </button>
         </div>
 
-        <!-- TIER 2: CONTEXTUAL PANEL -->
-        <div class="px-3 py-2 max-h-[146px] overflow-y-auto no-scrollbar">
-
-          <!-- 1. FLASH & FILTERS + MY PRESETS -->
-          <div id="panel-filters" class="space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-1.5">
-                <button id="catFlashBtn" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#FF4D8D] text-white" data-i18n="catFlash">⚡ Flash Styles</button>
-                <button id="catClassicBtn" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/10 text-white/75" data-i18n="catClassic">Classic</button>
-                <button id="catMyPresetsBtn" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/10 text-white/75" data-i18n="catMyPresets">⭐ My Presets</button>
-              </div>
-              <button id="saveCustomPresetBtn" class="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 text-[10px] font-bold text-pink-200" data-i18n="btnSavePreset">+ သိမ်းမည်</button>
-            </div>
-            <div id="filterStrip" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5"></div>
+        <!-- STATE B: COMPACT SLIDE-UP TOOL DRAWER (Max ~178px, Replaces Dock When Tool Tapped) -->
+        <div id="editorToolDrawer" class="hidden px-4 pt-2.5 pb-2 space-y-2.5">
+          <!-- Single Precision Slider Row (Shown only when tool has adjustable value) -->
+          <div id="drawerSliderWrap" class="flex items-center gap-3">
+            <span id="drawerSliderVal" class="w-9 text-[11px] font-mono font-bold text-[#FF5E8E] text-right">85%</span>
+            <input type="range" id="masterSlider" min="0" max="100" value="85" class="ios-slider flex-1" />
           </div>
 
-          <!-- 2. BEAUTY -->
-          <div id="panel-beauty" class="hidden">
-            <div id="beautyRow" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5"></div>
-          </div>
+          <!-- Single Horizontal Option Strip (Contextual to active tool) -->
+          <div id="drawerOptionsStrip" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5"></div>
 
-          <!-- 3. ADJUST -->
-          <div id="panel-adjust" class="hidden">
-            <div id="adjustRow" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5"></div>
-          </div>
-
-          <!-- 4. BOKEH / BLUR -->
-          <div id="panel-blur" class="hidden space-y-2">
-            <div id="blurModeRow" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
-            <div id="blurFocusWrap" class="hidden flex items-center gap-3 px-1">
-              <span class="text-[10px] text-white/70 shrink-0">Focus Size</span>
-              <input type="range" id="blurFocusSlider" min="15" max="65" value="35" class="ios-slider" />
-            </div>
-          </div>
-
-          <!-- 5. TEXT -->
-          <div id="panel-text" class="hidden space-y-2">
-            <div class="flex items-center gap-1.5">
-              <input type="text" id="textLayerInput" placeholder="စာသားရိုက်ထည့်ပါ..." class="flex-1 bg-white/10 border border-white/15 rounded-full px-3 py-1.5 text-xs text-white placeholder-white/40 focus:outline-none focus:border-[#FF4D8D]" />
-              <button id="addTextBtn" class="px-3.5 py-1.5 rounded-full bg-[#FF4D8D] text-white text-xs font-bold">Add</button>
-            </div>
-            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
-              <div id="textStylesRow" class="flex items-center gap-1.5"></div>
-              <div id="textColorsRow" class="flex items-center gap-1.5 pl-1 border-l border-white/15"></div>
-            </div>
-          </div>
-
-          <!-- 6. STICKERS -->
-          <div id="panel-stickers" class="hidden space-y-1.5">
-            <div id="stickerRow" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5"></div>
-          </div>
-
-          <!-- 7. BRUSH & MOSAIC -->
-          <div id="panel-brush" class="hidden space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <div id="brushModesRow" class="flex items-center gap-1.5"></div>
-              <div class="flex items-center gap-1">
-                <button id="undoStrokeBtn" class="px-2.5 py-1 rounded-full bg-white/10 text-[10px] font-semibold">Undo</button>
-                <button id="clearStrokesBtn" class="px-2.5 py-1 rounded-full bg-red-500/20 text-red-300 text-[10px] font-semibold">Clear</button>
-              </div>
-            </div>
-            <div id="brushColorsRow" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
-          </div>
-
-          <!-- 8. CROP & FRAMES -->
-          <div id="panel-crop" class="hidden space-y-2">
-            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-              <button data-ratio="original" class="ratio-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold border">Free</button>
-              <button data-ratio="9:16" class="ratio-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold border">9:16</button>
-              <button data-ratio="3:4" class="ratio-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold border">3:4</button>
-              <button data-ratio="4:5" class="ratio-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold border">4:5</button>
-              <button data-ratio="1:1" class="ratio-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold border">1:1</button>
-              <button id="rotate90Btn" class="shrink-0 px-2.5 py-1 rounded-full bg-white/10 text-[11px] text-pink-300 font-bold">↻ 90°</button>
-              <button id="flipHBtn" class="shrink-0 px-2.5 py-1 rounded-full bg-white/10 text-[11px]">⇄</button>
-            </div>
-            <div id="frameRow" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+          <!-- Drawer Footer Header: Reset | Tool Title | ✓ Done -->
+          <div class="pt-1 border-t border-white/10 flex items-center justify-between">
+            <button id="drawerResetBtn" class="px-2.5 py-1 rounded-full bg-white/10 text-[11px] font-semibold text-white/75 active:bg-white/20">Reset</button>
+            <span id="drawerTitle" class="text-xs font-bold text-white/95">Flash Glow</span>
+            <button id="drawerDoneBtn" class="w-8 h-8 rounded-full bg-[#FF5E8E] text-white flex items-center justify-center font-bold shadow-md active:scale-90 transition">✓</button>
           </div>
         </div>
 
-        <!-- 8 SCROLLABLE EDITOR TABS -->
-        <nav class="border-t border-white/10 px-2 py-1.5 flex items-center gap-1 overflow-x-auto no-scrollbar">
-          <button data-tab="filters" class="ed-tab shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold transition" data-i18n="tabFilters">⚡ Flash</button>
-          <button data-tab="beauty" class="ed-tab shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold transition" data-i18n="tabBeauty">အလှပြင်</button>
-          <button data-tab="adjust" class="ed-tab shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold transition" data-i18n="tabAdjust">ချိန်ညှိ</button>
-          <button data-tab="blur" class="ed-tab shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold transition" data-i18n="tabBlur">နောက်ခံဝါး</button>
-          <button data-tab="text" class="ed-tab shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold transition" data-i18n="tabText">စာသား</button>
-          <button data-tab="stickers" class="ed-tab shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold transition" data-i18n="tabStickers">စတစ်ကာ</button>
-          <button data-tab="brush" class="ed-tab shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold transition" data-i18n="tabBrush">ဝါး/ပန်းချီ</button>
-          <button data-tab="crop" class="ed-tab shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold transition" data-i18n="tabCrop">ဖြတ်/ဘောင်</button>
-        </nav>
       </div>
-    </aside>
+    </footer>
   </div>
 
   <!-- =========================================================================
        VIEW 3: LIVE FILTER CAMERA (DIRECT SAVE — NO EDITOR REDIRECT)
   ========================================================================== -->
   <div id="view-camera" class="hidden fixed inset-0 w-full h-[100dvh] bg-black text-white overflow-hidden">
-    <!-- Live Video Feed -->
-    <div id="camFrameWrap" class="absolute inset-0 flex items-center justify-center bg-black overflow-hidden">
+    <div class="absolute inset-0 flex items-center justify-center bg-black overflow-hidden">
       <video id="cameraVideo" autoplay playsinline muted class="w-full h-full object-cover transition-all duration-200"></video>
-      <!-- Screen Flash Light Overlay -->
       <div id="camScreenFlash" class="hidden absolute inset-0 bg-white/90 pointer-events-none z-20"></div>
-      <!-- Shutter Blink Overlay -->
       <div id="camShutterBlink" class="pointer-events-none absolute inset-0 bg-white opacity-0 z-20"></div>
-      <!-- Camera Permission Fallback -->
       <div id="camErrorBox" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-zinc-950/95 z-30">
         <div class="text-3xl mb-3">📷</div>
         <p class="text-sm font-semibold text-white mb-2" data-i18n="camErrTitle">ကင်မရာ ဖွင့်ခွင့်မရပါ</p>
-        <p class="text-xs text-zinc-400 mb-5 max-w-xs" data-i18n="camErrSub">Browser Settings တွင် Camera Permission ခွင့်ပြုပေးပါ သို့မဟုတ် ဓာတ်ပုံရွေးပြင်နိုင်ပါသည်။</p>
-        <button id="camRetryBtn" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#FF4D8D] to-[#FF7A59] text-xs font-bold">ပြန်ကြိုးစားမည်</button>
+        <p class="text-xs text-zinc-400 mb-5 max-w-xs" data-i18n="camErrSub">Browser Settings တွင် Camera Permission ခွင့်ပြုပေးပါ။</p>
+        <button id="camRetryBtn" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#FF5E8E] to-[#FF7A59] text-xs font-bold">Retry</button>
       </div>
     </div>
 
-    <!-- Top Floating Camera Controls -->
     <header class="fixed top-0 left-0 right-0 z-30 px-4 pt-2 safe-top">
-      <div class="max-w-[520px] mx-auto glass-dark rounded-full px-3 py-2 flex items-center justify-between">
+      <div class="max-w-[520px] mx-auto glass-dark-pill rounded-full px-3 py-2 flex items-center justify-between">
         <button id="camCloseBtn" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-sm font-bold">✕</button>
         <div class="flex items-center gap-2">
           <button id="camRatioBtn" class="px-3 py-1 rounded-full bg-white/15 text-xs font-bold">9:16</button>
@@ -496,28 +440,19 @@
       </div>
     </header>
 
-    <!-- Bottom Live Filter Selector & Shutter Controls -->
-    <div class="fixed bottom-0 left-0 right-0 z-30 px-3 pb-4 safe-bottom bg-gradient-to-t from-black/85 via-black/45 to-transparent">
+    <div class="fixed bottom-0 left-0 right-0 z-30 px-3 pb-4 safe-bottom bg-gradient-to-t from-black/85 via-black/40 to-transparent">
       <div class="max-w-[520px] mx-auto space-y-4">
-        <!-- Live Filter Strip -->
         <div id="camFilterStrip" class="flex items-center gap-2 overflow-x-auto no-scrollbar px-1 py-1"></div>
-
-        <!-- Shutter Row: Corner Thumbnail + Shutter Button + Gallery Hint -->
         <div class="flex items-center justify-between px-6">
-          <!-- iPhone-Style Corner Thumbnail (Tap to view/save last captured photo) -->
-          <button id="camCornerThumbBtn" class="w-13 h-13 w-[52px] h-[52px] rounded-2xl glass-dark overflow-hidden flex items-center justify-center active:scale-95 transition">
+          <button id="camCornerThumbBtn" class="w-[52px] h-[52px] rounded-2xl glass-dark-pill overflow-hidden flex items-center justify-center active:scale-95 transition">
             <img id="camCornerThumbImg" src="" alt="" class="hidden w-full h-full object-cover" />
             <span id="camCornerThumbEmpty" class="text-lg opacity-50">🖼️</span>
           </button>
-
-          <!-- Shutter Button -->
           <button id="camShutterBtn" class="w-[74px] h-[74px] rounded-full p-1.5 border-[3.5px] border-white bg-white/15 backdrop-blur active:scale-90 transition shadow-2xl">
             <span class="block w-full h-full rounded-full bg-white"></span>
           </button>
-
-          <!-- Direct Save Badge -->
           <div class="w-[52px] text-center">
-            <span class="px-2 py-1 rounded-full glass-dark text-[9px] font-bold text-pink-200 block">HD</span>
+            <span class="px-2 py-1 rounded-full glass-dark-pill text-[9px] font-bold text-pink-200 block">HD</span>
           </div>
         </div>
       </div>
@@ -531,30 +466,26 @@
     <header class="shrink-0 px-4 pb-3 safe-top flex items-center justify-between">
       <button data-back-home class="glass-light px-3.5 py-1.5 rounded-full text-xs font-bold text-zinc-800">← <span data-i18n="navHome">ပင်မ</span></button>
       <h2 class="text-sm font-extrabold text-zinc-900" data-i18n="featBatch">အများပြင် (Batch)</h2>
-      <button id="batchAddPhotosBtn" class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#FF4D8D] to-[#FF7A59] text-white text-xs font-bold shadow-md">+ ပုံရွေး</button>
+      <button id="batchAddPhotosBtn" class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#FF5E8E] to-[#FF7A59] text-white text-xs font-bold shadow-md">+ ပုံရွေး</button>
     </header>
 
     <main class="flex-1 overflow-y-auto no-scrollbar px-4 pb-32 space-y-4">
-      <!-- Filter Selector for Batch -->
       <div class="glass-light rounded-3xl p-3 space-y-2">
         <div class="text-xs font-bold text-zinc-700 px-1" data-i18n="batchPickFilter">Flash Style ရွေးချယ်ပါ</div>
         <div id="batchFilterStrip" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5"></div>
       </div>
 
-      <!-- Empty State -->
       <div id="batchEmpty" class="glass-light rounded-3xl p-8 text-center space-y-3">
         <div class="text-3xl">✨📸</div>
         <p class="text-xs font-semibold text-zinc-700" data-i18n="batchEmptyMsg">ပုံအများကြီးကို တစ်ပြိုင်နက် Flash Glow ထည့်နိုင်ပါသည်</p>
-        <button id="batchEmptyPickBtn" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#FF4D8D] to-[#FF7A59] text-white text-xs font-bold shadow-lg" data-i18n="batchSelectBtn">ပုံများ ရွေးချယ်မည်</button>
+        <button id="batchEmptyPickBtn" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#FF5E8E] to-[#FF7A59] text-white text-xs font-bold shadow-lg" data-i18n="batchSelectBtn">ပုံများ ရွေးချယ်မည်</button>
       </div>
 
-      <!-- Batch Processed Grid -->
       <div id="batchGrid" class="hidden grid-cols-2 gap-3"></div>
     </main>
 
-    <!-- Batch Export All Bar -->
     <div id="batchFooterBar" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[440px] z-20">
-      <button id="batchExportAllBtn" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#FF4D8D] to-[#FF7A59] text-white text-sm font-bold shadow-xl shadow-pink-500/30 active:scale-[0.98] transition" data-i18n="batchExportAll">အားလုံး HD သိမ်းဆည်းမည်</button>
+      <button id="batchExportAllBtn" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#FF5E8E] to-[#FF7A59] text-white text-sm font-bold shadow-xl shadow-pink-500/30 active:scale-[0.98] transition" data-i18n="batchExportAll">အားလုံး HD သိမ်းဆည်းမည်</button>
     </div>
   </div>
 
@@ -565,7 +496,7 @@
     <header class="shrink-0 px-4 pb-3 safe-top flex items-center justify-between">
       <button data-back-home class="glass-light px-3.5 py-1.5 rounded-full text-xs font-bold text-zinc-800">← <span data-i18n="navHome">ပင်မ</span></button>
       <h2 class="text-sm font-extrabold text-zinc-900" data-i18n="featCollage">ပုံဆက် (Collage)</h2>
-      <button id="collageSaveBtn" class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#FF4D8D] to-[#FF7A59] text-white text-xs font-bold shadow-md" data-i18n="btnSaveHd">HD သိမ်း</button>
+      <button id="collageSaveBtn" class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#FF5E8E] to-[#FF7A59] text-white text-xs font-bold shadow-md" data-i18n="btnSaveHd">Save HD</button>
     </header>
 
     <main class="flex-1 min-h-0 flex items-center justify-center px-4 py-2">
@@ -580,7 +511,7 @@
         <button data-clayout="2h" class="clayout-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border">2 (အပေါ်အောက်)</button>
         <button data-clayout="3g" class="clayout-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border">3 Grid</button>
         <button data-clayout="4g" class="clayout-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border">4 Grid</button>
-        <button id="collageFlashToggleBtn" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-[#FF4D8D] text-white">⚡ Flash: ON</button>
+        <button id="collageFlashToggleBtn" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-[#FF5E8E] text-white">⚡ Flash: ON</button>
       </div>
       <div class="grid grid-cols-2 gap-3">
         <div>
@@ -600,7 +531,7 @@
   </div>
 
   <!-- =========================================================================
-       MODALS: LANGUAGE PICKER, HISTORY PREVIEW, CUSTOM PRESET, HD SAVE SHEET
+       MODALS: LANGUAGE, HISTORY, ADD TEXT, SAVE CUSTOM PRESET, TRUE HD SAVE
   ========================================================================== -->
 
   <!-- 1. LANGUAGE PICKER MODAL (13 LANGUAGES) -->
@@ -616,7 +547,7 @@
 
   <!-- 2. HISTORY QUICK PREVIEW SHEET -->
   <div id="historyModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md hidden items-end sm:items-center justify-center sm:p-4">
-    <div class="w-full sm:max-w-md glass-dark rounded-t-[32px] sm:rounded-[32px] p-4 safe-bottom flex flex-col gap-3 text-white">
+    <div class="w-full sm:max-w-md glass-dark-pill rounded-t-[32px] sm:rounded-[32px] p-4 safe-bottom flex flex-col gap-3 text-white">
       <div class="flex items-center justify-between">
         <span id="histModalMeta" class="text-xs font-semibold text-white/75">History Photo</span>
         <button id="closeHistModalBtn" class="w-8 h-8 rounded-full bg-white/15 text-white font-bold">✕</button>
@@ -627,27 +558,39 @@
       <p class="text-[11px] text-center text-pink-200/90" data-i18n="longPressHint">ပုံပေါ်ဖိထားပြီး Save to Photos နှိပ်၍လည်း သိမ်းနိုင်ပါသည်</p>
       <div class="grid grid-cols-3 gap-2">
         <button id="histReEditBtn" class="py-2.5 rounded-2xl bg-white/15 text-xs font-bold" data-i18n="btnReEdit">ပြန်ပြင်မည်</button>
-        <button id="histSaveBtn" class="py-2.5 rounded-2xl bg-gradient-to-r from-[#FF4D8D] to-[#FF7A59] text-xs font-bold" data-i18n="btnSavePhotos">Save HD</button>
+        <button id="histSaveBtn" class="py-2.5 rounded-2xl bg-gradient-to-r from-[#FF5E8E] to-[#FF7A59] text-xs font-bold" data-i18n="btnSavePhotos">Save HD</button>
         <button id="histDeleteBtn" class="py-2.5 rounded-2xl bg-red-500/25 text-red-300 text-xs font-bold" data-i18n="btnDelete">ဖျက်မည်</button>
       </div>
     </div>
   </div>
 
-  <!-- 3. SAVE CUSTOM PRESET MODAL -->
-  <div id="presetModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-md hidden items-center justify-center p-4">
-    <div class="w-full max-w-xs glass-dark rounded-3xl p-5 text-white space-y-3">
-      <h3 class="text-sm font-bold" data-i18n="savePresetTitle">⭐ ကိုယ်ပိုင် Preset သိမ်းရန်</h3>
-      <input type="text" id="customPresetNameInput" placeholder="ဥပမာ - My Soft Flash" class="w-full bg-white/10 border border-white/20 rounded-xl px-3 py-2 text-xs text-white placeholder-white/40 focus:outline-none focus:border-[#FF4D8D]" />
+  <!-- 3. ADD TEXT MODAL -->
+  <div id="textModal" class="fixed inset-0 z-50 bg-black/65 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="w-full max-w-xs glass-dark-pill rounded-3xl p-5 text-white space-y-3">
+      <h3 class="text-sm font-bold">Add Text</h3>
+      <input type="text" id="textModalInput" placeholder="စာသားရိုက်ထည့်ပါ..." class="w-full bg-white/10 border border-white/20 rounded-xl px-3 py-2 text-xs text-white placeholder-white/40 focus:outline-none focus:border-[#FF5E8E]" />
       <div class="flex gap-2">
-        <button id="cancelPresetBtn" class="flex-1 py-2 rounded-xl bg-white/10 text-xs font-bold">Cancel</button>
-        <button id="confirmPresetBtn" class="flex-1 py-2 rounded-xl bg-[#FF4D8D] text-xs font-bold">Save</button>
+        <button id="cancelTextBtn" class="flex-1 py-2 rounded-xl bg-white/10 text-xs font-bold">Cancel</button>
+        <button id="confirmTextBtn" class="flex-1 py-2 rounded-xl bg-[#FF5E8E] text-xs font-bold">Add</button>
       </div>
     </div>
   </div>
 
-  <!-- 4. TRUE HD PWA SAVE SHEET -->
+  <!-- 4. SAVE CUSTOM PRESET MODAL -->
+  <div id="presetModal" class="fixed inset-0 z-50 bg-black/65 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="w-full max-w-xs glass-dark-pill rounded-3xl p-5 text-white space-y-3">
+      <h3 class="text-sm font-bold" data-i18n="savePresetTitle">⭐ ကိုယ်ပိုင် Preset သိမ်းရန်</h3>
+      <input type="text" id="customPresetNameInput" placeholder="ဥပမာ - My Flash Glow" class="w-full bg-white/10 border border-white/20 rounded-xl px-3 py-2 text-xs text-white placeholder-white/40 focus:outline-none focus:border-[#FF5E8E]" />
+      <div class="flex gap-2">
+        <button id="cancelPresetBtn" class="flex-1 py-2 rounded-xl bg-white/10 text-xs font-bold">Cancel</button>
+        <button id="confirmPresetBtn" class="flex-1 py-2 rounded-xl bg-[#FF5E8E] text-xs font-bold">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. TRUE HD PWA SAVE SHEET -->
   <div id="saveModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md hidden items-end sm:items-center justify-center sm:p-4">
-    <div class="w-full sm:max-w-md glass-dark rounded-t-[32px] sm:rounded-[32px] text-white overflow-hidden flex flex-col max-h-[92dvh] safe-bottom">
+    <div class="w-full sm:max-w-md glass-dark-pill rounded-t-[32px] sm:rounded-[32px] text-white overflow-hidden flex flex-col max-h-[92dvh] safe-bottom">
       <div class="px-5 py-3.5 border-b border-white/10 flex items-center justify-between">
         <div>
           <h3 class="text-sm font-extrabold" data-i18n="saveModalTitle">True HD ပုံသိမ်းဆည်းရန်</h3>
@@ -655,7 +598,7 @@
         </div>
         <div class="flex items-center gap-2">
           <div class="flex bg-white/10 p-0.5 rounded-full text-[10px]">
-            <button id="fmtPngBtn" class="px-2.5 py-1 rounded-full bg-[#FF4D8D] text-white font-bold">PNG HD</button>
+            <button id="fmtPngBtn" class="px-2.5 py-1 rounded-full bg-[#FF5E8E] text-white font-bold">PNG HD</button>
             <button id="fmtJpgBtn" class="px-2.5 py-1 rounded-full text-white/70 font-semibold">JPG 98%</button>
           </div>
           <button id="closeSaveModalBtn" class="w-8 h-8 rounded-full bg-white/15 font-bold">✕</button>
@@ -667,7 +610,7 @@
           <img id="exportPreviewImg" src="" alt="FlashGlow True HD" class="allow-save-img max-h-[42dvh] w-auto object-contain rounded-xl" />
         </div>
         <p class="text-[11px] text-pink-200/90 text-center" data-i18n="longPressHint">ပုံပေါ်ဖိထားပြီး Save to Photos နှိပ်၍လည်း သိမ်းနိုင်ပါသည်</p>
-        <button id="nativeShareBtn" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#FF4D8D] to-[#FF7A59] text-white text-sm font-bold shadow-lg shadow-pink-500/30 active:scale-[0.98] transition" data-i18n="btnShareSave">Photos ထဲသိမ်းရန် (Share / Save)</button>
+        <button id="nativeShareBtn" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#FF5E8E] to-[#FF7A59] text-white text-sm font-bold shadow-lg shadow-pink-500/30 active:scale-[0.98] transition" data-i18n="btnShareSave">Photos ထဲသိမ်းရန် (Share / Save)</button>
         <a id="directDownloadLink" href="#" download="FlashGlow_HD.png" class="w-full py-2.5 rounded-full bg-white/12 border border-white/15 text-white text-xs font-bold text-center">Download File</a>
       </div>
     </div>
@@ -675,53 +618,69 @@
 
   <!-- Processing Overlay & Toast -->
   <div id="loadingOverlay" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex-col items-center justify-center gap-3 text-white">
-    <div class="w-10 h-10 border-[3px] border-white/20 border-t-[#FF4D8D] rounded-full animate-spin"></div>
-    <p id="loadingText" class="text-xs font-bold">True HD ပြင်ဆင်နေပါသည်...</p>
+    <div class="w-10 h-10 border-[3px] border-white/20 border-t-[#FF5E8E] rounded-full animate-spin"></div>
+    <p class="text-xs font-bold">True HD ပြင်ဆင်နေပါသည်...</p>
   </div>
 
-  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full glass-dark text-white text-xs font-semibold opacity-0 pointer-events-none transition-opacity duration-200 flex items-center gap-2">
-    <span class="w-2 h-2 rounded-full bg-[#FF4D8D]"></span>
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full glass-dark-pill text-white text-xs font-semibold opacity-0 pointer-events-none transition-opacity duration-200 flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-[#FF5E8E]"></span>
     <span id="toastMsg">Ready</span>
   </div>
 
   <script>
     /**
      * =========================================================================
-     * FLASHGLOW iOS 27 LIQUID GLASS — COMPLETE ENGINE
+     * FLASHGLOW iOS 27 — CLEAN UNCLUTTERED STUDIO & AUTHENTIC MEITU FLASH ENGINE
      * =========================================================================
      */
+    const $ = (id) => document.getElementById(id);
+
+    // Generate sleek PNG App Icon via Canvas for iOS apple-touch-icon & favicon
+    (function generateAppIcon() {
+      try {
+        const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+        const ctx = c.getContext('2d');
+        const bg = ctx.createLinearGradient(0, 0, 512, 512);
+        bg.addColorStop(0, '#FF5E8E'); bg.addColorStop(0.55, '#FF8FB8'); bg.addColorStop(1, '#8EC5FC');
+        ctx.fillStyle = bg; ctx.beginPath(); ctx.roundRect(0, 0, 512, 512, 112); ctx.fill();
+        const gl = ctx.createLinearGradient(0, 48, 0, 464);
+        gl.addColorStop(0, 'rgba(255,255,255,0.55)'); gl.addColorStop(1, 'rgba(255,255,255,0.12)');
+        ctx.fillStyle = gl; ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.roundRect(48, 48, 416, 416, 88); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.moveTo(256, 126); ctx.lineTo(282, 230); ctx.lineTo(386, 256); ctx.lineTo(282, 282);
+        ctx.lineTo(256, 386); ctx.lineTo(230, 282); ctx.lineTo(126, 256); ctx.lineTo(230, 230);
+        ctx.closePath(); ctx.fill();
+        const url = c.toDataURL('image/png');
+        $('dynamicFavicon').href = url;
+        $('dynamicAppleIcon').href = url;
+      } catch (_) {}
+    })();
 
     // ==========================================
-    // 1. MULTI-LANGUAGE I18N (13 ASIAN + ENG)
+    // 1. MULTI-LANGUAGE I18N (13 LANGUAGES)
     // ==========================================
     const LANGUAGES = [
-      { code: 'my', label: 'မြန်မာ', flag: '🇲🇲' },
-      { code: 'en', label: 'English', flag: '🇺🇸' },
-      { code: 'th', label: 'ไทย', flag: '🇹🇭' },
-      { code: 'zh', label: '中文', flag: '🇨🇳' },
-      { code: 'ja', label: '日本語', flag: '🇯🇵' },
-      { code: 'ko', label: '한국어', flag: '🇰🇷' },
-      { code: 'vi', label: 'Tiếng Việt', flag: '🇻🇳' },
-      { code: 'id', label: 'Bahasa Indonesia', flag: '🇮🇩' },
-      { code: 'ms', label: 'Bahasa Melayu', flag: '🇲🇾' },
-      { code: 'tl', label: 'Filipino', flag: '🇵🇭' },
-      { code: 'km', label: 'ភាសាខ្មែរ', flag: '🇰🇭' },
-      { code: 'lo', label: 'ລາວ', flag: '🇱🇦' },
+      { code: 'my', label: 'မြန်မာ', flag: '🇲🇲' }, { code: 'en', label: 'English', flag: '🇺🇸' },
+      { code: 'th', label: 'ไทย', flag: '🇹🇭' }, { code: 'zh', label: '中文', flag: '🇨🇳' },
+      { code: 'ja', label: '日本語', flag: '🇯🇵' }, { code: 'ko', label: '한국어', flag: '🇰🇷' },
+      { code: 'vi', label: 'Tiếng Việt', flag: '🇻🇳' }, { code: 'id', label: 'Bahasa Indonesia', flag: '🇮🇩' },
+      { code: 'ms', label: 'Bahasa Melayu', flag: '🇲🇾' }, { code: 'tl', label: 'Filipino', flag: '🇵🇭' },
+      { code: 'km', label: 'ភាសាខ្មែរ', flag: '🇰🇭' }, { code: 'lo', label: 'ລາວ', flag: '🇱🇦' },
       { code: 'hi', label: 'हिन्दी', flag: '🇮🇳' }
     ];
 
     const I18N = {
       my: {
         appSubtitle: 'iOS 27 Liquid Glass Studio', heroEditTitle: 'ဓာတ်ပုံပြင်ရန်', heroEditSub: 'True HD & Flash Glow',
-        heroCamTitle: 'ကင်မရာ', heroCamSub: 'Live Flash Filter', featFlash: 'Flash Glow', featBeauty: 'အလှပြင်',
-        featBokeh: 'နောက်ခံဝါး', featText: 'စာသား', featSticker: 'စတစ်ကာ', featFrame: 'ဘောင်', featBatch: 'အများပြင်',
-        featCollage: 'ပုံဆက်', historyTitle: 'ပြင်ဆင်ထားသော မှတ်တမ်း', clearAll: 'အားလုံးရှင်း',
-        historyEmpty: 'မှတ်တမ်း မရှိသေးပါ', historyEmptySub: 'ဓာတ်ပုံပြင်ဆင် သို့မဟုတ် ကင်မရာဖြင့်ရိုက်ယူပါက ဤနေရာတွင် အလိုအလျောက် သိမ်းပေးပါမည်။',
+        heroCamTitle: 'ကင်မရာ', heroCamSub: 'Live Flash Filter', featFlash: 'Flash', featBeauty: 'အလှပြင်',
+        featBokeh: 'နောက်ခံဝါး', featBatch: 'အများပြင်', featCollage: 'ပုံဆက်', historyTitle: 'ပြင်ဆင်ထားသော မှတ်တမ်း',
+        clearAll: 'အားလုံးရှင်း', historyEmpty: 'မှတ်တမ်း မရှိသေးပါ', historyEmptySub: 'ဓာတ်ပုံပြင်ဆင် သို့မဟုတ် ကင်မရာဖြင့်ရိုက်ယူပါက ဤနေရာတွင် အလိုအလျောက် သိမ်းပေးပါမည်။',
         tryDemo: 'နမူနာပုံဖြင့် စမ်းသပ်ရန်', navHome: 'ပင်မ', navCamera: 'ကင်မရာ', navBatch: 'အများပြင်', navCollage: 'ပုံဆက်',
-        btnBefore: 'မူရင်း', btnSaveHd: 'HD သိမ်း', badgeBefore: 'မူရင်းပုံ (Before)', catFlash: '⚡ Flash ၆ မျိုး',
-        catClassic: 'Classic', catMyPresets: '⭐ ကိုယ်ပိုင်', btnSavePreset: '+ သိမ်းမည်', tabFilters: '⚡ Flash',
-        tabBeauty: 'အလှပြင်', tabAdjust: 'ချိန်ညှိ', tabBlur: 'နောက်ခံဝါး', tabText: 'စာသား', tabStickers: 'စတစ်ကာ',
-        tabBrush: 'ဝါး/ပန်းချီ', tabCrop: 'ဖြတ်/ဘောင်', selectLang: 'ဘာသာစကား ရွေးချယ်ပါ',
+        btnSaveHd: 'Save HD', badgeBefore: 'မူရင်းပုံ (Before)', dockFlash: 'Flash', dockBeautify: 'အလှပြင်',
+        dockFilters: 'ဖစ်တာ', dockAdjust: 'ချိန်ညှိ', dockPreset: 'Preset', dockBokeh: 'နောက်ခံဝါး', dockCrop: 'ဖြတ်/လှည့်',
+        dockText: 'စာသား', dockStickers: 'စတစ်ကာ', dockFrame: 'ဘောင်', selectLang: 'ဘာသာစကား ရွေးချယ်ပါ',
         saveModalTitle: 'True HD ပုံသိမ်းဆည်းရန်', longPressHint: 'ပုံပေါ်ဖိထားပြီး Save to Photos နှိပ်၍လည်း သိမ်းနိုင်ပါသည်',
         btnShareSave: 'Photos ထဲသိမ်းရန် (Share / Save)', btnReEdit: 'ပြန်ပြင်မည်', btnSavePhotos: 'Save HD', btnDelete: 'ဖျက်မည်',
         batchPickFilter: 'Flash Style ရွေးချယ်ပါ', batchEmptyMsg: 'ပုံအများကြီးကို တစ်ပြိုင်နက် Flash Glow ထည့်နိုင်ပါသည်',
@@ -729,31 +688,29 @@
       },
       en: {
         appSubtitle: 'iOS 27 Liquid Glass Studio', heroEditTitle: 'Edit Photo', heroEditSub: 'True HD & Flash Glow',
-        heroCamTitle: 'Live Camera', heroCamSub: 'Direct Save Filters', featFlash: 'Flash Glow', featBeauty: 'Beauty',
-        featBokeh: 'Bokeh', featText: 'Text', featSticker: 'Stickers', featFrame: 'Frames', featBatch: 'Batch Edit',
-        featCollage: 'Collage', historyTitle: 'Recent History', clearAll: 'Clear All',
-        historyEmpty: 'No History Yet', historyEmptySub: 'Edited photos and camera captures are automatically saved here.',
+        heroCamTitle: 'Flash Camera', heroCamSub: 'Direct Save Filters', featFlash: 'Flash', featBeauty: 'Beautify',
+        featBokeh: 'Bokeh', featBatch: 'Batch', featCollage: 'Collage', historyTitle: 'Recent History',
+        clearAll: 'Clear All', historyEmpty: 'No History Yet', historyEmptySub: 'Edited photos and camera captures are automatically saved here.',
         tryDemo: 'Try Demo Portrait', navHome: 'Home', navCamera: 'Camera', navBatch: 'Batch', navCollage: 'Collage',
-        btnBefore: 'Before', btnSaveHd: 'Save HD', badgeBefore: 'Original (Before)', catFlash: '⚡ 6 Flash Styles',
-        catClassic: 'Classic', catMyPresets: '⭐ My Presets', btnSavePreset: '+ Save', tabFilters: '⚡ Flash',
-        tabBeauty: 'Beauty', tabAdjust: 'Adjust', tabBlur: 'Bokeh', tabText: 'Text', tabStickers: 'Stickers',
-        tabBrush: 'Brush', tabCrop: 'Crop/Frame', selectLang: 'Select Language',
+        btnSaveHd: 'Save HD', badgeBefore: 'Original (Before)', dockFlash: 'Flash', dockBeautify: 'Beautify',
+        dockFilters: 'Filters', dockAdjust: 'Adjust', dockPreset: 'Preset', dockBokeh: 'Bokeh', dockCrop: 'Crop',
+        dockText: 'Text', dockStickers: 'Stickers', dockFrame: 'Frame', selectLang: 'Select Language',
         saveModalTitle: 'True HD Export', longPressHint: 'Long-press image and tap Save to Photos on iPhone PWA',
         btnShareSave: 'Save to Photos (Share)', btnReEdit: 'Re-Edit', btnSavePhotos: 'Save HD', btnDelete: 'Delete',
         batchPickFilter: 'Select Flash Style', batchEmptyMsg: 'Apply Flash Glow to multiple photos at once',
         batchSelectBtn: 'Select Photos', batchExportAll: 'Export All in HD', savePresetTitle: '⭐ Save Custom Preset'
       },
-      th: { heroEditTitle: 'แต่งรูปภาพ', heroCamTitle: 'กล้องสด', featBeauty: 'บิวตี้', featBokeh: 'เบลอหลัง', featText: 'ข้อความ', featSticker: 'สติกเกอร์', featFrame: 'กรอบรูป', featBatch: 'แต่งหลายรูป', featCollage: 'รวมภาพ', historyTitle: 'ประวัติการแต่งรูป', navHome: 'หน้าหลัก', navCamera: 'กล้อง', navBatch: 'หลายรูป', navCollage: 'รวมภาพ', btnSaveHd: 'บันทึก HD', selectLang: 'เลือกภาษา' },
-      zh: { heroEditTitle: '美化图片', heroCamTitle: '闪光相机', featBeauty: '人像美容', featBokeh: '背景虚化', featText: '文字', featSticker: '贴纸', featFrame: '边框', featBatch: '批量修图', featCollage: '拼图', historyTitle: '历史记录', navHome: '首页', navCamera: '相机', navBatch: '批量', navCollage: '拼图', btnSaveHd: '高清保存', selectLang: '选择语言' },
-      ja: { heroEditTitle: '写真を編集', heroCamTitle: 'カメラ', featBeauty: '美肌補正', featBokeh: 'ボケ', featText: 'テキスト', featSticker: 'スタンプ', featFrame: 'フレーム', featBatch: '一括編集', featCollage: 'コラージュ', historyTitle: '履歴', navHome: 'ホーム', navCamera: 'カメラ', navBatch: '一括', navCollage: 'コラージュ', btnSaveHd: 'HD保存', selectLang: '言語を選択' },
-      ko: { heroEditTitle: '사진 편집', heroCamTitle: '라이브 카메라', featBeauty: '뷰티', featBokeh: '배경 흐림', featText: '텍스트', featSticker: '스티커', featFrame: '프레임', featBatch: '일괄 편집', featCollage: '콜라주', historyTitle: '최근 기록', navHome: '홈', navCamera: '카메라', navBatch: '일괄', navCollage: '콜라주', btnSaveHd: 'HD 저장', selectLang: '언어 선택' },
-      vi: { heroEditTitle: 'Chỉnh sửa ảnh', heroCamTitle: 'Máy ảnh', featBeauty: 'Làm đẹp', featBokeh: 'Xóa phông', featText: 'Chữ', featSticker: 'Nhãn dán', featFrame: 'Khung', featBatch: 'Hàng loạt', featCollage: 'Ghép ảnh', historyTitle: 'Lịch sử', navHome: 'Trang chủ', navCamera: 'Máy ảnh', navBatch: 'Hàng loạt', navCollage: 'Ghép ảnh', btnSaveHd: 'Lưu HD', selectLang: 'Chọn ngôn ngữ' },
-      id: { heroEditTitle: 'Edit Foto', heroCamTitle: 'Kamera', featBeauty: 'Cantik', featBokeh: 'Bokeh', featText: 'Teks', featSticker: 'Stiker', featFrame: 'Bingkai', featBatch: 'Edit Massal', featCollage: 'Kolase', historyTitle: 'Riwayat', navHome: 'Beranda', navCamera: 'Kamera', navBatch: 'Massal', navCollage: 'Kolase', btnSaveHd: 'Simpan HD', selectLang: 'Pilih Bahasa' },
-      ms: { heroEditTitle: 'Sunting Foto', heroCamTitle: 'Kamera', featBeauty: 'Kecantikan', featBokeh: 'Kabur', featText: 'Teks', featSticker: 'Pelekat', featFrame: 'Bingkai', featBatch: 'Kelompok', featCollage: 'Kolaj', historyTitle: 'Sejarah', navHome: 'Utama', navCamera: 'Kamera', navBatch: 'Kelompok', navCollage: 'Kolaj', btnSaveHd: 'Simpan HD', selectLang: 'Pilih Bahasa' },
-      tl: { heroEditTitle: 'I-edit ang Larawan', heroCamTitle: 'Kamera', featBeauty: 'Beauty', featBokeh: 'Blur', featText: 'Teksto', featSticker: 'Sticker', featFrame: 'Frame', featBatch: 'Batch', featCollage: 'Collage', historyTitle: 'Kasaysayan', navHome: 'Home', navCamera: 'Kamera', navBatch: 'Batch', navCollage: 'Collage', btnSaveHd: 'I-save HD', selectLang: 'Pumili ng Wika' },
-      km: { heroEditTitle: 'កែរូបភាព', heroCamTitle: 'កាមេរ៉ា', featBeauty: 'សម្រស់', featBokeh: 'ព្រិលផ្ទៃក្រោយ', featText: 'អក្សរ', featSticker: 'ស្ទីគ័រ', featFrame: 'ស៊ុម', featBatch: 'កែច្រើនរូប', featCollage: 'ផ្គុំរូប', historyTitle: 'ប្រវត្តិ', navHome: 'ទំព័រដើម', navCamera: 'កាមេរ៉ា', navBatch: 'ច្រើនរូប', navCollage: 'ផ្គុំរូប', btnSaveHd: 'រក្សាទុក HD', selectLang: 'ជ្រើសរើសភាសា' },
-      lo: { heroEditTitle: 'ແກ້ໄຂຮູບ', heroCamTitle: 'ກ້ອງຖ່າຍຮູບ', featBeauty: 'ຄວາມງາມ', featBokeh: 'ພື້ນຫຼັງມົວ', featText: 'ຂໍ້ຄວາມ', featSticker: 'ສະຕິກເກີ', featFrame: 'ຂອບຮູບ', featBatch: 'ແກ້ໄຂຫຼາຍຮູບ', featCollage: 'ລວມຮູບ', historyTitle: 'ປະຫວັດ', navHome: 'ໜ້າຫຼັກ', navCamera: 'ກ້ອງ', navBatch: 'ຫຼາຍຮູບ', navCollage: 'ລວມຮູບ', btnSaveHd: 'ບັນທຶກ HD', selectLang: 'ເລືອກພາສາ' },
-      hi: { heroEditTitle: 'फ़ोटो संपादित करें', heroCamTitle: 'कैमरा', featBeauty: 'ब्यूटी', featBokeh: 'बोकेह', featText: 'टेक्स्ट', featSticker: 'स्टिकर', featFrame: 'फ़्रेम', featBatch: 'बैच एडिट', featCollage: 'कोलाज', historyTitle: 'इतिहास', navHome: 'होम', navCamera: 'कैमरा', navBatch: 'बैच', navCollage: 'कोलाज', btnSaveHd: 'HD सेव', selectLang: 'भाषा चुनें' }
+      th: { heroEditTitle: 'แต่งรูปภาพ', heroCamTitle: 'กล้องสด', featBeauty: 'บิวตี้', featBokeh: 'เบลอหลัง', featBatch: 'แต่งหลายรูป', featCollage: 'รวมภาพ', historyTitle: 'ประวัติ', navHome: 'หน้าหลัก', navCamera: 'กล้อง', navBatch: 'หลายรูป', navCollage: 'รวมภาพ', btnSaveHd: 'บันทึก HD', selectLang: 'เลือกภาษา' },
+      zh: { heroEditTitle: '美化图片', heroCamTitle: '闪光相机', featBeauty: '美颜', featBokeh: '虚化', featBatch: '批量', featCollage: '拼图', historyTitle: '历史记录', navHome: '首页', navCamera: '相机', navBatch: '批量', navCollage: '拼图', btnSaveHd: '保存HD', selectLang: '选择语言' },
+      ja: { heroEditTitle: '写真編集', heroCamTitle: 'カメラ', featBeauty: '美肌', featBokeh: 'ボケ', featBatch: '一括', featCollage: 'コラージュ', historyTitle: '履歴', navHome: 'ホーム', navCamera: 'カメラ', navBatch: '一括', navCollage: 'コラージュ', btnSaveHd: 'HD保存', selectLang: '言語を選択' },
+      ko: { heroEditTitle: '사진 편집', heroCamTitle: '카메라', featBeauty: '뷰티', featBokeh: '보케', featBatch: '일괄', featCollage: '콜라주', historyTitle: '기록', navHome: '홈', navCamera: '카메라', navBatch: '일괄', navCollage: '콜라주', btnSaveHd: 'HD 저장', selectLang: '언어 선택' },
+      vi: { heroEditTitle: 'Chỉnh sửa ảnh', heroCamTitle: 'Máy ảnh', featBeauty: 'Làm đẹp', featBokeh: 'Xóa phông', featBatch: 'Hàng loạt', featCollage: 'Ghép ảnh', historyTitle: 'Lịch sử', navHome: 'Trang chủ', navCamera: 'Máy ảnh', navBatch: 'Hàng loạt', navCollage: 'Ghép ảnh', btnSaveHd: 'Lưu HD', selectLang: 'Chọn ngôn ngữ' },
+      id: { heroEditTitle: 'Edit Foto', heroCamTitle: 'Kamera', featBeauty: 'Cantik', featBokeh: 'Bokeh', featBatch: 'Massal', featCollage: 'Kolase', historyTitle: 'Riwayat', navHome: 'Beranda', navCamera: 'Kamera', navBatch: 'Massal', navCollage: 'Kolase', btnSaveHd: 'Simpan HD', selectLang: 'Pilih Bahasa' },
+      ms: { heroEditTitle: 'Sunting Foto', heroCamTitle: 'Kamera', featBeauty: 'Cantik', featBokeh: 'Kabur', featBatch: 'Kelompok', featCollage: 'Kolaj', historyTitle: 'Sejarah', navHome: 'Utama', navCamera: 'Kamera', navBatch: 'Kelompok', navCollage: 'Kolaj', btnSaveHd: 'Simpan HD', selectLang: 'Pilih Bahasa' },
+      tl: { heroEditTitle: 'I-edit', heroCamTitle: 'Kamera', featBeauty: 'Beauty', featBokeh: 'Bokeh', featBatch: 'Batch', featCollage: 'Collage', historyTitle: 'Kasaysayan', navHome: 'Home', navCamera: 'Kamera', navBatch: 'Batch', navCollage: 'Collage', btnSaveHd: 'Save HD', selectLang: 'Pumili ng Wika' },
+      km: { heroEditTitle: 'កែរូបភាព', heroCamTitle: 'កាមេរ៉ា', featBeauty: 'សម្រស់', featBokeh: 'ព្រិល', featBatch: 'ច្រើនរូប', featCollage: 'ផ្គុំរូប', historyTitle: 'ប្រវត្តិ', navHome: 'ទំព័រដើម', navCamera: 'កាមេរ៉ា', navBatch: 'ច្រើនរូប', navCollage: 'ផ្គុំរូប', btnSaveHd: 'រក្សាទុក HD', selectLang: 'ជ្រើសរើសភាសា' },
+      lo: { heroEditTitle: 'ແກ້ໄຂຮູບ', heroCamTitle: 'ກ້ອງ', featBeauty: 'ຄວາມງາມ', featBokeh: 'ມົວ', featBatch: 'ຫຼາຍຮູບ', featCollage: 'ລວມຮູບ', historyTitle: 'ປະຫວັດ', navHome: 'ໜ້າຫຼັກ', navCamera: 'ກ້ອງ', navBatch: 'ຫຼາຍຮູບ', navCollage: 'ລວມຮູບ', btnSaveHd: 'ບັນທຶກ HD', selectLang: 'ເລືອກພາສា' },
+      hi: { heroEditTitle: 'फ़ोटो एडिट', heroCamTitle: 'कैमरा', featBeauty: 'ब्यूटी', featBokeh: 'बोकेह', featBatch: 'बैच', featCollage: 'कोलाज', historyTitle: 'इतिहास', navHome: 'होम', navCamera: 'कैमरा', navBatch: 'बैच', navCollage: 'कोलाज', btnSaveHd: 'HD सेव', selectLang: 'भाषा चुनें' }
     };
 
     function t(key) {
@@ -762,46 +719,46 @@
     }
 
     function applyTranslations() {
-      document.querySelectorAll('[data-i18n]').forEach((el) => {
-        el.textContent = t(el.dataset.i18n);
-      });
-      const langObj = LANGUAGES.find(l => l.code === state.lang) || LANGUAGES[0];
-      $('currentLangBadge').textContent = langObj.label;
+      document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+      const lo = LANGUAGES.find(l => l.code === state.lang) || LANGUAGES[0];
+      $('currentLangBadge').textContent = lo.label;
     }
 
     // ==========================================
-    // 2. PRESETS: 6 DEDICATED FLASH STYLES + CLASSIC
+    // 2. AUTHENTIC MEITU FLASH GLOW PRESETS
+    // (Calibrated: Zero blown highlights, True-Black anchor, Clean Porcelain Skin)
     // ==========================================
-    const PRESETS = [
-      // 6 Dedicated Flash Styles (Calibrated for authentic Meitu Flash Glow — crisp blacks, radiant skin, zero muddy veil)
-      { id: 'meitu-flash',   cat: 'flash', name: 'Meitu Flash Glow', css: 'brightness(1.10) contrast(1.10) saturate(1.04)', cfg: { skinLift: 68, skinRosy: 14, blackAnchor: 22, contrast: 16, bloom: 22, microSharp: 34, warmth: -2, tintR: 3, tintG: 1, tintB: 5, sat: 4, skyPop: 14, grain: 0 } },
-      { id: 'cool-porcelain',cat: 'flash', name: 'Cool Porcelain',   css: 'brightness(1.12) contrast(1.08) saturate(0.95) hue-rotate(-3deg)', cfg: { skinLift: 74, skinRosy: 8,  blackAnchor: 20, contrast: 14, bloom: 24, microSharp: 30, warmth: -14, tintR: -2, tintG: 3, tintB: 12, sat: -4, skyPop: 18, grain: 0 } },
-      { id: 'soft-peach',    cat: 'flash', name: 'Soft Peach Flash', css: 'brightness(1.10) contrast(1.05) saturate(1.08)', cfg: { skinLift: 62, skinRosy: 26, blackAnchor: 16, contrast: 10, bloom: 28, microSharp: 26, warmth: 8,  tintR: 10, tintG: 3, tintB: 4, sat: 6, skyPop: 8, grain: 0 } },
-      { id: 'ccd-night',     cat: 'flash', name: 'CCD Night Flash',  css: 'brightness(1.08) contrast(1.18) saturate(1.06)', cfg: { skinLift: 64, skinRosy: 6,  blackAnchor: 28, contrast: 24, bloom: 26, microSharp: 38, warmth: -8, tintR: 1, tintG: 3, tintB: 10, sat: 6, skyPop: 10, grain: 14 } },
-      { id: 'warm-film',     cat: 'flash', name: 'Warm Film Flash',  css: 'brightness(1.08) contrast(1.10) sepia(0.12) saturate(1.10)', cfg: { skinLift: 58, skinRosy: 12, blackAnchor: 20, contrast: 15, bloom: 22, microSharp: 28, warmth: 18, tintR: 10, tintG: 6, tintB: -8, sat: 8, skyPop: 6, grain: 12 } },
-      { id: 'crisp-daylight',cat: 'flash', name: 'Crisp Daylight',   css: 'brightness(1.09) contrast(1.14) saturate(1.10)', cfg: { skinLift: 56, skinRosy: 10, blackAnchor: 24, contrast: 18, bloom: 14, microSharp: 42, warmth: 0,  tintR: 2, tintG: 2, tintB: 4, sat: 10, skyPop: 22, grain: 0 } },
-
-      // Classic Filters
-      { id: 'original',      cat: 'classic', name: 'Original',       css: 'none', cfg: { skinLift: 0, skinRosy: 0, blackAnchor: 0, contrast: 0, bloom: 0, microSharp: 0, warmth: 0, tintR: 0, tintG: 0, tintB: 0, sat: 0, skyPop: 0, grain: 0 } },
-      { id: 'milky-glow',    cat: 'classic', name: 'Milky Glow',     css: 'brightness(1.12) contrast(1.02) saturate(0.92)', cfg: { skinLift: 66, skinRosy: 12, blackAnchor: 8, contrast: 6, bloom: 32, microSharp: 20, warmth: 4, tintR: 6, tintG: 4, tintB: 5, sat: -8, skyPop: 0, grain: 0 } },
-      { id: 'fuji-pro',      cat: 'classic', name: 'Fuji Pro',       css: 'contrast(1.12) saturate(1.12)', cfg: { skinLift: 24, skinRosy: 6, blackAnchor: 18, contrast: 14, bloom: 10, microSharp: 28, warmth: -4, tintR: -3, tintG: 9, tintB: 5, sat: 10, skyPop: 14, grain: 10 } },
-      { id: 'kodak-gold',    cat: 'classic', name: 'Kodak Gold',     css: 'contrast(1.10) sepia(0.14) saturate(1.15)', cfg: { skinLift: 22, skinRosy: 8, blackAnchor: 16, contrast: 12, bloom: 14, microSharp: 24, warmth: 20, tintR: 10, tintG: 6, tintB: -8, sat: 12, skyPop: 0, grain: 12 } },
-      { id: 'tokyo-cool',    cat: 'classic', name: 'Tokyo Cool',     css: 'brightness(1.06) contrast(1.08) saturate(0.92)', cfg: { skinLift: 34, skinRosy: 4, blackAnchor: 16, contrast: 10, bloom: 16, microSharp: 28, warmth: -18, tintR: -5, tintG: 4, tintB: 16, sat: -6, skyPop: 22, grain: 0 } },
-      { id: 'clear-sky',     cat: 'classic', name: 'Clear Sky',      css: 'brightness(1.06) contrast(1.12) saturate(1.16)', cfg: { skinLift: 40, skinRosy: 8, blackAnchor: 18, contrast: 14, bloom: 12, microSharp: 34, warmth: -4, tintR: 0, tintG: 2, tintB: 7, sat: 14, skyPop: 28, grain: 0 } },
-      { id: 'bw-crisp',      cat: 'classic', name: 'B&W Crisp',      css: 'grayscale(1) contrast(1.22)', cfg: { skinLift: 28, skinRosy: 0, blackAnchor: 26, contrast: 24, bloom: 10, microSharp: 32, warmth: 0, tintR: 0, tintG: 0, tintB: 0, sat: -100, skyPop: 0, grain: 8, bw: 1 } }
+    const FLASH_STYLES = [
+      { id: 'flash-glow',     name: 'Flash Glow',     css: 'brightness(1.06) contrast(1.08) saturate(1.02)', cfg: { skinLift: 0.44, coolSkin: 0.32, rosy: 0.08, blackDeep: 0.16, midLift: 0.10, hiRoll: 0.28, glowOp: 0.10, sat: 2,  warmth: -3, grain: 0 } },
+      { id: 'porcelain-cool', name: 'Porcelain Cool', css: 'brightness(1.07) contrast(1.07) saturate(0.95)', cfg: { skinLift: 0.50, coolSkin: 0.46, rosy: 0.05, blackDeep: 0.15, midLift: 0.11, hiRoll: 0.30, glowOp: 0.12, sat: -4, warmth: -10, grain: 0 } },
+      { id: 'peach-flash',    name: 'Peach Flash',    css: 'brightness(1.06) contrast(1.05) saturate(1.06)', cfg: { skinLift: 0.42, coolSkin: 0.18, rosy: 0.22, blackDeep: 0.12, midLift: 0.10, hiRoll: 0.26, glowOp: 0.14, sat: 5,  warmth: 4,  grain: 0 } },
+      { id: 'ccd-flash',      name: 'CCD Flash',      css: 'brightness(1.04) contrast(1.15) saturate(1.04)', cfg: { skinLift: 0.40, coolSkin: 0.38, rosy: 0.04, blackDeep: 0.24, midLift: 0.08, hiRoll: 0.24, glowOp: 0.15, sat: 4,  warmth: -7, grain: 10 } },
+      { id: 'warm-film',      name: 'Warm Film',      css: 'brightness(1.05) contrast(1.08) sepia(0.08)',    cfg: { skinLift: 0.36, coolSkin: 0.12, rosy: 0.08, blackDeep: 0.15, midLift: 0.08, hiRoll: 0.26, glowOp: 0.11, sat: 6,  warmth: 12, grain: 8 } },
+      { id: 'natural-fill',   name: 'Natural Fill',   css: 'brightness(1.05) contrast(1.06) saturate(1.04)', cfg: { skinLift: 0.28, coolSkin: 0.20, rosy: 0.06, blackDeep: 0.12, midLift: 0.07, hiRoll: 0.22, glowOp: 0.07, sat: 4,  warmth: 0,  grain: 0 } }
     ];
 
+    const CLASSIC_FILTERS = [
+      { id: 'original',   name: 'Original',   css: 'none', cfg: { skinLift: 0, coolSkin: 0, rosy: 0, blackDeep: 0, midLift: 0, hiRoll: 0, glowOp: 0, sat: 0, warmth: 0, grain: 0 } },
+      { id: 'fuji-pro',   name: 'Fuji Pro',   css: 'contrast(1.10) saturate(1.10)', cfg: { skinLift: 0.18, coolSkin: 0.18, rosy: 0.04, blackDeep: 0.16, midLift: 0.06, hiRoll: 0.20, glowOp: 0.06, sat: 8,  warmth: -4, grain: 8 } },
+      { id: 'kodak-gold', name: 'Kodak Gold', css: 'contrast(1.08) sepia(0.12)',    cfg: { skinLift: 0.16, coolSkin: 0.05, rosy: 0.06, blackDeep: 0.14, midLift: 0.06, hiRoll: 0.22, glowOp: 0.08, sat: 10, warmth: 16, grain: 10 } },
+      { id: 'tokyo-cool', name: 'Tokyo Cool', css: 'brightness(1.04) contrast(1.08) saturate(0.92)', cfg: { skinLift: 0.24, coolSkin: 0.40, rosy: 0.02, blackDeep: 0.16, midLift: 0.07, hiRoll: 0.24, glowOp: 0.08, sat: -6, warmth: -14, grain: 0 } },
+      { id: 'creamy',     name: 'Creamy',     css: 'brightness(1.07) contrast(1.02) saturate(0.92)', cfg: { skinLift: 0.34, coolSkin: 0.15, rosy: 0.10, blackDeep: 0.06, midLift: 0.11, hiRoll: 0.30, glowOp: 0.15, sat: -8, warmth: 6, grain: 0 } },
+      { id: 'vintage-90s',name: 'Vintage 90s',css: 'contrast(1.12) sepia(0.16)',    cfg: { skinLift: 0.12, coolSkin: 0.0,  rosy: 0.05, blackDeep: 0.18, midLift: 0.04, hiRoll: 0.20, glowOp: 0.08, sat: -4, warmth: 14, grain: 16 } },
+      { id: 'soft-bw',    name: 'Soft B&W',   css: 'grayscale(1) contrast(1.16)',   cfg: { skinLift: 0.22, coolSkin: 0.0,  rosy: 0.0,  blackDeep: 0.22, midLift: 0.06, hiRoll: 0.24, glowOp: 0.08, sat: -100, warmth: 0, grain: 8, bw: 1 } }
+    ];
+
+    const ALL_PRESETS = [...FLASH_STYLES, ...CLASSIC_FILTERS];
+
     const BEAUTY_TOOLS = [
-      { key: 'skinFair',   label: 'Whiten',     min: 0,   max: 100, def: 0 },
-      { key: 'skinSmooth', label: 'Smooth',     min: 0,   max: 100, def: 0 },
-      { key: 'bloom',      label: 'Flash Glow', min: 0,   max: 100, def: 0 },
-      { key: 'rosy',       label: 'Blush',      min: 0,   max: 100, def: 0 },
-      { key: 'clarity',    label: 'Clarity',    min: 0,   max: 100, def: 0 },
-      { key: 'skinTone',   label: 'Skin Tone',  min: -50, max: 50,  def: 0 }
+      { key: 'skinFair',   label: 'Porcelain', min: 0,   max: 100, def: 0 },
+      { key: 'skinSmooth', label: 'Smooth',    min: 0,   max: 100, def: 0 },
+      { key: 'rosy',       label: 'Blush',     min: 0,   max: 100, def: 0 },
+      { key: 'bloom',      label: 'Sheen',     min: 0,   max: 100, def: 0 },
+      { key: 'clarity',    label: 'Clarity',   min: 0,   max: 100, def: 0 }
     ];
 
     const ADJUST_TOOLS = [
-      { key: 'brightness', label: 'Brightness', min: -50, max: 50,  def: 0 },
+      { key: 'brightness', label: 'Exposure',   min: -50, max: 50,  def: 0 },
       { key: 'contrast',   label: 'Contrast',   min: -50, max: 50,  def: 0 },
       { key: 'saturation', label: 'Saturation', min: -50, max: 50,  def: 0 },
       { key: 'warmth',     label: 'Temp',       min: -50, max: 50,  def: 0 },
@@ -813,10 +770,7 @@
     ];
 
     const BLUR_MODES = [{ id: 'off', label: 'Off' }, { id: 'radial', label: 'Radial' }, { id: 'tilt', label: 'Linear' }, { id: 'dreamy', label: 'Dreamy' }];
-    const TEXT_STYLES = [{ id: 'clean', label: 'Clean' }, { id: 'neon', label: 'Neon' }, { id: 'pill', label: 'Badge' }, { id: 'outline', label: 'Outline' }, { id: 'retro', label: 'Date' }];
-    const COLORS = ['#FFFFFF', '#18181B', '#FF4D8D', '#FF7A59', '#FBBF24', '#34D399', '#60A5FA', '#C084FC'];
-    const STICKERS = ['✨', '💖', '🎀', '🦋', '🌸', '⭐', '🌙', '💫', '🍓', '🧸', 'REC ●', 'FLASH', 'HD'];
-    const BRUSH_MODES = [{ id: 'mosaic', label: 'Mosaic' }, { id: 'glow', label: 'Glow ✨' }, { id: 'soft', label: 'Pen' }];
+    const STICKERS = ['✨', '💖', '🎀', '🦋', '🌸', '⭐', '🌙', '💫', '🍓', 'REC ●', 'FLASH', 'HD'];
     const FRAMES = [{ id: 'none', label: 'None' }, { id: 'white', label: 'White' }, { id: 'polaroid', label: 'Polaroid' }, { id: 'film', label: 'Film' }, { id: 'blur', label: 'Blur BG' }];
     const COLLAGE_BGS = ['#FFFFFF', '#111115', '#FFE4EE', '#FDF6EC', '#EFE8FF'];
     const TODAY_STR = (() => { const d = new Date(); return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`; })();
@@ -826,61 +780,44 @@
     // ==========================================
     function defaultParams() {
       return {
-        presetId: 'meitu-flash', filterIntensity: 88,
-        skinFair: 0, skinSmooth: 0, bloom: 0, rosy: 0, clarity: 0, skinTone: 0,
+        presetId: 'flash-glow', filterIntensity: 85,
+        skinFair: 0, skinSmooth: 0, rosy: 0, bloom: 0, clarity: 0,
         brightness: 0, contrast: 0, saturation: 0, warmth: 0, highlights: 0, shadows: 0, sharpen: 0, grain: 0, vignette: 0,
         blurMode: 'off', blurStrength: 45, blurFocusSize: 35, blurCenterX: 0.5, blurCenterY: 0.45,
         ratio: 'original', rotate: 0, flipH: false, frame: 'none',
-        layers: [], strokes: []
+        layers: []
       };
     }
 
     const state = {
       lang: localStorage.getItem('fg_lang') || 'my',
       view: 'home',
-      pendingAction: { tab: 'filters', presetId: 'meitu-flash' },
+      pendingTool: null,
       originalImage: null,
-      activeTab: 'filters',
-      filterCat: 'flash', // 'flash' | 'classic' | 'custom'
+      openTool: null, // null = clean 1-row dock, or 'flash'|'beautify'|'filters'|'adjust'|'preset'|'bokeh'|'crop'|'text'|'stickers'|'frame'
       activeBeautyKey: 'skinFair',
       activeAdjustKey: 'brightness',
-      activeTextStyle: 'clean',
-      activeTextColor: '#FFFFFF',
-      activeBrushMode: 'mosaic',
-      activeBrushSize: 28,
-      activeBrushColor: '#FF4D8D',
       selectedLayerId: null,
       params: defaultParams(),
       customPresets: JSON.parse(localStorage.getItem('fg_custom_presets') || '[]'),
       historyStack: [],
       historyIdx: -1,
-      // Zoom & Pan
       zoom: 1, panX: 0, panY: 0,
-      // Export
       exportFormat: 'png', exportSource: 'editor', exportBlob: null, exportUrl: null, exportFilename: 'FlashGlow_HD.png',
-      // Camera
-      camStream: null, camFacing: 'user', camRatio: '9:16', camFlashOn: false, camFilterId: 'meitu-flash',
-      // History DB
+      camStream: null, camFacing: 'user', camRatio: '9:16', camFlashOn: false, camFilterId: 'flash-glow',
       db: null, historyItems: [], activeHistoryItem: null,
-      // Batch
-      batchItems: [], batchPresetId: 'meitu-flash',
-      // Collage
+      batchItems: [], batchPresetId: 'flash-glow',
       collageLayout: '2v', collageGap: 14, collageRadius: 18, collageBg: '#FFFFFF', collageFlash: true, collageImages: [null, null, null, null], activeCollageSlot: 0,
       renderQueued: false
     };
 
-    const $ = (id) => document.getElementById(id);
-
-    // IndexedDB Initialization (Graceful Fallback to In-Memory)
     function initHistoryDB() {
       return new Promise((resolve) => {
         try {
-          const req = indexedDB.open('FlashGlowDB_v2', 1);
+          const req = indexedDB.open('FlashGlowDB_v3', 1);
           req.onupgradeneeded = (e) => {
             const db = e.target.result;
-            if (!db.objectStoreNames.contains('history')) {
-              db.createObjectStore('history', { keyPath: 'id' });
-            }
+            if (!db.objectStoreNames.contains('history')) db.createObjectStore('history', { keyPath: 'id' });
           };
           req.onsuccess = (e) => { state.db = e.target.result; loadHistoryItems().then(resolve); };
           req.onerror = () => resolve();
@@ -891,74 +828,48 @@
     function loadHistoryItems() {
       return new Promise((resolve) => {
         if (!state.db) { renderHistoryGrid(); resolve(); return; }
-        const tx = state.db.transaction('history', 'readonly');
-        const req = tx.objectStore('history').getAll();
+        const req = state.db.transaction('history', 'readonly').objectStore('history').getAll();
         req.onsuccess = () => {
           state.historyItems = (req.result || []).sort((a, b) => b.createdAt - a.createdAt).slice(0, 30);
-          renderHistoryGrid();
-          updateCameraCornerThumb();
-          resolve();
+          renderHistoryGrid(); updateCameraCornerThumb(); resolve();
         };
         req.onerror = () => resolve();
       });
     }
 
-    async function saveToHistory(blob, sourceLabel) {
-      const item = { id: 'h_' + Date.now(), blob, source: sourceLabel, createdAt: Date.now() };
+    async function saveToHistory(blob, source) {
+      const item = { id: 'h_' + Date.now(), blob, source, createdAt: Date.now() };
       state.historyItems.unshift(item);
       if (state.historyItems.length > 30) state.historyItems.pop();
-      if (state.db) {
-        try {
-          const tx = state.db.transaction('history', 'readwrite');
-          tx.objectStore('history').put(item);
-        } catch (_) {}
-      }
-      renderHistoryGrid();
-      updateCameraCornerThumb();
-      return item;
+      if (state.db) { try { state.db.transaction('history', 'readwrite').objectStore('history').put(item); } catch (_) {} }
+      renderHistoryGrid(); updateCameraCornerThumb();
     }
 
     function deleteHistoryItem(id) {
       state.historyItems = state.historyItems.filter(x => x.id !== id);
-      if (state.db) {
-        try {
-          const tx = state.db.transaction('history', 'readwrite');
-          tx.objectStore('history').delete(id);
-        } catch (_) {}
-      }
-      renderHistoryGrid();
-      updateCameraCornerThumb();
+      if (state.db) { try { state.db.transaction('history', 'readwrite').objectStore('history').delete(id); } catch (_) {} }
+      renderHistoryGrid(); updateCameraCornerThumb();
     }
 
     function clearAllHistory() {
       state.historyItems = [];
-      if (state.db) {
-        try {
-          const tx = state.db.transaction('history', 'readwrite');
-          tx.objectStore('history').clear();
-        } catch (_) {}
-      }
-      renderHistoryGrid();
-      updateCameraCornerThumb();
+      if (state.db) { try { state.db.transaction('history', 'readwrite').objectStore('history').clear(); } catch (_) {} }
+      renderHistoryGrid(); updateCameraCornerThumb();
     }
 
     function renderHistoryGrid() {
       const empty = $('historyEmptyState'), grid = $('historyGrid'), clearBtn = $('clearHistoryBtn');
-      if (state.historyItems.length === 0) {
-        empty.classList.remove('hidden'); grid.classList.add('hidden'); grid.classList.remove('grid'); clearBtn.classList.add('hidden');
-        return;
+      if (!state.historyItems.length) {
+        empty.classList.remove('hidden'); grid.classList.add('hidden'); grid.classList.remove('grid'); clearBtn.classList.add('hidden'); return;
       }
       empty.classList.add('hidden'); grid.classList.remove('hidden'); grid.classList.add('grid'); clearBtn.classList.remove('hidden');
       grid.innerHTML = '';
       state.historyItems.forEach((item) => {
         const url = URL.createObjectURL(item.blob);
         const btn = document.createElement('button');
-        btn.className = 'relative aspect-[3/4] rounded-2xl overflow-hidden glass-light active:scale-95 transition group';
-        const timeStr = new Date(item.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        btn.innerHTML = `
-          <img src="${url}" class="w-full h-full object-cover" />
-          <span class="absolute bottom-1.5 left-1.5 px-2 py-0.5 rounded-full bg-black/55 backdrop-blur text-[9px] font-bold text-white">${timeStr}</span>
-        `;
+        btn.className = 'relative aspect-[3/4] rounded-2xl overflow-hidden glass-light active:scale-95 transition';
+        const ts = new Date(item.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        btn.innerHTML = `<img src="${url}" class="w-full h-full object-cover" /><span class="absolute bottom-1.5 left-1.5 px-2 py-0.5 rounded-full bg-black/55 backdrop-blur text-[9px] font-bold text-white">${ts}</span>`;
         btn.onclick = () => openHistoryPreview(item, url);
         grid.appendChild(btn);
       });
@@ -967,11 +878,8 @@
     function updateCameraCornerThumb() {
       const img = $('camCornerThumbImg'), empty = $('camCornerThumbEmpty');
       if (state.historyItems.length > 0) {
-        img.src = URL.createObjectURL(state.historyItems[0].blob);
-        img.classList.remove('hidden'); empty.classList.add('hidden');
-      } else {
-        img.classList.add('hidden'); empty.classList.remove('hidden');
-      }
+        img.src = URL.createObjectURL(state.historyItems[0].blob); img.classList.remove('hidden'); empty.classList.add('hidden');
+      } else { img.classList.add('hidden'); empty.classList.remove('hidden'); }
     }
 
     // ==========================================
@@ -982,7 +890,7 @@
       $('toastMsg').textContent = msg;
       $('toast').classList.remove('opacity-0'); $('toast').classList.add('opacity-100');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { $('toast').classList.remove('opacity-100'); $('toast').classList.add('opacity-0'); }, 2000);
+      toastTimer = setTimeout(() => { $('toast').classList.remove('opacity-100'); $('toast').classList.add('opacity-0'); }, 1800);
     }
 
     let hudTimer = null;
@@ -990,7 +898,7 @@
       $('sliderHudLabel').textContent = label; $('sliderHudVal').textContent = val;
       $('sliderHud').classList.remove('opacity-0'); $('sliderHud').classList.add('opacity-100');
       clearTimeout(hudTimer);
-      hudTimer = setTimeout(() => { $('sliderHud').classList.remove('opacity-100'); $('sliderHud').classList.add('opacity-0'); }, 800);
+      hudTimer = setTimeout(() => { $('sliderHud').classList.remove('opacity-100'); $('sliderHud').classList.add('opacity-0'); }, 750);
     }
 
     function switchView(v) {
@@ -998,19 +906,15 @@
       state.view = v;
       ['home', 'editor', 'camera', 'batch', 'collage'].forEach((name) => {
         const el = $(`view-${name}`);
-        const isActive = name === v;
-        el.classList.toggle('hidden', !isActive);
-        if (name !== 'editor' && name !== 'camera') el.classList.toggle('flex', isActive);
+        const act = name === v;
+        el.classList.toggle('hidden', !act);
+        if (name !== 'camera') el.classList.toggle('flex', act);
       });
-      $('themeColorMeta').content = (v === 'editor' || v === 'camera') ? '#000000' : '#F7F4FB';
+      $('themeColorMeta').content = (v === 'editor' || v === 'camera') ? '#09090d' : '#F7F4FB';
       document.querySelectorAll('.pill-nav-btn').forEach((b) => {
         const act = b.dataset.nav === v;
-        b.classList.toggle('bg-gradient-to-tr', act);
-        b.classList.toggle('from-[#FF4D8D]', act);
-        b.classList.toggle('to-[#FF7A59]', act);
-        b.classList.toggle('text-white', act);
-        b.classList.toggle('shadow-md', act);
-        b.classList.toggle('text-zinc-600', !act);
+        b.classList.toggle('bg-gradient-to-tr', act); b.classList.toggle('from-[#FF5E8E]', act); b.classList.toggle('to-[#FF7A59]', act);
+        b.classList.toggle('text-white', act); b.classList.toggle('shadow-md', act); b.classList.toggle('text-zinc-600', !act);
       });
       if (v === 'camera') startCamera();
       if (v === 'collage') renderCollageCanvas($('collagePreviewCanvas'), 900);
@@ -1019,14 +923,17 @@
 
     // ==========================================
     // 5. AUTHENTIC MEITU FLASH GLOW PIXEL ENGINE
+    // (Soft-Shoulder Skin Lift + True-Black Anchor + Highlight Roll-Off + Selective Bloom)
     // ==========================================
     function getSkinMask(r, g, b) {
       const cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
       const cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
-      if (cb < 74 || cb > 130 || cr < 131 || cr > 176 || r < 55 || r < g || r < b) return 0;
-      const cbS = 1 - Math.abs(cb - 103) / 30;
-      const crS = 1 - Math.abs(cr - 151) / 25;
-      return Math.max(0, Math.min(1, cbS * crS * 1.75));
+      if (cb < 77 || cb > 127 || cr < 133 || cr > 173 || r < 50 || r < g || r < b) return 0;
+      // Smooth feathered bell curve for zero harsh edges
+      const cbW = Math.max(0, 1 - Math.abs(cb - 102) / 26);
+      const crW = Math.max(0, 1 - Math.abs(cr - 152) / 22);
+      const m = cbW * crW * 2.1;
+      return m > 1 ? 1 : m;
     }
 
     function buildTransformedSource(img, params, maxSide) {
@@ -1036,16 +943,11 @@
       const scale0 = maxSide > 0 ? Math.min(1, maxSide / Math.max(rw, rh)) : 1;
       const tw = Math.max(1, Math.round(rw * scale0)), th = Math.max(1, Math.round(rh * scale0));
 
-      const rotC = document.createElement('canvas');
-      rotC.width = tw; rotC.height = th;
+      const rotC = document.createElement('canvas'); rotC.width = tw; rotC.height = th;
       const rCtx = rotC.getContext('2d', { willReadFrequently: true });
-      rCtx.save();
-      rCtx.translate(tw / 2, th / 2);
-      rCtx.rotate((params.rotate * Math.PI) / 180);
-      rCtx.scale(params.flipH ? -1 : 1, 1);
+      rCtx.save(); rCtx.translate(tw / 2, th / 2); rCtx.rotate((params.rotate * Math.PI) / 180); rCtx.scale(params.flipH ? -1 : 1, 1);
       const dw = swapped ? th : tw, dh = swapped ? tw : th;
-      rCtx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
-      rCtx.restore();
+      rCtx.drawImage(img, -dw / 2, -dh / 2, dw, dh); rCtx.restore();
 
       if (params.ratio === 'original') return rotC;
       const [aw, ah] = params.ratio.split(':').map(Number);
@@ -1053,46 +955,44 @@
       let cw = tw, ch = th, cx = 0, cy = 0;
       if (cr > tr) { cw = Math.round(th * tr); cx = Math.round((tw - cw) / 2); }
       else { ch = Math.round(tw / tr); cy = Math.round((th - ch) / 2); }
-      const cropC = document.createElement('canvas');
-      cropC.width = Math.max(1, cw); cropC.height = Math.max(1, ch);
+      const cropC = document.createElement('canvas'); cropC.width = Math.max(1, cw); cropC.height = Math.max(1, ch);
       cropC.getContext('2d').drawImage(rotC, cx, cy, cw, ch, 0, 0, cw, ch);
       return cropC;
     }
 
     function runMeituFlashPipeline(srcCanvas, outCanvas, params, isExport = false) {
       const w = srcCanvas.width, h = srcCanvas.height;
-      const preset = PRESETS.find(p => p.id === params.presetId) || PRESETS[0];
+      const preset = ALL_PRESETS.find(p => p.id === params.presetId) || FLASH_STYLES[0];
       const fInt = params.presetId === 'original' ? 0 : (params.filterIntensity / 100);
       const pc = preset.cfg;
 
-      const skinLift   = Math.min(100, pc.skinLift * fInt + params.skinFair);
-      const skinRosy   = Math.min(100, pc.skinRosy * fInt + params.rosy);
+      const skinLift  = Math.min(0.85, pc.skinLift * fInt + (params.skinFair / 100) * 0.45);
+      const coolSkin  = pc.coolSkin * fInt;
+      const rosyAmt   = Math.min(0.45, pc.rosy * fInt + (params.rosy / 100) * 0.25);
+      const blackDeep = pc.blackDeep * fInt;
+      const midLift   = pc.midLift * fInt;
+      const hiRoll    = pc.hiRoll * fInt;
+      const glowOp    = Math.min(0.18, pc.glowOp * fInt + (params.bloom / 100) * 0.12);
       const skinSmooth = params.skinSmooth;
-      const blackAnc   = pc.blackAnchor * fInt;
-      const bloomAmt   = Math.min(100, pc.bloom * fInt + params.bloom);
-      const sharpAmt   = Math.min(100, pc.microSharp * fInt + params.sharpen + params.clarity * 0.35 + (isExport ? 14 : 0));
 
       const brightness = params.brightness;
-      const contrast   = pc.contrast * fInt + params.contrast + params.clarity * 0.2;
+      const contrast   = params.contrast + params.clarity * 0.22;
       const saturation = pc.sat * fInt + params.saturation;
       const warmth     = pc.warmth * fInt + params.warmth;
       const highlights = params.highlights;
       const shadows    = params.shadows;
       const grainAmt   = Math.min(100, pc.grain * fInt + params.grain);
       const vignette   = params.vignette;
-      const tintR = pc.tintR * fInt, tintG = pc.tintG * fInt, tintB = pc.tintB * fInt;
-      const skyPop = pc.skyPop * fInt, bwMix = (pc.bw || 0) * fInt;
+      const bwMix      = (pc.bw || 0) * fInt;
+      const sharpAmt   = (params.sharpen / 100) * 0.45 + (params.clarity / 100) * 0.18 + (isExport ? 0.28 : 0.08);
 
-      const procC = document.createElement('canvas');
-      procC.width = w; procC.height = h;
+      const procC = document.createElement('canvas'); procC.width = w; procC.height = h;
       const pCtx = procC.getContext('2d', { willReadFrequently: true });
       pCtx.drawImage(srcCanvas, 0, 0);
 
-      // Optional Skin Smooth buffer
       let blurData = null;
       if (skinSmooth > 0) {
-        const bC = document.createElement('canvas');
-        bC.width = w; bC.height = h;
+        const bC = document.createElement('canvas'); bC.width = w; bC.height = h;
         const bCtx = bC.getContext('2d', { willReadFrequently: true });
         bCtx.filter = `blur(${Math.max(1.2, (Math.max(w, h) / 520) * (skinSmooth / 24)).toFixed(1)}px)`;
         bCtx.drawImage(srcCanvas, 0, 0);
@@ -1102,79 +1002,77 @@
       const imgData = pCtx.getImageData(0, 0, w, h);
       const d = imgData.data;
 
-      const cFactor = (259 * (contrast * 2.1 + 255)) / (255 * (259 - contrast * 2.1));
+      const cFactor = (259 * (contrast * 2.0 + 255)) / (255 * (259 - contrast * 2.0));
       const satFactor = 1 + saturation / 100;
-      const bOff = brightness * 1.4;
-      const slStr = skinLift / 100;
-      const srStr = (skinRosy / 100) * 16;
-      const smStr = (skinSmooth / 100) * 0.68;
-      const stWarm = params.skinTone * 0.45;
-      const warmR = warmth * 0.6, warmB = -warmth * 0.6;
-      const hiF = highlights * 0.6, shF = shadows * 0.7;
-      const gScale = grainAmt * 0.38;
+      const bOff = brightness * 1.3;
+      const warmR = warmth * 0.55, warmB = -warmth * 0.55;
+      const hiF = highlights * 0.55, shF = shadows * 0.65;
+      const smStr = (skinSmooth / 100) * 0.65;
+      const gScale = grainAmt * 0.35;
 
       for (let i = 0; i < d.length; i += 4) {
         let r = d[i], g = d[i + 1], b = d[i + 2];
-        const skin = (slStr > 0 || smStr > 0 || srStr > 0 || stWarm !== 0) ? getSkinMask(r, g, b) : 0;
+        const skin = (skinLift > 0 || coolSkin > 0 || rosyAmt > 0 || smStr > 0) ? getSkinMask(r, g, b) : 0;
 
         // 1. Edge-Preserving Skin Smooth
-        if (blurData && skin > 0.05) {
+        if (blurData && skin > 0.04) {
           const br = blurData[i], bg = blurData[i + 1], bb = blurData[i + 2];
           const diff = (Math.abs(r - br) + Math.abs(g - bg) + Math.abs(b - bb)) / 3;
           const mix = skin * smStr * Math.max(0, 1 - diff / 26);
           r += (br - r) * mix; g += (bg - g) * mix; b += (bb - b) * mix;
         }
 
-        // 2. Direct-Flash Skin Lift (removes facial shadow mud, adds porcelain ivory radiance)
-        if (slStr > 0 && skin > 0.02) {
-          const lumaSkin = 0.299 * r + 0.587 * g + 0.114 * b;
-          const shadowBoost = lumaSkin < 170 ? (170 - lumaSkin) / 170 : 0;
-          const lift = skin * slStr * (0.24 + 0.14 * shadowBoost);
-          r += (255 - r) * lift * 1.02;
-          g += (255 - g) * lift * 0.99;
-          b += (255 - b) * lift * 1.03;
+        // 2. Soft-Shoulder Porcelain Skin Lift: x + lift * x * (1 - x) => NEVER clips to blown white!
+        if (skin > 0.02 && skinLift > 0) {
+          const rn = r / 255, gn = g / 255, bn = b / 255;
+          const l = skin * skinLift;
+          r = (rn + l * rn * (1 - rn)) * 255;
+          g = (gn + l * gn * (1 - gn)) * 255;
+          b = (bn + l * bn * (1 - bn)) * 255;
         }
 
-        // 3. Rosy Peach & Skin Tone
-        if (srStr > 0 && skin > 0.05) { r += skin * srStr; b += skin * srStr * 0.26; }
-        if (stWarm !== 0 && skin > 0.05) { r += skin * stWarm; b -= skin * stWarm * 0.65; }
-
-        // 4. Natural Background Preservation (Crisp Sky/Foliage)
-        if (skyPop > 0 && skin < 0.1) {
-          if (b > r + 14 && b > g) {
-            const amt = Math.min(1, (b - r) / 80) * (skyPop / 100);
-            b += 24 * amt; g += 8 * amt;
-          } else if (g > r + 10 && g > b + 8) {
-            const amt = Math.min(1, (g - b) / 80) * (skyPop / 100);
-            g += 10 * amt;
-          }
+        // 3. Clean Cool-Porcelain Tone Correction on Skin (Removes muddy orange/yellow cast)
+        if (skin > 0.02 && coolSkin > 0) {
+          const cs = skin * coolSkin;
+          g -= 5.5 * cs;
+          b += 11.5 * cs;
+          r += 2.5 * cs;
+        }
+        if (skin > 0.02 && rosyAmt > 0) {
+          const ra = skin * rosyAmt * 22;
+          r += ra; b += ra * 0.25;
         }
 
-        r += bOff + warmR + tintR;
-        g += bOff + tintG;
-        b += bOff + warmB + tintB;
-
-        // 5. Deep Blacks Anchor (Prevents washed-out/muddy gray shadows on hair & dark clothes)
-        const luma = 0.299 * r + 0.587 * g + 0.114 * b;
-        if (blackAnc > 0 && luma < 72 && skin < 0.15) {
-          const pull = ((72 - luma) / 72) * (blackAnc * 0.45);
+        // 4. True-Black Direct-Flash S-Curve (Normalized 0..1)
+        const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+        if (lum < 0.18 && blackDeep > 0 && skin < 0.15) {
+          // Firmly anchor jet blacks (hair, eyelashes, dark outfits)
+          const pull = ((0.18 - lum) / 0.18) * blackDeep * 38;
           r -= pull; g -= pull; b -= pull;
+        } else if (lum >= 0.35 && lum <= 0.78 && midLift > 0) {
+          // Gentle luminous upper-midtone lift
+          const bell = Math.sin(((lum - 0.35) / 0.43) * Math.PI);
+          const boost = bell * midLift * 24;
+          r += boost; g += boost; b += boost;
+        } else if (lum > 0.85 && hiRoll > 0) {
+          // Smooth highlight compression (waterfalls, bright skies, white shirts keep full detail!)
+          const excess = (lum - 0.85) / 0.15;
+          const comp = excess * excess * hiRoll * 22;
+          r -= comp; g -= comp; b -= comp;
         }
 
-        // 6. Highlights / Shadows / Contrast / Saturation
-        if (hiF !== 0 && luma > 135) { const dl = hiF * ((luma - 135) / 120); r += dl; g += dl; b += dl; }
-        if (shF !== 0 && luma < 120) { const dl = shF * ((120 - luma) / 120); r += dl; g += dl; b += dl; }
+        // 5. Manual Adjustments
+        r += bOff + warmR; g += bOff; b += bOff + warmB;
+        const l255 = lum * 255;
+        if (hiF !== 0 && l255 > 135) { const dl = hiF * ((l255 - 135) / 120); r += dl; g += dl; b += dl; }
+        if (shF !== 0 && l255 < 120) { const dl = shF * ((120 - l255) / 120); r += dl; g += dl; b += dl; }
         if (contrast !== 0) {
-          r = cFactor * (r - 128) + 128;
-          g = cFactor * (g - 128) + 128;
-          b = cFactor * (b - 128) + 128;
+          r = cFactor * (r - 128) + 128; g = cFactor * (g - 128) + 128; b = cFactor * (b - 128) + 128;
         }
         if (saturation !== 0 || bwMix > 0) {
           const gray = 0.299 * r + 0.587 * g + 0.114 * b;
           const eSat = bwMix > 0 ? satFactor * (1 - bwMix) : satFactor;
-          r = gray + (r - gray) * eSat;
-          g = gray + (g - gray) * eSat;
-          b = gray + (b - gray) * eSat;
+          r = gray + (r - gray) * eSat; g = gray + (g - gray) * eSat; b = gray + (b - gray) * eSat;
         }
         if (gScale > 0) { const n = (Math.random() - 0.5) * gScale; r += n; g += n; b += n; }
 
@@ -1184,47 +1082,50 @@
       }
       pCtx.putImageData(imgData, 0, 0);
 
-      // 7. Localized Specular Highlight Bloom (Never fogs shadows)
-      if (bloomAmt > 0) {
-        const blC = document.createElement('canvas');
-        const bw = Math.max(1, Math.round(w * 0.3)), bh = Math.max(1, Math.round(h * 0.3));
-        blC.width = bw; blC.height = bh;
+      // 6. Selective Localized Highlight Glow (Threshold ONLY lum > 0.72, low controlled opacity 0.06..0.18)
+      if (glowOp > 0.01) {
+        const bw = Math.max(1, Math.round(w * 0.25)), bh = Math.max(1, Math.round(h * 0.25));
+        const hiC = document.createElement('canvas'); hiC.width = bw; hiC.height = bh;
+        const hCtx = hiC.getContext('2d', { willReadFrequently: true });
+        hCtx.drawImage(procC, 0, 0, bw, bh);
+        const hData = hCtx.getImageData(0, 0, bw, bh);
+        const hd = hData.data;
+        for (let i = 0; i < hd.length; i += 4) {
+          const l = (0.299 * hd[i] + 0.587 * hd[i + 1] + 0.114 * hd[i + 2]) / 255;
+          if (l < 0.72) { hd[i] = 0; hd[i + 1] = 0; hd[i + 2] = 0; }
+          else { const k = (l - 0.72) / 0.28; hd[i] *= k; hd[i + 1] *= k; hd[i + 2] *= k; }
+        }
+        hCtx.putImageData(hData, 0, 0);
+        const blC = document.createElement('canvas'); blC.width = bw; blC.height = bh;
         const bCtx = blC.getContext('2d');
-        bCtx.filter = `blur(${Math.max(4, Math.round(Math.max(bw, bh) * 0.025))}px) brightness(0.95) contrast(1.85)`;
-        bCtx.drawImage(procC, 0, 0, bw, bh);
-        pCtx.save();
-        pCtx.globalCompositeOperation = 'screen';
-        pCtx.globalAlpha = (bloomAmt / 100) * 0.26;
-        pCtx.drawImage(blC, 0, 0, w, h);
-        pCtx.restore();
+        bCtx.filter = `blur(${Math.max(4, Math.round(Math.max(bw, bh) * 0.03))}px)`;
+        bCtx.drawImage(hiC, 0, 0);
+        pCtx.save(); pCtx.globalCompositeOperation = 'screen'; pCtx.globalAlpha = glowOp;
+        pCtx.drawImage(blC, 0, 0, w, h); pCtx.restore();
       }
 
-      // 8. Micro-Sharpen Pass (Razor-sharp True HD clarity)
-      if (sharpAmt > 5) applyMicroSharpen(pCtx, w, h, Math.min(0.55, sharpAmt / 150));
+      // 7. Micro-Sharpen / Unsharp Mask (Razor-sharp clarity on HD Export)
+      if (sharpAmt > 0.05) applyUnsharpMask(pCtx, w, h, sharpAmt);
 
-      // 9. Bokeh Blur
+      // 8. Bokeh Blur
       if (params.blurMode !== 'off' && params.blurStrength > 0) applyBokeh(pCtx, procC, w, h, params);
 
-      // 10. Vignette
+      // 9. Vignette
       if (vignette > 0) {
-        const grad = pCtx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.32, w / 2, h / 2, Math.max(w, h) * 0.72);
-        grad.addColorStop(0, 'rgba(0,0,0,0)');
-        grad.addColorStop(1, `rgba(0,0,0,${(vignette / 100) * 0.68})`);
+        const grad = pCtx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.34, w / 2, h / 2, Math.max(w, h) * 0.72);
+        grad.addColorStop(0, 'rgba(0,0,0,0)'); grad.addColorStop(1, `rgba(0,0,0,${(vignette / 100) * 0.65})`);
         pCtx.fillStyle = grad; pCtx.fillRect(0, 0, w, h);
       }
 
-      // 11. Brush & Mosaic Strokes
-      if (params.strokes && params.strokes.length > 0) renderBrushStrokes(pCtx, procC, w, h, params.strokes);
-
-      // 12. Text & Stickers
+      // 10. Text & Stickers
       if (params.layers && params.layers.length > 0) renderLayers(pCtx, w, h, params.layers, !isExport);
 
-      // 13. Frame
+      // 11. Frame
       if (params.frame && params.frame !== 'none') renderFrame(procC, outCanvas, params.frame);
       else { outCanvas.width = w; outCanvas.height = h; outCanvas.getContext('2d').drawImage(procC, 0, 0); }
     }
 
-    function applyMicroSharpen(ctx, w, h, amount) {
+    function applyUnsharpMask(ctx, w, h, amount) {
       const src = ctx.getImageData(0, 0, w, h);
       const dst = ctx.createImageData(w, h);
       const s = src.data, o = dst.data, row = w * 4;
@@ -1233,7 +1134,7 @@
           const i = y * row + x * 4;
           for (let c = 0; c < 3; c++) {
             const avg = (s[i - 4 + c] + s[i + 4 + c] + s[i - row + c] + s[i + row + c]) * 0.25;
-            const v = s[i + c] + (s[i + c] - avg) * amount * 1.85;
+            const v = s[i + c] + (s[i + c] - avg) * amount;
             o[i + c] = v < 0 ? 0 : v > 255 ? 255 : v;
           }
           o[i + 3] = 255;
@@ -1244,25 +1145,21 @@
 
     function applyBokeh(pCtx, procC, w, h, params) {
       const blurPx = Math.max(2, Math.round((Math.max(w, h) / 420) * (params.blurStrength / 8)));
-      const bC = document.createElement('canvas');
-      bC.width = w; bC.height = h;
-      const bCtx = bC.getContext('2d');
-      bCtx.filter = `blur(${blurPx}px)`;
-      bCtx.drawImage(procC, 0, 0);
+      const bC = document.createElement('canvas'); bC.width = w; bC.height = h;
+      const bCtx = bC.getContext('2d'); bCtx.filter = `blur(${blurPx}px)`; bCtx.drawImage(procC, 0, 0);
       if (params.blurMode === 'dreamy') {
-        pCtx.save(); pCtx.globalCompositeOperation = 'lighten'; pCtx.globalAlpha = (params.blurStrength / 100) * 0.55;
+        pCtx.save(); pCtx.globalCompositeOperation = 'lighten'; pCtx.globalAlpha = (params.blurStrength / 100) * 0.5;
         pCtx.drawImage(bC, 0, 0); pCtx.restore(); return;
       }
       bCtx.save(); bCtx.globalCompositeOperation = 'destination-out';
       if (params.blurMode === 'radial') {
         const cx = params.blurCenterX * w, cy = params.blurCenterY * h;
-        const rIn = Math.min(w, h) * (params.blurFocusSize / 100) * 0.65;
-        const rOut = Math.min(w, h) * (params.blurFocusSize / 100) * 1.45;
+        const rIn = Math.min(w, h) * 0.24, rOut = Math.min(w, h) * 0.54;
         const g = bCtx.createRadialGradient(cx, cy, rIn, cx, cy, rOut);
         g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
         bCtx.fillStyle = g; bCtx.fillRect(0, 0, w, h);
       } else {
-        const cy = params.blurCenterY * h, band = h * (params.blurFocusSize / 100) * 0.65;
+        const cy = params.blurCenterY * h, band = h * 0.22;
         const g = bCtx.createLinearGradient(0, cy - band * 1.6, 0, cy + band * 1.6);
         g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.35, 'rgba(0,0,0,1)'); g.addColorStop(0.65, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
         bCtx.fillStyle = g; bCtx.fillRect(0, 0, w, h);
@@ -1270,46 +1167,10 @@
       bCtx.restore(); pCtx.drawImage(bC, 0, 0);
     }
 
-    function renderBrushStrokes(pCtx, procC, w, h, strokes) {
-      const minSide = Math.min(w, h);
-      let mosaicC = null;
-      if (strokes.some(s => s.mode === 'mosaic')) {
-        const blk = Math.max(8, Math.round(minSide / 36));
-        const mw = Math.max(1, Math.round(w / blk)), mh = Math.max(1, Math.round(h / blk));
-        const tiny = document.createElement('canvas'); tiny.width = mw; tiny.height = mh;
-        tiny.getContext('2d').drawImage(procC, 0, 0, mw, mh);
-        mosaicC = document.createElement('canvas'); mosaicC.width = w; mosaicC.height = h;
-        const mCtx = mosaicC.getContext('2d'); mCtx.imageSmoothingEnabled = false; mCtx.drawImage(tiny, 0, 0, w, h);
-      }
-      strokes.forEach((st) => {
-        if (!st.points || !st.points.length) return;
-        const pxSize = Math.max(4, (st.size / 100) * minSide * 0.14);
-        if (st.mode === 'mosaic' && mosaicC) {
-          const maskC = document.createElement('canvas'); maskC.width = w; maskC.height = h;
-          const mCtx = maskC.getContext('2d');
-          mCtx.lineCap = 'round'; mCtx.lineJoin = 'round'; mCtx.lineWidth = pxSize; mCtx.strokeStyle = '#000';
-          mCtx.beginPath();
-          st.points.forEach((pt, idx) => idx === 0 ? mCtx.moveTo(pt.x * w, pt.y * h) : mCtx.lineTo(pt.x * w, pt.y * h));
-          mCtx.stroke();
-          mCtx.globalCompositeOperation = 'source-in'; mCtx.drawImage(mosaicC, 0, 0);
-          pCtx.drawImage(maskC, 0, 0);
-        } else {
-          pCtx.save(); pCtx.lineCap = 'round'; pCtx.lineJoin = 'round';
-          pCtx.lineWidth = pxSize * (st.mode === 'glow' ? 0.45 : 0.72);
-          pCtx.strokeStyle = st.mode === 'glow' ? '#FFFFFF' : st.color;
-          if (st.mode === 'glow') { pCtx.shadowColor = st.color; pCtx.shadowBlur = pxSize * 0.9; }
-          pCtx.beginPath();
-          st.points.forEach((pt, idx) => idx === 0 ? pCtx.moveTo(pt.x * w, pt.y * h) : pCtx.lineTo(pt.x * w, pt.y * h));
-          pCtx.stroke(); pCtx.restore();
-        }
-      });
-    }
-
     function renderLayers(ctx, w, h, layers, showSel) {
       const minSide = Math.min(w, h);
       layers.forEach((l) => {
-        ctx.save();
-        ctx.translate(l.x * w, l.y * h);
+        ctx.save(); ctx.translate(l.x * w, l.y * h);
         const fs = Math.round(minSide * 0.08 * (l.scale || 1));
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         let bw = fs * 2, bh = fs * 1.3;
@@ -1321,29 +1182,15 @@
             ctx.beginPath(); ctx.roundRect(-bw / 2, -bh / 2, bw, bh, bh * 0.3); ctx.fill();
             ctx.fillStyle = '#FFF'; ctx.fillText(l.text, 0, 1);
           } else {
-            ctx.font = `${Math.round(fs * 1.4)}px sans-serif`; bw = fs * 1.5; bh = fs * 1.5;
-            ctx.fillText(l.text, 0, 0);
+            ctx.font = `${Math.round(fs * 1.4)}px sans-serif`; bw = fs * 1.5; bh = fs * 1.5; ctx.fillText(l.text, 0, 0);
           }
         } else {
-          ctx.font = `700 ${fs}px ${l.style === 'retro' ? 'monospace' : '"Noto Sans Myanmar", Inter, sans-serif'}`;
+          ctx.font = `700 ${fs}px "Noto Sans Myanmar", Inter, sans-serif`;
           bw = ctx.measureText(l.text).width + fs * 0.6; bh = fs * 1.35;
-          if (l.style === 'pill') {
-            ctx.fillStyle = l.color === '#FFFFFF' ? '#FF4D8D' : l.color;
-            ctx.beginPath(); ctx.roundRect(-bw / 2, -bh / 2, bw, bh, bh / 2); ctx.fill();
-            ctx.fillStyle = '#FFF'; ctx.fillText(l.text, 0, 1);
-          } else if (l.style === 'neon') {
-            ctx.shadowColor = l.color; ctx.shadowBlur = fs * 0.45; ctx.fillStyle = '#FFF'; ctx.fillText(l.text, 0, 0);
-          } else if (l.style === 'outline') {
-            ctx.lineWidth = Math.max(3, fs * 0.12); ctx.strokeStyle = '#000'; ctx.strokeText(l.text, 0, 0);
-            ctx.fillStyle = l.color; ctx.fillText(l.text, 0, 0);
-          } else if (l.style === 'retro') {
-            ctx.shadowColor = 'rgba(255,100,0,0.8)'; ctx.shadowBlur = fs * 0.2; ctx.fillStyle = '#FF9B42'; ctx.fillText(l.text, 0, 0);
-          } else {
-            ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = fs * 0.16; ctx.fillStyle = l.color; ctx.fillText(l.text, 0, 0);
-          }
+          ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = fs * 0.16; ctx.fillStyle = '#FFFFFF'; ctx.fillText(l.text, 0, 0);
         }
         if (showSel && l.id === state.selectedLayerId) {
-          ctx.strokeStyle = '#FF4D8D'; ctx.lineWidth = Math.max(2, minSide * 0.004); ctx.setLineDash([6, 4]);
+          ctx.strokeStyle = '#FF5E8E'; ctx.lineWidth = Math.max(2, minSide * 0.004); ctx.setLineDash([6, 4]);
           ctx.strokeRect(-bw / 2 - 6, -bh / 2 - 6, bw + 12, bh + 12);
         }
         ctx.restore();
@@ -1353,18 +1200,15 @@
     function renderFrame(photoC, outC, frame) {
       const pw = photoC.width, ph = photoC.height, minSide = Math.min(pw, ph);
       if (frame === 'white') {
-        const pad = Math.round(minSide * 0.05);
-        outC.width = pw + pad * 2; outC.height = ph + pad * 2;
+        const pad = Math.round(minSide * 0.05); outC.width = pw + pad * 2; outC.height = ph + pad * 2;
         const ctx = outC.getContext('2d'); ctx.fillStyle = '#FFF'; ctx.fillRect(0, 0, outC.width, outC.height); ctx.drawImage(photoC, pad, pad);
       } else if (frame === 'polaroid') {
-        const pad = Math.round(minSide * 0.05), bPad = Math.round(minSide * 0.2);
-        outC.width = pw + pad * 2; outC.height = ph + pad + bPad;
+        const pad = Math.round(minSide * 0.05), bPad = Math.round(minSide * 0.2); outC.width = pw + pad * 2; outC.height = ph + pad + bPad;
         const ctx = outC.getContext('2d'); ctx.fillStyle = '#FAF8F5'; ctx.fillRect(0, 0, outC.width, outC.height); ctx.drawImage(photoC, pad, pad);
         ctx.fillStyle = '#8C857B'; ctx.font = `600 ${Math.max(12, Math.round(minSide * 0.035))}px monospace`; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
         ctx.fillText(TODAY_STR, outC.width - pad, ph + pad + bPad * 0.54);
       } else if (frame === 'film') {
-        const sPad = Math.round(minSide * 0.08), tPad = Math.round(minSide * 0.055);
-        outC.width = pw + sPad * 2; outC.height = ph + tPad * 2;
+        const sPad = Math.round(minSide * 0.08), tPad = Math.round(minSide * 0.055); outC.width = pw + sPad * 2; outC.height = ph + tPad * 2;
         const ctx = outC.getContext('2d'); ctx.fillStyle = '#111115'; ctx.fillRect(0, 0, outC.width, outC.height); ctx.drawImage(photoC, sPad, tPad);
         ctx.fillStyle = '#FF9B42'; ctx.font = `700 ${Math.max(11, Math.round(minSide * 0.032))}px monospace`; ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
         ctx.fillText(`'${TODAY_STR.slice(2)}`, sPad + pw - Math.round(minSide * 0.03), tPad + ph - Math.round(minSide * 0.025));
@@ -1380,7 +1224,7 @@
     }
 
     // ==========================================
-    // 6. EDITOR RENDER, PINCH-TO-ZOOM & INTERACTIONS
+    // 6. EDITOR RENDER, PINCH-TO-ZOOM & CLEAN DRAWER
     // ==========================================
     function scheduleRender() {
       if (!state.originalImage || state.renderQueued) return;
@@ -1388,8 +1232,7 @@
       requestAnimationFrame(() => {
         state.renderQueued = false;
         const src = buildTransformedSource(state.originalImage, state.params, 1080);
-        const origC = $('originalCanvas');
-        origC.width = src.width; origC.height = src.height;
+        const origC = $('originalCanvas'); origC.width = src.width; origC.height = src.height;
         origC.getContext('2d').drawImage(src, 0, 0);
         runMeituFlashPipeline(src, $('previewCanvas'), state.params, false);
       });
@@ -1400,14 +1243,10 @@
       $('zoomResetBtn').classList.toggle('hidden', state.zoom <= 1.02);
       $('zoomResetBtn').textContent = `${Math.round(state.zoom * 100)}%`;
     }
-
     function resetZoom() { state.zoom = 1; state.panX = 0; state.panY = 0; applyZoomTransform(); }
     $('zoomResetBtn').onclick = resetZoom;
 
-    // Pinch-to-Zoom, Pan, Brush, Layer Drag on Editor Viewport
-    let pinchDist = 0, pinchStartZoom = 1, isPanning = false, panStartX = 0, panStartY = 0, lastTapTime = 0;
-    let pointerMode = null, activeStroke = null, dragLayer = null;
-
+    let pinchDist = 0, pinchStartZoom = 1, isPanning = false, panStartX = 0, panStartY = 0, lastTapTime = 0, dragLayer = null;
     function getCanvasNorm(e) {
       const rect = $('previewCanvas').getBoundingClientRect();
       const cx = e.touches ? e.touches[0].clientX : e.clientX;
@@ -1417,47 +1256,35 @@
 
     const vp = $('editorViewport');
     vp.addEventListener('wheel', (e) => {
-      e.preventDefault();
-      state.zoom = Math.max(1, Math.min(4, state.zoom - e.deltaY * 0.002));
-      if (state.zoom === 1) { state.panX = 0; state.panY = 0; }
-      applyZoomTransform();
+      e.preventDefault(); state.zoom = Math.max(1, Math.min(4, state.zoom - e.deltaY * 0.002));
+      if (state.zoom === 1) { state.panX = 0; state.panY = 0; } applyZoomTransform();
     }, { passive: false });
 
     vp.addEventListener('touchstart', (e) => {
       if (e.touches.length === 2) {
         pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-        pinchStartZoom = state.zoom;
-        pointerMode = null; isPanning = false;
-        return;
+        pinchStartZoom = state.zoom; isPanning = false; dragLayer = null; return;
       }
       const now = Date.now();
-      if (now - lastTapTime < 280 && state.activeTab !== 'brush') { resetZoom(); lastTapTime = 0; return; }
-      lastTapTime = now;
-      handleStagePointerDown(e);
+      if (now - lastTapTime < 280) { resetZoom(); lastTapTime = 0; return; }
+      lastTapTime = now; handleStageDown(e);
     }, { passive: false });
+    vp.addEventListener('mousedown', handleStageDown);
 
-    vp.addEventListener('mousedown', handleStagePointerDown);
-
-    function handleStagePointerDown(e) {
+    function handleStageDown(e) {
       if (!state.originalImage) return;
       const pt = getCanvasNorm(e);
-      if (state.activeTab === 'brush') {
-        pointerMode = 'brush';
-        activeStroke = { mode: state.activeBrushMode, size: state.activeBrushSize, color: state.activeBrushColor, points: [pt] };
-        state.params.strokes.push(activeStroke); scheduleRender(); return;
-      }
-      if (state.activeTab === 'blur' && (state.params.blurMode === 'radial' || state.params.blurMode === 'tilt')) {
+      if (state.openTool === 'bokeh' && (state.params.blurMode === 'radial' || state.params.blurMode === 'tilt')) {
         state.params.blurCenterX = pt.x; state.params.blurCenterY = pt.y; pushHistory(); scheduleRender(); return;
       }
       if (state.params.layers.length > 0) {
         const hit = [...state.params.layers].reverse().find(l => Math.hypot(l.x - pt.x, l.y - pt.y) < 0.14);
-        if (hit) { state.selectedLayerId = hit.id; dragLayer = hit; pointerMode = 'layer'; syncEditorUI(); scheduleRender(); return; }
-        else if (state.selectedLayerId) { state.selectedLayerId = null; syncEditorUI(); scheduleRender(); }
+        if (hit) { state.selectedLayerId = hit.id; dragLayer = hit; $('deleteLayerBtn').classList.remove('hidden'); scheduleRender(); return; }
+        else if (state.selectedLayerId) { state.selectedLayerId = null; $('deleteLayerBtn').classList.add('hidden'); scheduleRender(); }
       }
       if (state.zoom > 1.02) {
         isPanning = true;
-        const cx = e.touches ? e.touches[0].clientX : e.clientX;
-        const cy = e.touches ? e.touches[0].clientY : e.clientY;
+        const cx = e.touches ? e.touches[0].clientX : e.clientX, cy = e.touches ? e.touches[0].clientY : e.clientY;
         panStartX = cx - state.panX; panStartY = cy - state.panY;
       }
     }
@@ -1468,33 +1295,24 @@
         e.preventDefault();
         const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
         state.zoom = Math.max(1, Math.min(4, pinchStartZoom * (d / pinchDist)));
-        if (state.zoom === 1) { state.panX = 0; state.panY = 0; }
-        applyZoomTransform(); return;
+        if (state.zoom === 1) { state.panX = 0; state.panY = 0; } applyZoomTransform(); return;
       }
-      handleStagePointerMove(e);
+      handleStageMove(e);
     }, { passive: false });
+    window.addEventListener('mousemove', (e) => { if (state.view === 'editor') handleStageMove(e); });
 
-    window.addEventListener('mousemove', (e) => { if (state.view === 'editor') handleStagePointerMove(e); });
-
-    function handleStagePointerMove(e) {
-      if (pointerMode === 'brush' && activeStroke) {
-        e.preventDefault(); activeStroke.points.push(getCanvasNorm(e)); scheduleRender();
-      } else if (pointerMode === 'layer' && dragLayer) {
-        e.preventDefault(); const pt = getCanvasNorm(e); dragLayer.x = pt.x; dragLayer.y = pt.y; scheduleRender();
-      } else if (isPanning) {
+    function handleStageMove(e) {
+      if (dragLayer) { e.preventDefault(); const pt = getCanvasNorm(e); dragLayer.x = pt.x; dragLayer.y = pt.y; scheduleRender(); }
+      else if (isPanning) {
         e.preventDefault();
-        const cx = e.touches ? e.touches[0].clientX : e.clientX;
-        const cy = e.touches ? e.touches[0].clientY : e.clientY;
+        const cx = e.touches ? e.touches[0].clientX : e.clientX, cy = e.touches ? e.touches[0].clientY : e.clientY;
         state.panX = cx - panStartX; state.panY = cy - panStartY; applyZoomTransform();
       }
     }
+    window.addEventListener('touchend', () => { pinchDist = 0; isPanning = false; if (dragLayer) { dragLayer = null; pushHistory(); } });
+    window.addEventListener('mouseup', () => { isPanning = false; if (dragLayer) { dragLayer = null; pushHistory(); } });
 
-    window.addEventListener('touchend', () => { pinchDist = 0; isPanning = false; if (pointerMode) { pointerMode = null; activeStroke = null; dragLayer = null; pushHistory(); } });
-    window.addEventListener('mouseup', () => { isPanning = false; if (pointerMode) { pointerMode = null; activeStroke = null; dragLayer = null; pushHistory(); } });
-
-    // ==========================================
-    // 7. EDITOR UI SYNC & HISTORY STACK
-    // ==========================================
+    // Undo / Redo
     function pushHistory() {
       const snap = JSON.stringify(state.params);
       if (state.historyIdx >= 0 && state.historyStack[state.historyIdx] === snap) return;
@@ -1505,284 +1323,252 @@
       $('undoBtn').disabled = state.historyIdx <= 0;
       $('redoBtn').disabled = state.historyIdx >= state.historyStack.length - 1;
     }
+    $('undoBtn').onclick = () => { if (state.historyIdx > 0) { state.historyIdx--; state.params = JSON.parse(state.historyStack[state.historyIdx]); syncDrawerUI(); scheduleRender(); } };
+    $('redoBtn').onclick = () => { if (state.historyIdx < state.historyStack.length - 1) { state.historyIdx++; state.params = JSON.parse(state.historyStack[state.historyIdx]); syncDrawerUI(); scheduleRender(); } };
 
-    $('undoBtn').onclick = () => { if (state.historyIdx > 0) { state.historyIdx--; state.params = JSON.parse(state.historyStack[state.historyIdx]); syncEditorUI(); scheduleRender(); } };
-    $('redoBtn').onclick = () => { if (state.historyIdx < state.historyStack.length - 1) { state.historyIdx++; state.params = JSON.parse(state.historyStack[state.historyIdx]); syncEditorUI(); scheduleRender(); } };
+    // Top 2-Segment Mode Pill: Flash ✨ | Studio
+    $('modeFlashBtn').onclick = () => {
+      $('modeFlashBtn').className = 'px-3 py-1 rounded-full bg-white text-zinc-900 shadow-sm transition';
+      $('modeStudioBtn').className = 'px-3 py-1 rounded-full text-white/80 hover:text-white transition';
+      openToolDrawer('flash');
+    };
+    $('modeStudioBtn').onclick = () => {
+      $('modeStudioBtn').className = 'px-3 py-1 rounded-full bg-white text-zinc-900 shadow-sm transition';
+      $('modeFlashBtn').className = 'px-3 py-1 rounded-full text-white/80 hover:text-white transition';
+      closeToolDrawer();
+    };
 
-    function syncEditorUI() {
-      ['filters', 'beauty', 'adjust', 'blur', 'text', 'stickers', 'brush', 'crop'].forEach((t) => $(`panel-${t}`).classList.toggle('hidden', state.activeTab !== t));
-      document.querySelectorAll('.ed-tab').forEach((b) => {
-        const act = b.dataset.tab === state.activeTab;
-        b.classList.toggle('bg-[#FF4D8D]', act); b.classList.toggle('text-white', act); b.classList.toggle('text-white/65', !act);
-      });
-      $('deleteLayerBtn').classList.toggle('hidden', !state.selectedLayerId);
+    // CLEAN DRAWER CONTROLLER (Opens 1 compact panel, closes back to 1-row dock)
+    function openToolDrawer(tool) {
+      state.openTool = tool;
+      $('editorMainDock').classList.add('hidden');
+      $('editorToolDrawer').classList.remove('hidden');
+      syncDrawerUI();
+    }
 
-      // Filter Category Tabs
-      $('catFlashBtn').className = `px-2.5 py-1 rounded-full text-[10px] font-bold ${state.filterCat === 'flash' ? 'bg-[#FF4D8D] text-white' : 'bg-white/10 text-white/75'}`;
-      $('catClassicBtn').className = `px-2.5 py-1 rounded-full text-[10px] font-bold ${state.filterCat === 'classic' ? 'bg-[#FF4D8D] text-white' : 'bg-white/10 text-white/75'}`;
-      $('catMyPresetsBtn').className = `px-2.5 py-1 rounded-full text-[10px] font-bold ${state.filterCat === 'custom' ? 'bg-[#FF4D8D] text-white' : 'bg-white/10 text-white/75'}`;
+    function closeToolDrawer() {
+      state.openTool = null;
+      $('editorToolDrawer').classList.add('hidden');
+      $('editorMainDock').classList.remove('hidden');
+    }
 
-      // Render Filter Strip
-      const fs = $('filterStrip');
-      fs.innerHTML = '';
-      if (state.filterCat === 'custom') {
-        if (state.customPresets.length === 0) {
-          fs.innerHTML = `<span class="text-[11px] text-white/50 px-2 py-2">No saved presets yet. Tap "+ Save" to store your recipe.</span>`;
-        } else {
-          state.customPresets.forEach((cp) => {
-            const b = document.createElement('button');
-            b.className = 'shrink-0 px-3 py-2 rounded-2xl bg-white/12 border border-white/20 text-[11px] font-bold text-white flex items-center gap-1.5';
-            b.innerHTML = `<span>⭐ ${cp.name}</span>`;
-            b.onclick = () => { Object.assign(state.params, cp.recipe); pushHistory(); syncEditorUI(); scheduleRender(); showToast(`Applied ${cp.name}`); };
-            fs.appendChild(b);
-          });
-        }
-      } else {
-        PRESETS.filter(p => p.cat === state.filterCat).forEach((p) => {
+    document.querySelectorAll('[data-open-tool]').forEach(b => b.onclick = () => openToolDrawer(b.dataset.openTool));
+    $('drawerDoneBtn').onclick = closeToolDrawer;
+
+    function syncDrawerUI() {
+      const tool = state.openTool;
+      if (!tool) return;
+      const strip = $('drawerOptionsStrip'), slWrap = $('drawerSliderWrap'), sl = $('masterSlider'), slVal = $('drawerSliderVal'), title = $('drawerTitle');
+      strip.innerHTML = '';
+      slWrap.classList.remove('hidden');
+
+      if (tool === 'flash' || tool === 'filters') {
+        const list = tool === 'flash' ? FLASH_STYLES : CLASSIC_FILTERS;
+        title.textContent = tool === 'flash' ? '⚡ Flash Styles' : 'Classic Filters';
+        sl.min = 0; sl.max = 100; sl.value = state.params.filterIntensity; slVal.textContent = `${state.params.filterIntensity}%`;
+        list.forEach((p) => {
           const act = state.params.presetId === p.id;
           const b = document.createElement('button');
-          b.className = `shrink-0 px-3.5 py-2 rounded-2xl text-[11px] font-bold border transition ${act ? 'bg-[#FF4D8D]/25 border-[#FF4D8D] text-white' : 'bg-white/10 border-white/10 text-white/80'}`;
+          b.className = `shrink-0 px-3.5 py-2 rounded-full text-[11px] font-bold border transition ${act ? 'bg-[#FF5E8E] border-[#FF5E8E] text-white' : 'bg-white/10 border-white/10 text-white/80'}`;
           b.textContent = p.name;
-          b.onclick = () => { state.params.presetId = p.id; if (p.id !== 'original' && state.params.filterIntensity === 0) state.params.filterIntensity = 88; pushHistory(); syncEditorUI(); scheduleRender(); };
-          fs.appendChild(b);
+          b.onclick = () => { state.params.presetId = p.id; if (p.id !== 'original' && state.params.filterIntensity === 0) state.params.filterIntensity = 85; pushHistory(); syncDrawerUI(); scheduleRender(); };
+          strip.appendChild(b);
         });
-      }
-
-      // Beauty & Adjust Rows
-      renderPillRow($('beautyRow'), BEAUTY_TOOLS, state.activeBeautyKey, (k) => { state.activeBeautyKey = k; syncEditorUI(); });
-      renderPillRow($('adjustRow'), ADJUST_TOOLS, state.activeAdjustKey, (k) => { state.activeAdjustKey = k; syncEditorUI(); });
-
-      // Blur
-      const br = $('blurModeRow'); br.innerHTML = '';
-      BLUR_MODES.forEach((m) => {
-        const b = document.createElement('button');
-        b.className = `shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold border ${state.params.blurMode === m.id ? 'bg-[#FF4D8D]/25 border-[#FF4D8D]' : 'bg-white/10 border-white/10 text-white/75'}`;
-        b.textContent = m.label;
-        b.onclick = () => { state.params.blurMode = m.id; pushHistory(); syncEditorUI(); scheduleRender(); };
-        br.appendChild(b);
-      });
-      $('blurFocusWrap').classList.toggle('hidden', state.params.blurMode === 'off' || state.params.blurMode === 'dreamy');
-
-      // Text
-      const tsr = $('textStylesRow'); tsr.innerHTML = '';
-      TEXT_STYLES.forEach((s) => {
-        const b = document.createElement('button');
-        b.className = `shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold border ${state.activeTextStyle === s.id ? 'bg-[#FF4D8D] border-[#FF4D8D]' : 'bg-white/10 border-white/10'}`;
-        b.textContent = s.label;
-        b.onclick = () => { state.activeTextStyle = s.id; syncEditorUI(); };
-        tsr.appendChild(b);
-      });
-      renderSwatchRow($('textColorsRow'), state.activeTextColor, (c) => { state.activeTextColor = c; syncEditorUI(); });
-
-      // Stickers
-      const sr = $('stickerRow');
-      if (sr.childElementCount === 0) {
-        STICKERS.forEach((st) => {
+      } else if (tool === 'beautify') {
+        title.textContent = 'Beautify';
+        const cur = BEAUTY_TOOLS.find(x => x.key === state.activeBeautyKey);
+        sl.min = cur.min; sl.max = cur.max; sl.value = state.params[cur.key]; slVal.textContent = `${state.params[cur.key]}`;
+        BEAUTY_TOOLS.forEach((it) => {
+          const act = it.key === state.activeBeautyKey;
           const b = document.createElement('button');
-          b.className = 'shrink-0 h-9 min-w-[38px] px-2.5 rounded-xl bg-white/12 text-sm font-bold flex items-center justify-center active:scale-90';
-          b.textContent = st;
-          b.onclick = () => { const id = 'st_' + Date.now(); state.params.layers.push({ id, type: 'sticker', text: st, x: 0.5, y: 0.45, scale: 1 }); state.selectedLayerId = id; pushHistory(); syncEditorUI(); scheduleRender(); };
-          sr.appendChild(b);
+          b.className = `shrink-0 px-3.5 py-2 rounded-full text-[11px] font-bold border transition ${act ? 'bg-[#FF5E8E] border-[#FF5E8E] text-white' : 'bg-white/10 border-white/10 text-white/80'}`;
+          b.textContent = it.label;
+          b.onclick = () => { state.activeBeautyKey = it.key; syncDrawerUI(); };
+          strip.appendChild(b);
         });
-      }
-
-      // Brush
-      const bmr = $('brushModesRow'); bmr.innerHTML = '';
-      BRUSH_MODES.forEach((m) => {
-        const b = document.createElement('button');
-        b.className = `shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold border ${state.activeBrushMode === m.id ? 'bg-[#FF4D8D] border-[#FF4D8D]' : 'bg-white/10 border-white/10'}`;
-        b.textContent = m.label;
-        b.onclick = () => { state.activeBrushMode = m.id; syncEditorUI(); };
-        bmr.appendChild(b);
-      });
-      renderSwatchRow($('brushColorsRow'), state.activeBrushColor, (c) => { state.activeBrushColor = c; syncEditorUI(); });
-
-      // Crop & Frame
-      document.querySelectorAll('.ratio-btn').forEach((b) => {
-        const act = b.dataset.ratio === state.params.ratio;
-        b.className = `ratio-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold border ${act ? 'bg-[#FF4D8D] border-[#FF4D8D] text-white' : 'bg-white/10 border-white/10 text-white/75'}`;
-      });
-      const fr = $('frameRow'); fr.innerHTML = '';
-      FRAMES.forEach((f) => {
-        const b = document.createElement('button');
-        b.className = `shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold border ${state.params.frame === f.id ? 'bg-[#FF4D8D] border-[#FF4D8D] text-white' : 'bg-white/10 border-white/10 text-white/75'}`;
-        b.textContent = f.label;
-        b.onclick = () => { state.params.frame = f.id; pushHistory(); syncEditorUI(); scheduleRender(); };
-        fr.appendChild(b);
-      });
-
-      syncMasterSlider();
-    }
-
-    function renderPillRow(container, items, activeKey, onPick) {
-      container.innerHTML = '';
-      items.forEach((it) => {
-        const act = it.key === activeKey, mod = state.params[it.key] !== it.def;
-        const b = document.createElement('button');
-        b.className = `shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold border relative ${act ? 'bg-[#FF4D8D]/25 border-[#FF4D8D] text-white' : 'bg-white/10 border-white/10 text-white/75'}`;
-        b.innerHTML = `${mod ? '<span class="inline-block w-1.5 h-1.5 rounded-full bg-[#FF4D8D] mr-1"></span>' : ''}${it.label}`;
-        b.onclick = () => onPick(it.key);
-        container.appendChild(b);
-      });
-    }
-
-    function renderSwatchRow(container, active, onPick) {
-      container.innerHTML = '';
-      COLORS.forEach((c) => {
-        const b = document.createElement('button');
-        b.className = `shrink-0 w-5 h-5 rounded-full border-2 ${active === c ? 'border-[#FF4D8D] scale-110' : 'border-white/30'}`;
-        b.style.backgroundColor = c;
-        b.onclick = () => onPick(c);
-        container.appendChild(b);
-      });
-    }
-
-    function syncMasterSlider() {
-      const tab = state.activeTab, bar = $('sliderDockBar'), sl = $('masterSlider'), lbl = $('activeSliderLabel'), val = $('activeSliderVal'), rst = $('resetSliderBtn');
-      if (tab === 'crop') { bar.classList.add('hidden'); return; }
-      bar.classList.remove('hidden'); rst.classList.add('hidden');
-      if (tab === 'filters') {
-        const p = PRESETS.find(x => x.id === state.params.presetId) || PRESETS[0];
-        lbl.textContent = p.name; sl.min = 0; sl.max = 100; sl.value = state.params.filterIntensity; val.textContent = `${state.params.filterIntensity}%`;
-      } else if (tab === 'beauty') {
-        const it = BEAUTY_TOOLS.find(x => x.key === state.activeBeautyKey); const v = state.params[it.key];
-        lbl.textContent = it.label; sl.min = it.min; sl.max = it.max; sl.value = v; val.textContent = v > 0 ? `+${v}` : `${v}`;
-        rst.classList.toggle('hidden', v === it.def);
-      } else if (tab === 'adjust') {
-        const it = ADJUST_TOOLS.find(x => x.key === state.activeAdjustKey); const v = state.params[it.key];
-        lbl.textContent = it.label; sl.min = it.min; sl.max = it.max; sl.value = v; val.textContent = v > 0 ? `+${v}` : `${v}`;
-        rst.classList.toggle('hidden', v === it.def);
-      } else if (tab === 'blur') {
-        lbl.textContent = 'Bokeh Strength'; sl.min = 0; sl.max = 100; sl.value = state.params.blurStrength; val.textContent = `${state.params.blurStrength}%`;
-      } else if (tab === 'brush') {
-        lbl.textContent = 'Brush Size'; sl.min = 8; sl.max = 80; sl.value = state.activeBrushSize; val.textContent = `${state.activeBrushSize}`;
-      } else {
+      } else if (tool === 'adjust') {
+        title.textContent = 'Adjust';
+        const cur = ADJUST_TOOLS.find(x => x.key === state.activeAdjustKey);
+        const v = state.params[cur.key];
+        sl.min = cur.min; sl.max = cur.max; sl.value = v; slVal.textContent = v > 0 ? `+${v}` : `${v}`;
+        ADJUST_TOOLS.forEach((it) => {
+          const act = it.key === state.activeAdjustKey;
+          const b = document.createElement('button');
+          b.className = `shrink-0 px-3.5 py-2 rounded-full text-[11px] font-bold border transition ${act ? 'bg-[#FF5E8E] border-[#FF5E8E] text-white' : 'bg-white/10 border-white/10 text-white/80'}`;
+          b.textContent = it.label;
+          b.onclick = () => { state.activeAdjustKey = it.key; syncDrawerUI(); };
+          strip.appendChild(b);
+        });
+      } else if (tool === 'preset') {
+        title.textContent = '⭐ My Presets';
+        slWrap.classList.add('hidden');
+        const addBtn = document.createElement('button');
+        addBtn.className = 'shrink-0 px-3.5 py-2 rounded-full bg-[#FF5E8E] text-white text-[11px] font-bold';
+        addBtn.textContent = '+ Save Current';
+        addBtn.onclick = () => { $('presetModal').classList.remove('hidden'); $('presetModal').classList.add('flex'); $('customPresetNameInput').focus(); };
+        strip.appendChild(addBtn);
+        state.customPresets.forEach((cp) => {
+          const wrap = document.createElement('div');
+          wrap.className = 'shrink-0 flex items-center bg-white/10 border border-white/15 rounded-full pl-3 pr-1.5 py-1 gap-1.5';
+          const btn = document.createElement('button'); btn.className = 'text-[11px] font-bold text-white'; btn.textContent = cp.name;
+          btn.onclick = () => { Object.assign(state.params, cp.recipe); pushHistory(); scheduleRender(); showToast(`Applied ${cp.name}`); };
+          const del = document.createElement('button'); del.className = 'w-5 h-5 rounded-full bg-white/10 text-[10px] text-white/70'; del.textContent = '✕';
+          del.onclick = () => { state.customPresets = state.customPresets.filter(x => x.id !== cp.id); localStorage.setItem('fg_custom_presets', JSON.stringify(state.customPresets)); syncDrawerUI(); };
+          wrap.appendChild(btn); wrap.appendChild(del); strip.appendChild(wrap);
+        });
+      } else if (tool === 'bokeh') {
+        title.textContent = 'Bokeh Blur';
+        sl.min = 0; sl.max = 100; sl.value = state.params.blurStrength; slVal.textContent = `${state.params.blurStrength}%`;
+        BLUR_MODES.forEach((m) => {
+          const act = state.params.blurMode === m.id;
+          const b = document.createElement('button');
+          b.className = `shrink-0 px-3.5 py-2 rounded-full text-[11px] font-bold border ${act ? 'bg-[#FF5E8E] border-[#FF5E8E] text-white' : 'bg-white/10 border-white/10 text-white/80'}`;
+          b.textContent = m.label;
+          b.onclick = () => { state.params.blurMode = m.id; pushHistory(); syncDrawerUI(); scheduleRender(); };
+          strip.appendChild(b);
+        });
+      } else if (tool === 'crop') {
+        title.textContent = 'Crop & Rotate';
+        slWrap.classList.add('hidden');
+        ['original', '9:16', '3:4', '4:5', '1:1'].forEach((r) => {
+          const act = state.params.ratio === r;
+          const b = document.createElement('button');
+          b.className = `shrink-0 px-3 py-2 rounded-full text-[11px] font-bold border ${act ? 'bg-[#FF5E8E] border-[#FF5E8E] text-white' : 'bg-white/10 border-white/10 text-white/80'}`;
+          b.textContent = r === 'original' ? 'Free' : r;
+          b.onclick = () => { state.params.ratio = r; pushHistory(); syncDrawerUI(); scheduleRender(); };
+          strip.appendChild(b);
+        });
+        const rot = document.createElement('button'); rot.className = 'shrink-0 px-3 py-2 rounded-full bg-white/15 text-[11px] font-bold text-pink-200'; rot.textContent = '↻ 90°';
+        rot.onclick = () => { state.params.rotate = (state.params.rotate + 90) % 360; pushHistory(); scheduleRender(); };
+        const flip = document.createElement('button'); flip.className = 'shrink-0 px-3 py-2 rounded-full bg-white/15 text-[11px] font-bold'; flip.textContent = '⇄ Flip';
+        flip.onclick = () => { state.params.flipH = !state.params.flipH; pushHistory(); scheduleRender(); };
+        strip.appendChild(rot); strip.appendChild(flip);
+      } else if (tool === 'text') {
+        title.textContent = 'Text';
         const sel = state.params.layers.find(l => l.id === state.selectedLayerId);
         const sc = sel ? Math.round((sel.scale || 1) * 100) : 100;
-        lbl.textContent = sel ? 'Layer Size' : 'Tap item on photo'; sl.min = 40; sl.max = 240; sl.value = sc; val.textContent = `${sc}%`;
+        sl.min = 40; sl.max = 220; sl.value = sc; slVal.textContent = `${sc}%`;
+        const addBtn = document.createElement('button');
+        addBtn.className = 'shrink-0 px-4 py-2 rounded-full bg-[#FF5E8E] text-white text-xs font-bold';
+        addBtn.textContent = '+ Add Text';
+        addBtn.onclick = () => { $('textModal').classList.remove('hidden'); $('textModal').classList.add('flex'); $('textModalInput').focus(); };
+        strip.appendChild(addBtn);
+      } else if (tool === 'stickers') {
+        title.textContent = 'Stickers';
+        const sel = state.params.layers.find(l => l.id === state.selectedLayerId);
+        const sc = sel ? Math.round((sel.scale || 1) * 100) : 100;
+        sl.min = 40; sl.max = 220; sl.value = sc; slVal.textContent = `${sc}%`;
+        STICKERS.forEach((st) => {
+          const b = document.createElement('button');
+          b.className = 'shrink-0 h-9 min-w-[38px] px-2.5 rounded-xl bg-white/12 text-sm font-bold active:scale-90';
+          b.textContent = st;
+          b.onclick = () => { const id = 'st_' + Date.now(); state.params.layers.push({ id, type: 'sticker', text: st, x: 0.5, y: 0.45, scale: 1 }); state.selectedLayerId = id; $('deleteLayerBtn').classList.remove('hidden'); pushHistory(); scheduleRender(); };
+          strip.appendChild(b);
+        });
+      } else if (tool === 'frame') {
+        title.textContent = 'Frames';
+        slWrap.classList.add('hidden');
+        FRAMES.forEach((f) => {
+          const act = state.params.frame === f.id;
+          const b = document.createElement('button');
+          b.className = `shrink-0 px-3.5 py-2 rounded-full text-[11px] font-bold border ${act ? 'bg-[#FF5E8E] border-[#FF5E8E] text-white' : 'bg-white/10 border-white/10 text-white/80'}`;
+          b.textContent = f.label;
+          b.onclick = () => { state.params.frame = f.id; pushHistory(); syncDrawerUI(); scheduleRender(); };
+          strip.appendChild(b);
+        });
       }
     }
 
     $('masterSlider').oninput = (e) => {
-      const v = Number(e.target.value), tab = state.activeTab;
-      if (tab === 'filters') { state.params.filterIntensity = v; $('activeSliderVal').textContent = `${v}%`; showHud($('activeSliderLabel').textContent, `${v}%`); }
-      else if (tab === 'beauty') { state.params[state.activeBeautyKey] = v; $('activeSliderVal').textContent = v > 0 ? `+${v}` : `${v}`; showHud($('activeSliderLabel').textContent, $('activeSliderVal').textContent); }
-      else if (tab === 'adjust') { state.params[state.activeAdjustKey] = v; $('activeSliderVal').textContent = v > 0 ? `+${v}` : `${v}`; showHud($('activeSliderLabel').textContent, $('activeSliderVal').textContent); }
-      else if (tab === 'blur') { state.params.blurStrength = v; $('activeSliderVal').textContent = `${v}%`; }
-      else if (tab === 'brush') { state.activeBrushSize = v; $('activeSliderVal').textContent = `${v}`; return; }
-      else { const sel = state.params.layers.find(l => l.id === state.selectedLayerId); if (sel) { sel.scale = v / 100; $('activeSliderVal').textContent = `${v}%`; } }
+      const v = Number(e.target.value), tool = state.openTool;
+      if (tool === 'flash' || tool === 'filters') { state.params.filterIntensity = v; $('drawerSliderVal').textContent = `${v}%`; showHud('Intensity', `${v}%`); }
+      else if (tool === 'beautify') { state.params[state.activeBeautyKey] = v; $('drawerSliderVal').textContent = `${v}`; showHud(state.activeBeautyKey, `${v}`); }
+      else if (tool === 'adjust') { state.params[state.activeAdjustKey] = v; $('drawerSliderVal').textContent = v > 0 ? `+${v}` : `${v}`; showHud(state.activeAdjustKey, $('drawerSliderVal').textContent); }
+      else if (tool === 'bokeh') { state.params.blurStrength = v; $('drawerSliderVal').textContent = `${v}%`; }
+      else if (tool === 'text' || tool === 'stickers') { const sel = state.params.layers.find(l => l.id === state.selectedLayerId); if (sel) { sel.scale = v / 100; $('drawerSliderVal').textContent = `${v}%`; } }
       scheduleRender();
     };
-    $('masterSlider').onchange = () => { pushHistory(); syncEditorUI(); };
-    $('resetSliderBtn').onclick = () => {
-      if (state.activeTab === 'beauty') state.params[state.activeBeautyKey] = 0;
-      if (state.activeTab === 'adjust') state.params[state.activeAdjustKey] = 0;
-      pushHistory(); syncEditorUI(); scheduleRender();
+    $('masterSlider').onchange = () => pushHistory();
+
+    $('drawerResetBtn').onclick = () => {
+      const tool = state.openTool;
+      if (tool === 'flash' || tool === 'filters') { state.params.presetId = 'original'; state.params.filterIntensity = 0; }
+      else if (tool === 'beautify') state.params[state.activeBeautyKey] = 0;
+      else if (tool === 'adjust') state.params[state.activeAdjustKey] = 0;
+      else if (tool === 'bokeh') state.params.blurMode = 'off';
+      else if (tool === 'crop') { state.params.ratio = 'original'; state.params.rotate = 0; state.params.flipH = false; }
+      else if (tool === 'frame') state.params.frame = 'none';
+      pushHistory(); syncDrawerUI(); scheduleRender();
     };
 
-    $('catFlashBtn').onclick = () => { state.filterCat = 'flash'; syncEditorUI(); };
-    $('catClassicBtn').onclick = () => { state.filterCat = 'classic'; syncEditorUI(); };
-    $('catMyPresetsBtn').onclick = () => { state.filterCat = 'custom'; syncEditorUI(); };
-    document.querySelectorAll('.ed-tab').forEach(b => b.onclick = () => { state.activeTab = b.dataset.tab; syncEditorUI(); });
-    $('blurFocusSlider').oninput = (e) => { state.params.blurFocusSize = Number(e.target.value); scheduleRender(); };
-    $('addTextBtn').onclick = () => {
-      const txt = $('textLayerInput').value.trim(); if (!txt) return;
+    $('cancelTextBtn').onclick = () => { $('textModal').classList.add('hidden'); $('textModal').classList.remove('flex'); };
+    $('confirmTextBtn').onclick = () => {
+      const txt = $('textModalInput').value.trim(); if (!txt) return;
       const id = 'tx_' + Date.now();
-      state.params.layers.push({ id, type: 'text', text: txt, style: state.activeTextStyle, color: state.activeTextColor, x: 0.5, y: 0.5, scale: 1 });
-      state.selectedLayerId = id; $('textLayerInput').value = ''; pushHistory(); syncEditorUI(); scheduleRender();
+      state.params.layers.push({ id, type: 'text', text: txt, x: 0.5, y: 0.5, scale: 1 });
+      state.selectedLayerId = id; $('deleteLayerBtn').classList.remove('hidden'); $('textModalInput').value = '';
+      $('textModal').classList.add('hidden'); $('textModal').classList.remove('flex');
+      pushHistory(); scheduleRender();
     };
-    $('deleteLayerBtn').onclick = () => { state.params.layers = state.params.layers.filter(l => l.id !== state.selectedLayerId); state.selectedLayerId = null; pushHistory(); syncEditorUI(); scheduleRender(); };
-    $('undoStrokeBtn').onclick = () => { state.params.strokes.pop(); pushHistory(); scheduleRender(); };
-    $('clearStrokesBtn').onclick = () => { state.params.strokes = []; pushHistory(); scheduleRender(); };
-    document.querySelectorAll('.ratio-btn').forEach(b => b.onclick = () => { state.params.ratio = b.dataset.ratio; pushHistory(); syncEditorUI(); scheduleRender(); });
-    $('rotate90Btn').onclick = () => { state.params.rotate = (state.params.rotate + 90) % 360; pushHistory(); scheduleRender(); };
-    $('flipHBtn').onclick = () => { state.params.flipH = !state.params.flipH; pushHistory(); scheduleRender(); };
+    $('deleteLayerBtn').onclick = () => { state.params.layers = state.params.layers.filter(l => l.id !== state.selectedLayerId); state.selectedLayerId = null; $('deleteLayerBtn').classList.add('hidden'); pushHistory(); scheduleRender(); };
 
-    // Before/After Hold
+    $('cancelPresetBtn').onclick = () => { $('presetModal').classList.add('hidden'); $('presetModal').classList.remove('flex'); };
+    $('confirmPresetBtn').onclick = () => {
+      const name = $('customPresetNameInput').value.trim() || `Preset ${state.customPresets.length + 1}`;
+      const { layers, ratio, rotate, flipH, ...recipe } = state.params;
+      state.customPresets.unshift({ id: 'cp_' + Date.now(), name, recipe });
+      localStorage.setItem('fg_custom_presets', JSON.stringify(state.customPresets));
+      $('customPresetNameInput').value = ''; $('presetModal').classList.add('hidden'); $('presetModal').classList.remove('flex');
+      syncDrawerUI(); showToast(`Saved "${name}"`);
+    };
+
+    // Hold-to-Compare Eye Button
     const holdBtn = $('holdBeforeBtn');
     const showOrig = (e) => { e.preventDefault(); $('originalCanvas').classList.remove('hidden'); $('beforeBadge').classList.remove('hidden'); };
     const hideOrig = () => { $('originalCanvas').classList.add('hidden'); $('beforeBadge').classList.add('hidden'); };
     ['mousedown', 'touchstart'].forEach(ev => holdBtn.addEventListener(ev, showOrig, { passive: false }));
     ['mouseup', 'mouseleave', 'touchend', 'touchcancel'].forEach(ev => holdBtn.addEventListener(ev, hideOrig));
 
-    // Custom Presets Modal
-    $('saveCustomPresetBtn').onclick = () => { $('presetModal').classList.remove('hidden'); $('presetModal').classList.add('flex'); $('customPresetNameInput').focus(); };
-    $('cancelPresetBtn').onclick = () => { $('presetModal').classList.add('hidden'); $('presetModal').classList.remove('flex'); };
-    $('confirmPresetBtn').onclick = () => {
-      const name = $('customPresetNameInput').value.trim() || `Preset ${state.customPresets.length + 1}`;
-      const { layers, strokes, ratio, rotate, flipH, ...recipe } = state.params;
-      state.customPresets.unshift({ id: 'cp_' + Date.now(), name, recipe });
-      localStorage.setItem('fg_custom_presets', JSON.stringify(state.customPresets));
-      $('customPresetNameInput').value = '';
-      $('presetModal').classList.add('hidden'); $('presetModal').classList.remove('flex');
-      state.filterCat = 'custom'; syncEditorUI(); showToast(`Saved "${name}"`);
-    };
-
     // ==========================================
-    // 8. LIVE FILTER CAMERA (DIRECT SAVE — NO EDITOR REDIRECT)
+    // 7. LIVE FILTER CAMERA (DIRECT SAVE)
     // ==========================================
     function renderCamFilterStrip() {
       const strip = $('camFilterStrip'); strip.innerHTML = '';
-      const camFilters = [PRESETS.find(p => p.id === 'original'), ...PRESETS.filter(p => p.cat === 'flash'), PRESETS.find(p => p.id === 'tokyo-cool'), PRESETS.find(p => p.id === 'fuji-pro')];
-      camFilters.forEach((p) => {
+      const list = [CLASSIC_FILTERS[0], ...FLASH_STYLES];
+      list.forEach((p) => {
         const act = state.camFilterId === p.id;
         const b = document.createElement('button');
-        b.className = `shrink-0 px-3.5 py-1.5 rounded-full text-[11px] font-bold transition ${act ? 'bg-[#FF4D8D] text-white shadow-lg' : 'glass-dark text-white/85'}`;
+        b.className = `shrink-0 px-3.5 py-1.5 rounded-full text-[11px] font-bold transition ${act ? 'bg-[#FF5E8E] text-white shadow-lg' : 'glass-dark-pill text-white/85'}`;
         b.textContent = p.name;
-        b.onclick = () => {
-          state.camFilterId = p.id;
-          $('cameraVideo').style.filter = p.css || 'none';
-          renderCamFilterStrip();
-        };
+        b.onclick = () => { state.camFilterId = p.id; $('cameraVideo').style.filter = p.css || 'none'; renderCamFilterStrip(); };
         strip.appendChild(b);
       });
-      const cur = PRESETS.find(p => p.id === state.camFilterId);
+      const cur = ALL_PRESETS.find(p => p.id === state.camFilterId);
       $('cameraVideo').style.filter = cur ? cur.css : 'none';
     }
 
     async function startCamera() {
-      $('camErrorBox').classList.add('hidden');
-      renderCamFilterStrip();
-      stopCameraStream();
+      $('camErrorBox').classList.add('hidden'); renderCamFilterStrip(); stopCameraStream();
       try {
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('No camera');
-        state.camStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: state.camFacing, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false
-        });
-        const v = $('cameraVideo');
-        v.srcObject = state.camStream;
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error();
+        state.camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: state.camFacing, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
+        const v = $('cameraVideo'); v.srcObject = state.camStream;
         v.style.transform = state.camFacing === 'user' ? 'scaleX(-1)' : 'none';
-      } catch (_) {
-        $('camErrorBox').classList.remove('hidden');
-      }
+      } catch (_) { $('camErrorBox').classList.remove('hidden'); }
     }
-
-    function stopCameraStream() {
-      if (state.camStream) { state.camStream.getTracks().forEach(t => t.stop()); state.camStream = null; }
-    }
+    function stopCameraStream() { if (state.camStream) { state.camStream.getTracks().forEach(t => t.stop()); state.camStream = null; } }
 
     $('camCloseBtn').onclick = () => switchView('home');
     $('camRetryBtn').onclick = startCamera;
     $('camFlipBtn').onclick = () => { state.camFacing = state.camFacing === 'user' ? 'environment' : 'user'; startCamera(); };
-    $('camFlashToggleBtn').onclick = () => {
-      state.camFlashOn = !state.camFlashOn;
-      $('camFlashToggleBtn').textContent = state.camFlashOn ? '⚡ ON' : '⚡ OFF';
-      $('camFlashToggleBtn').classList.toggle('bg-[#FF4D8D]', state.camFlashOn);
-    };
-    $('camRatioBtn').onclick = () => {
-      const order = ['9:16', '3:4', '1:1'];
-      state.camRatio = order[(order.indexOf(state.camRatio) + 1) % order.length];
-      $('camRatioBtn').textContent = state.camRatio;
-    };
+    $('camFlashToggleBtn').onclick = () => { state.camFlashOn = !state.camFlashOn; $('camFlashToggleBtn').textContent = state.camFlashOn ? '⚡ ON' : '⚡ OFF'; $('camFlashToggleBtn').classList.toggle('bg-[#FF5E8E]', state.camFlashOn); };
+    $('camRatioBtn').onclick = () => { const o = ['9:16', '3:4', '1:1']; state.camRatio = o[(o.indexOf(state.camRatio) + 1) % o.length]; $('camRatioBtn').textContent = state.camRatio; };
 
-    // DIRECT SAVE SHUTTER (No Editor Redirect!)
     $('camShutterBtn').onclick = async () => {
       if (!state.camStream) return;
-      const v = $('cameraVideo');
-      const blink = $('camShutterBlink');
-      if (state.camFlashOn) { $('camScreenFlash').classList.remove('hidden'); await new Promise(r => setTimeout(r, 120)); }
+      const v = $('cameraVideo'), blink = $('camShutterBlink');
+      if (state.camFlashOn) { $('camScreenFlash').classList.remove('hidden'); await new Promise(r => setTimeout(r, 110)); }
       blink.classList.remove('shutter-flash-active'); void blink.offsetWidth; blink.classList.add('shutter-flash-active');
-
       const vw = v.videoWidth || 1080, vh = v.videoHeight || 1920;
       const capC = document.createElement('canvas'); capC.width = vw; capC.height = vh;
       const cCtx = capC.getContext('2d');
@@ -1790,39 +1576,26 @@
       cCtx.drawImage(v, 0, 0, vw, vh);
       if (state.camFlashOn) $('camScreenFlash').classList.add('hidden');
 
-      // Apply exact Flash Glow pixel pipeline + selected aspect ratio
-      const camParams = defaultParams();
-      camParams.presetId = state.camFilterId;
-      camParams.ratio = state.camRatio;
-      const srcC = buildTransformedSource(capC, camParams, 0);
+      const cp = defaultParams(); cp.presetId = state.camFilterId; cp.ratio = state.camRatio;
+      const srcC = buildTransformedSource(capC, cp, 0);
       const outC = document.createElement('canvas');
-      runMeituFlashPipeline(srcC, outC, camParams, true);
-
+      runMeituFlashPipeline(srcC, outC, cp, true);
       outC.toBlob(async (blob) => {
         if (!blob) return;
         await saveToHistory(blob, 'Camera');
-        showToast('Saved HD to History ✨');
-        // Silent auto-download on Desktop / Android (non-iOS)
-        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-        if (!isIOS) {
-          const a = document.createElement('a');
-          a.href = URL.createObjectURL(blob);
-          a.download = `FlashGlow_Cam_${Date.now()}.jpg`;
-          a.click();
-          setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+        showToast('Saved HD ✨');
+        if (!/iPad|iPhone|iPod/.test(navigator.userAgent)) {
+          const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `FlashGlow_Cam_${Date.now()}.jpg`; a.click();
         }
       }, 'image/jpeg', 0.98);
     };
 
     $('camCornerThumbBtn').onclick = () => {
-      if (state.historyItems.length > 0) {
-        const latest = state.historyItems[0];
-        openHistoryPreview(latest, URL.createObjectURL(latest.blob));
-      }
+      if (state.historyItems.length > 0) openHistoryPreview(state.historyItems[0], URL.createObjectURL(state.historyItems[0].blob));
     };
 
     // ==========================================
-    // 9. TRUE HD EXPORT (100% ORIGINAL RESOLUTION)
+    // 8. TRUE HD EXPORT (100% ORIGINAL RESOLUTION)
     // ==========================================
     function openExportSheet(source) {
       state.exportSource = source;
@@ -1834,38 +1607,28 @@
             renderCollageCanvas(outFull, 2000, true);
           } else {
             const prevSel = state.selectedLayerId; state.selectedLayerId = null;
-            // maxSide = 0 => 100% Exact Original Resolution (No Downscaling)
             const srcFull = buildTransformedSource(state.originalImage, state.params, 0);
             runMeituFlashPipeline(srcFull, outFull, state.params, true);
             state.selectedLayerId = prevSel;
           }
-          const isPng = state.exportFormat === 'png';
-          const mime = isPng ? 'image/png' : 'image/jpeg';
-          const ext = isPng ? 'png' : 'jpg';
-          state.exportFilename = `FlashGlow_HD_${Date.now()}.${ext}`;
-
+          const isPng = state.exportFormat === 'png', mime = isPng ? 'image/png' : 'image/jpeg';
+          state.exportFilename = `FlashGlow_HD_${Date.now()}.${isPng ? 'png' : 'jpg'}`;
           outFull.toBlob(async (blob) => {
             if (state.exportUrl) URL.revokeObjectURL(state.exportUrl);
-            state.exportBlob = blob;
-            state.exportUrl = URL.createObjectURL(blob);
+            state.exportBlob = blob; state.exportUrl = URL.createObjectURL(blob);
             $('exportPreviewImg').src = state.exportUrl;
-            $('directDownloadLink').href = state.exportUrl;
-            $('directDownloadLink').download = state.exportFilename;
+            $('directDownloadLink').href = state.exportUrl; $('directDownloadLink').download = state.exportFilename;
             $('exportDimBadge').textContent = `${outFull.width} × ${outFull.height} • ${isPng ? 'PNG Lossless' : 'JPG 98% HD'}`;
-
             await saveToHistory(blob, source === 'collage' ? 'Collage' : 'Edited');
 
             let canShare = false;
-            if (navigator.share && navigator.canShare) {
-              try { canShare = navigator.canShare({ files: [new File([blob], state.exportFilename, { type: mime })] }); } catch (_) {}
-            }
+            if (navigator.share && navigator.canShare) { try { canShare = navigator.canShare({ files: [new File([blob], state.exportFilename, { type: mime })] }); } catch (_) {} }
             $('nativeShareBtn').classList.toggle('hidden', !canShare);
             $('loadingOverlay').classList.add('hidden'); $('loadingOverlay').classList.remove('flex');
             $('saveModal').classList.remove('hidden'); $('saveModal').classList.add('flex');
           }, mime, 0.98);
         } catch (_) {
-          $('loadingOverlay').classList.add('hidden'); $('loadingOverlay').classList.remove('flex');
-          showToast('Export Error');
+          $('loadingOverlay').classList.add('hidden'); $('loadingOverlay').classList.remove('flex'); showToast('Export Error');
         }
       }, 40);
     }
@@ -1877,8 +1640,8 @@
     $('fmtJpgBtn').onclick = () => { if (state.exportFormat !== 'jpeg') { state.exportFormat = 'jpeg'; updateFmtBtns(); openExportSheet(state.exportSource); } };
     function updateFmtBtns() {
       const p = state.exportFormat === 'png';
-      $('fmtPngBtn').className = p ? 'px-2.5 py-1 rounded-full bg-[#FF4D8D] text-white font-bold' : 'px-2.5 py-1 rounded-full text-white/70 font-semibold';
-      $('fmtJpgBtn').className = !p ? 'px-2.5 py-1 rounded-full bg-[#FF4D8D] text-white font-bold' : 'px-2.5 py-1 rounded-full text-white/70 font-semibold';
+      $('fmtPngBtn').className = p ? 'px-2.5 py-1 rounded-full bg-[#FF5E8E] text-white font-bold' : 'px-2.5 py-1 rounded-full text-white/70 font-semibold';
+      $('fmtJpgBtn').className = !p ? 'px-2.5 py-1 rounded-full bg-[#FF5E8E] text-white font-bold' : 'px-2.5 py-1 rounded-full text-white/70 font-semibold';
     }
     $('nativeShareBtn').onclick = async () => {
       if (!state.exportBlob) return;
@@ -1887,33 +1650,24 @@
     };
 
     // ==========================================
-    // 10. BATCH APPLY & COLLAGE MAKER
+    // 9. BATCH APPLY & COLLAGE
     // ==========================================
     function renderBatchFilterStrip() {
       const s = $('batchFilterStrip'); s.innerHTML = '';
-      PRESETS.filter(p => p.cat === 'flash').forEach((p) => {
+      FLASH_STYLES.forEach((p) => {
         const act = state.batchPresetId === p.id;
         const b = document.createElement('button');
-        b.className = `shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border ${act ? 'bg-[#FF4D8D] text-white border-[#FF4D8D]' : 'bg-white/70 text-zinc-700 border-white'}`;
-        b.textContent = p.name;
-        b.onclick = () => { state.batchPresetId = p.id; renderBatchFilterStrip(); renderBatchGrid(); };
+        b.className = `shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border ${act ? 'bg-[#FF5E8E] text-white border-[#FF5E8E]' : 'bg-white/70 text-zinc-700 border-white'}`;
+        b.textContent = p.name; b.onclick = () => { state.batchPresetId = p.id; renderBatchFilterStrip(); renderBatchGrid(); };
         s.appendChild(b);
       });
     }
-
     $('batchAddPhotosBtn').onclick = () => $('batchFileInput').click();
     $('batchEmptyPickBtn').onclick = () => $('batchFileInput').click();
     $('batchFileInput').onchange = (e) => {
-      const files = Array.from(e.target.files || []);
-      if (!files.length) return;
-      files.forEach((f) => {
-        const img = new Image();
-        img.onload = () => { state.batchItems.push(img); renderBatchGrid(); };
-        img.src = URL.createObjectURL(f);
-      });
+      Array.from(e.target.files || []).forEach((f) => { const img = new Image(); img.onload = () => { state.batchItems.push(img); renderBatchGrid(); }; img.src = URL.createObjectURL(f); });
       e.target.value = '';
     };
-
     function renderBatchGrid() {
       const empty = $('batchEmpty'), grid = $('batchGrid'), bar = $('batchFooterBar');
       if (!state.batchItems.length) { empty.classList.remove('hidden'); grid.classList.add('hidden'); bar.classList.add('hidden'); return; }
@@ -1921,39 +1675,25 @@
       grid.innerHTML = '';
       const bp = defaultParams(); bp.presetId = state.batchPresetId;
       state.batchItems.forEach((img, idx) => {
-        const card = document.createElement('div');
-        card.className = 'glass-light rounded-2xl overflow-hidden relative aspect-[3/4]';
+        const card = document.createElement('div'); card.className = 'glass-light rounded-2xl overflow-hidden relative aspect-[3/4]';
         const c = document.createElement('canvas'); c.className = 'w-full h-full object-cover block';
-        const src = buildTransformedSource(img, bp, 420);
-        runMeituFlashPipeline(src, c, bp, false);
+        runMeituFlashPipeline(buildTransformedSource(img, bp, 420), c, bp, false);
         card.appendChild(c);
-        const dl = document.createElement('button');
-        dl.className = 'absolute bottom-2 right-2 px-2.5 py-1 rounded-full bg-black/65 text-white text-[10px] font-bold';
-        dl.textContent = 'HD ↓';
-        dl.onclick = () => exportSingleBatch(img, idx);
-        card.appendChild(dl);
-        grid.appendChild(card);
+        const dl = document.createElement('button'); dl.className = 'absolute bottom-2 right-2 px-2.5 py-1 rounded-full bg-black/65 text-white text-[10px] font-bold'; dl.textContent = 'HD ↓';
+        dl.onclick = () => exportSingleBatch(img, idx); card.appendChild(dl); grid.appendChild(card);
       });
     }
-
     function exportSingleBatch(img, idx) {
       const bp = defaultParams(); bp.presetId = state.batchPresetId;
-      const src = buildTransformedSource(img, bp, 0);
-      const out = document.createElement('canvas');
-      runMeituFlashPipeline(src, out, bp, true);
+      const out = document.createElement('canvas'); runMeituFlashPipeline(buildTransformedSource(img, bp, 0), out, bp, true);
       out.toBlob(async (blob) => {
-        if (!blob) return;
-        await saveToHistory(blob, 'Batch');
+        if (!blob) return; await saveToHistory(blob, 'Batch');
         const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `FlashGlow_Batch_${idx + 1}.jpg`; a.click();
         showToast(`Saved Photo ${idx + 1} HD`);
       }, 'image/jpeg', 0.98);
     }
+    $('batchExportAllBtn').onclick = () => state.batchItems.forEach((img, idx) => setTimeout(() => exportSingleBatch(img, idx), idx * 450));
 
-    $('batchExportAllBtn').onclick = () => {
-      state.batchItems.forEach((img, idx) => setTimeout(() => exportSingleBatch(img, idx), idx * 450));
-    };
-
-    // Collage
     function getCollageRects(layout, size, gap) {
       if (layout === '2v') { const w = (size - gap * 3) / 2, h = size - gap * 2; return [{ x: gap, y: gap, w, h }, { x: gap * 2 + w, y: gap, w, h }]; }
       if (layout === '2h') { const w = size - gap * 2, h = (size - gap * 3) / 2; return [{ x: gap, y: gap, w, h }, { x: gap, y: gap * 2 + h, w, h }]; }
@@ -1961,7 +1701,6 @@
       const w = (size - gap * 3) / 2, h = (size - gap * 3) / 2;
       return [{ x: gap, y: gap, w, h }, { x: gap * 2 + w, y: gap, w, h }, { x: gap, y: gap * 2 + h, w, h }, { x: gap * 2 + w, y: gap * 2 + h, w, h }];
     }
-
     function renderCollageCanvas(canvas, size, isExport = false) {
       canvas.width = size; canvas.height = size;
       const ctx = canvas.getContext('2d'), sc = size / 900, gap = Math.round(state.collageGap * sc), rad = Math.round(state.collageRadius * sc);
@@ -1969,22 +1708,16 @@
       getCollageRects(state.collageLayout, size, gap).forEach((r, idx) => {
         ctx.save(); ctx.beginPath(); ctx.roundRect(r.x, r.y, r.w, r.h, rad); ctx.clip();
         const img = state.collageImages[idx];
-        if (img) {
-          const s = Math.max(r.w / img.width, r.h / img.height);
-          ctx.drawImage(img, r.x + (r.w - img.width * s) / 2, r.y + (r.h - img.height * s) / 2, img.width * s, img.height * s);
-        } else {
-          ctx.fillStyle = '#E5E7EB'; ctx.fillRect(r.x, r.y, r.w, r.h);
-          if (!isExport) { ctx.fillStyle = '#6B7280'; ctx.font = `700 ${Math.round(28 * sc)}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(`+ ${idx + 1}`, r.x + r.w / 2, r.y + r.h / 2); }
-        }
+        if (img) { const s = Math.max(r.w / img.width, r.h / img.height); ctx.drawImage(img, r.x + (r.w - img.width * s) / 2, r.y + (r.h - img.height * s) / 2, img.width * s, img.height * s); }
+        else { ctx.fillStyle = '#E5E7EB'; ctx.fillRect(r.x, r.y, r.w, r.h); if (!isExport) { ctx.fillStyle = '#6B7280'; ctx.font = `700 ${Math.round(28 * sc)}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(`+ ${idx + 1}`, r.x + r.w / 2, r.y + r.h / 2); } }
         ctx.restore();
       });
       if (state.collageFlash && state.collageImages.some(Boolean)) {
         const tmp = document.createElement('canvas'); tmp.width = size; tmp.height = size; tmp.getContext('2d').drawImage(canvas, 0, 0);
-        const cp = defaultParams(); cp.presetId = 'meitu-flash'; cp.filterIntensity = 75;
+        const cp = defaultParams(); cp.presetId = 'flash-glow'; cp.filterIntensity = 80;
         runMeituFlashPipeline(tmp, canvas, cp, isExport);
       }
     }
-
     $('collagePreviewCanvas').onclick = (e) => {
       const rect = $('collagePreviewCanvas').getBoundingClientRect();
       const x = ((e.clientX - rect.left) / rect.width) * 900, y = ((e.clientY - rect.top) / rect.height) * 900;
@@ -1999,43 +1732,30 @@
     document.querySelectorAll('.clayout-btn').forEach(b => b.onclick = () => { state.collageLayout = b.dataset.clayout; syncCollageUI(); renderCollageCanvas($('collagePreviewCanvas'), 900); });
     $('collageGapSlider').oninput = (e) => { state.collageGap = Number(e.target.value); $('cGapVal').textContent = state.collageGap; renderCollageCanvas($('collagePreviewCanvas'), 900); };
     $('collageRadSlider').oninput = (e) => { state.collageRadius = Number(e.target.value); $('cRadVal').textContent = state.collageRadius; renderCollageCanvas($('collagePreviewCanvas'), 900); };
-    $('collageFlashToggleBtn').onclick = () => {
-      state.collageFlash = !state.collageFlash;
-      $('collageFlashToggleBtn').textContent = state.collageFlash ? '⚡ Flash: ON' : 'Flash: OFF';
-      $('collageFlashToggleBtn').className = `shrink-0 px-3 py-1.5 rounded-full text-xs font-bold ${state.collageFlash ? 'bg-[#FF4D8D] text-white' : 'bg-white/70 text-zinc-700'}`;
-      renderCollageCanvas($('collagePreviewCanvas'), 900);
-    };
-    $('collageToEditorBtn').onclick = () => {
-      const c = document.createElement('canvas'); renderCollageCanvas(c, 1800, true);
-      const img = new Image(); img.onload = () => openEditor(img, 'filters', 'original'); img.src = c.toDataURL('image/png');
-    };
+    $('collageFlashToggleBtn').onclick = () => { state.collageFlash = !state.collageFlash; $('collageFlashToggleBtn').textContent = state.collageFlash ? '⚡ Flash: ON' : 'Flash: OFF'; $('collageFlashToggleBtn').className = `shrink-0 px-3 py-1.5 rounded-full text-xs font-bold ${state.collageFlash ? 'bg-[#FF5E8E] text-white' : 'bg-white/70 text-zinc-700'}`; renderCollageCanvas($('collagePreviewCanvas'), 900); };
+    $('collageToEditorBtn').onclick = () => { const c = document.createElement('canvas'); renderCollageCanvas(c, 1800, true); const img = new Image(); img.onload = () => openEditor(img, null, 'original'); img.src = c.toDataURL('image/png'); };
     function syncCollageUI() {
-      document.querySelectorAll('.clayout-btn').forEach(b => {
-        const act = b.dataset.clayout === state.collageLayout;
-        b.className = `clayout-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border ${act ? 'bg-zinc-900 text-white border-zinc-900' : 'bg-white/70 text-zinc-700 border-white'}`;
-      });
+      document.querySelectorAll('.clayout-btn').forEach(b => { const act = b.dataset.clayout === state.collageLayout; b.className = `clayout-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border ${act ? 'bg-zinc-900 text-white border-zinc-900' : 'bg-white/70 text-zinc-700 border-white'}`; });
       const sw = $('collageBgSwatches'); sw.innerHTML = '';
-      COLLAGE_BGS.forEach(c => {
-        const b = document.createElement('button'); b.className = `w-6 h-6 rounded-full border-2 ${state.collageBg === c ? 'border-[#FF4D8D] scale-110' : 'border-zinc-300'}`;
-        b.style.backgroundColor = c; b.onclick = () => { state.collageBg = c; syncCollageUI(); renderCollageCanvas($('collagePreviewCanvas'), 900); };
-        sw.appendChild(b);
-      });
+      COLLAGE_BGS.forEach(c => { const b = document.createElement('button'); b.className = `w-6 h-6 rounded-full border-2 ${state.collageBg === c ? 'border-[#FF5E8E] scale-110' : 'border-zinc-300'}`; b.style.backgroundColor = c; b.onclick = () => { state.collageBg = c; syncCollageUI(); renderCollageCanvas($('collagePreviewCanvas'), 900); }; sw.appendChild(b); });
     }
 
     // ==========================================
-    // 11. NAVIGATION, HISTORY MODAL, LANGUAGE MODAL & DEMO
+    // 10. NAVIGATION, HISTORY MODAL, LANGUAGE & DEMO
     // ==========================================
-    function openEditor(img, tab = 'filters', presetId = 'meitu-flash') {
+    function openEditor(img, initialTool = null, presetId = 'flash-glow') {
       state.originalImage = img; state.params = defaultParams(); state.params.presetId = presetId;
-      state.activeTab = tab; state.filterCat = presetId === 'original' ? 'classic' : 'flash';
-      state.selectedLayerId = null; state.historyStack = []; state.historyIdx = -1; resetZoom();
-      pushHistory(); switchView('editor'); syncEditorUI(); scheduleRender();
+      state.selectedLayerId = null; $('deleteLayerBtn').classList.add('hidden');
+      state.historyStack = []; state.historyIdx = -1; resetZoom();
+      pushHistory(); switchView('editor');
+      if (initialTool) openToolDrawer(initialTool); else closeToolDrawer();
+      scheduleRender();
     }
 
-    function triggerPicker(tab, presetId = 'meitu-flash') { state.pendingAction = { tab, presetId }; $('globalFileInput').click(); }
+    function triggerPicker(tool = null) { state.pendingTool = tool; $('globalFileInput').click(); }
     $('globalFileInput').onchange = (e) => {
       const f = e.target.files && e.target.files[0]; if (!f) return;
-      const img = new Image(); img.onload = () => openEditor(img, state.pendingAction.tab, state.pendingAction.presetId);
+      const img = new Image(); img.onload = () => openEditor(img, state.pendingTool, 'flash-glow');
       img.src = URL.createObjectURL(f); e.target.value = '';
     };
 
@@ -2044,19 +1764,16 @@
       if (act === 'camera') switchView('camera');
       else if (act === 'batch') switchView('batch');
       else if (act === 'collage') switchView('collage');
-      else if (act === 'edit') triggerPicker('filters', 'meitu-flash');
-      else if (act === 'flash-glow') triggerPicker('filters', 'meitu-flash');
-      else triggerPicker(act, 'meitu-flash');
+      else if (act === 'edit') triggerPicker(null);
+      else triggerPicker(act);
     });
     document.querySelectorAll('.pill-nav-btn').forEach(b => b.onclick = () => switchView(b.dataset.nav));
     document.querySelectorAll('[data-back-home]').forEach(b => b.onclick = () => switchView('home'));
-    $('headerNewEditBtn').onclick = () => triggerPicker('filters', 'meitu-flash');
+    $('headerNewEditBtn').onclick = () => triggerPicker(null);
     $('editorBackBtn').onclick = () => switchView('home');
 
-    // History Preview Modal
     function openHistoryPreview(item, url) {
-      state.activeHistoryItem = item;
-      $('histPreviewImg').src = url;
+      state.activeHistoryItem = item; $('histPreviewImg').src = url;
       $('histModalMeta').textContent = `${item.source} • ${new Date(item.createdAt).toLocaleString()}`;
       $('historyModal').classList.remove('hidden'); $('historyModal').classList.add('flex');
     }
@@ -2064,32 +1781,23 @@
     $('histReEditBtn').onclick = () => {
       if (!state.activeHistoryItem) return;
       $('historyModal').classList.add('hidden'); $('historyModal').classList.remove('flex');
-      const img = new Image(); img.onload = () => openEditor(img, 'filters', 'original');
-      img.src = URL.createObjectURL(state.activeHistoryItem.blob);
+      const img = new Image(); img.onload = () => openEditor(img, null, 'original'); img.src = URL.createObjectURL(state.activeHistoryItem.blob);
     };
     $('histSaveBtn').onclick = async () => {
       if (!state.activeHistoryItem) return;
-      const blob = state.activeHistoryItem.blob;
-      const file = new File([blob], `FlashGlow_${Date.now()}.png`, { type: blob.type || 'image/png' });
-      if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-        try { await navigator.share({ files: [file] }); return; } catch (_) {}
-      }
+      const blob = state.activeHistoryItem.blob, file = new File([blob], `FlashGlow_${Date.now()}.png`, { type: blob.type || 'image/png' });
+      if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file] }); return; } catch (_) {} }
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
     };
-    $('histDeleteBtn').onclick = () => {
-      if (state.activeHistoryItem) deleteHistoryItem(state.activeHistoryItem.id);
-      $('historyModal').classList.add('hidden'); $('historyModal').classList.remove('flex');
-      showToast('Deleted');
-    };
+    $('histDeleteBtn').onclick = () => { if (state.activeHistoryItem) deleteHistoryItem(state.activeHistoryItem.id); $('historyModal').classList.add('hidden'); $('historyModal').classList.remove('flex'); showToast('Deleted'); };
     $('clearHistoryBtn').onclick = () => { clearAllHistory(); showToast('History Cleared'); };
 
-    // Language Modal
     $('openLangModalBtn').onclick = () => {
       const grid = $('langListGrid'); grid.innerHTML = '';
       LANGUAGES.forEach((l) => {
         const act = state.lang === l.code;
         const b = document.createElement('button');
-        b.className = `px-3 py-2.5 rounded-2xl text-xs font-bold flex items-center gap-2 border transition ${act ? 'bg-[#FF4D8D] text-white border-[#FF4D8D]' : 'bg-white/70 text-zinc-800 border-white'}`;
+        b.className = `px-3 py-2.5 rounded-2xl text-xs font-bold flex items-center gap-2 border transition ${act ? 'bg-[#FF5E8E] text-white border-[#FF5E8E]' : 'bg-white/70 text-zinc-800 border-white'}`;
         b.innerHTML = `<span>${l.flag}</span><span>${l.label}</span>`;
         b.onclick = () => { state.lang = l.code; localStorage.setItem('fg_lang', l.code); applyTranslations(); $('langModal').classList.add('hidden'); $('langModal').classList.remove('flex'); };
         grid.appendChild(b);
@@ -2098,7 +1806,7 @@
     };
     $('closeLangModalBtn').onclick = () => { $('langModal').classList.add('hidden'); $('langModal').classList.remove('flex'); };
 
-    // Demo Portrait Generator (9:16)
+    // Demo Portrait (9:16)
     $('tryDemoBtn').onclick = () => {
       const c = document.createElement('canvas'); c.width = 900; c.height = 1600;
       const ctx = c.getContext('2d');
@@ -2111,10 +1819,10 @@
       ctx.fillStyle = '#18181F'; ctx.beginPath(); ctx.moveTo(275, 830); ctx.quadraticCurveTo(450, 795, 625, 830); ctx.lineTo(680, 1600); ctx.lineTo(220, 1600); ctx.fill();
       const fg = ctx.createRadialGradient(435, 560, 20, 450, 585, 150); fg.addColorStop(0, '#E3B098'); fg.addColorStop(1, '#BE836B');
       ctx.fillStyle = fg; ctx.beginPath(); ctx.ellipse(450, 585, 118, 145, 0, 0, Math.PI * 2); ctx.fill();
-      const img = new Image(); img.onload = () => openEditor(img, 'filters', 'meitu-flash'); img.src = c.toDataURL('image/jpeg', 0.95);
+      const img = new Image(); img.onload = () => openEditor(img, null, 'flash-glow'); img.src = c.toDataURL('image/jpeg', 0.95);
     };
 
-    // Boot App
+    // Boot
     applyTranslations();
     syncCollageUI();
     initHistoryDB();
