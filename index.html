@@ -2745,8 +2745,8 @@ input[type="range"].mochi-slider::-webkit-slider-thumb {
   const FILTERS = [
     // --- FLASH CATEGORY (Skin-Targeted Porcelain Glow + Protected Sky & Deep Blacks) ---
     { id: 'none', cat: 'flash', name: 'Original' },
-    { id: 'flash1', cat: 'flash', name: 'Flash 1', badge: 'HD', flashType: 'flash1' },
-    { id: 'flash2', cat: 'flash', name: 'Flash 2', badge: 'PRO', flashType: 'flash2' },
+    { id: 'flash1', cat: 'flash', name: 'Flash 1', badge: 'HD', flashType: 'flash1', sat: 1.12, contrast: 1.08 },
+    { id: 'flash2', cat: 'flash', name: 'Flash 2', badge: 'PRO', flashType: 'flash2', sat: 1.10, contrast: 1.10 },
     { id: 'snow_flash', cat: 'flash', name: 'Snow Flash', flashType: 'snow', temp: -22, tint: 8, skinBoost: 0.26, contrast: 1.10, lift: 0.05, sat: 1.06 },
     { id: 'flash_g12', cat: 'flash', name: 'Flash G12', flashType: 'g12', temp: 10, tint: 6, skinBoost: 0.24, contrast: 1.12, sat: 1.10, lift: 0.04 },
     { id: 'hard_flash', cat: 'flash', name: 'Hard Flash', flashType: 'hard', temp: -8, skinBoost: 0.30, contrast: 1.18, vignette: 0.30, lift: 0.04, sat: 1.06 },
@@ -3040,15 +3040,15 @@ input[type="range"].mochi-slider::-webkit-slider-thumb {
 
           if (filterObj.flashType === 'flash1') {
             // Flash 1: True Meitu Flash Glow — Porcelain fair skin lift, zero sky/flower blowout, crisp black hair/dress
-            const porcelainLift = skinMask * hiRoll * 0.42;
-            const subtleClarity = midMask * 0.05;
+            const porcelainLift = skinMask * hiRoll * 0.50;
+            const subtleClarity = midMask * 0.08;
             // Slightly cool & soften orange-yellow cast on skin for clean creamy tone
             const deOrange = skinMask * 0.022;
             fr = fr + porcelainLift + subtleClarity;
             fg = fg + porcelainLift * 0.97 + subtleClarity;
             fb = fb + porcelainLift * 1.03 + deOrange + subtleClarity;
             // Global flash glow: filter visible on the whole photo, not only on skin
-            const flashGlow = hiRoll * 0.05;
+            const flashGlow = hiRoll * 0.09;
             fr += flashGlow;
             fg += flashGlow;
             fb += flashGlow;
@@ -3064,11 +3064,11 @@ input[type="range"].mochi-slider::-webkit-slider-thumb {
             // Flash 2 (Pro): Direct Front Camera Flash on Subject + Darker Ambient Background
             const spot = Math.max(0, 1 - distRatio * 1.42);
             const spotCurve = spot * spot * (3 - 2 * spot);
-            const outerDarken = Math.max(0, distRatio - 0.26) * 1.28;
+            const outerDarken = Math.max(0, distRatio - 0.26) * 1.9;
 
-            const porcelainLift = skinMask * hiRoll * 0.45 * spotCurve;
-            const subjectPop = midMask * 0.09 * spotCurve;
-            const bgDim = 1 - 0.42 * outerDarken;
+            const porcelainLift = skinMask * hiRoll * 0.55 * spotCurve;
+            const subjectPop = midMask * 0.13 * spotCurve;
+            const bgDim = 1 - 0.68 * outerDarken;
 
             fr = (fr + porcelainLift + subjectPop) * bgDim;
             fg = (fg + porcelainLift * 0.97 + subjectPop) * bgDim;
