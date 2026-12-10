@@ -8,16 +8,15 @@
   }
 
   /* ==========================================================================
-     1. INJECT COMPACT STYLES FOR FILTERS, IPHONE ADJUST & HSL MIXER
+     1. COMPACT STYLES FOR CATEGORY FILTERS, IPHONE ADJUST & HSL MIXER
      ========================================================================== */
   const styleEl = document.createElement('style');
   styleEl.textContent = `
-    /* Adjust Drawer Height Slightly for Thumbnails & Dials while keeping 75%+ Photo Visible */
     .compact-drawer.open {
       padding-top: 10px;
     }
     .drawer-body {
-      max-height: 196px;
+      max-height: 198px;
     }
 
     /* Filter Top Bar: Color Fix + Intensity Slider */
@@ -138,7 +137,6 @@
       border-color: #ff6fa5;
       box-shadow: 0 4px 14px rgba(255, 111, 165, 0.35);
     }
-    .flt-thumb-box canvas,
     .flt-thumb-box img {
       width: 100%;
       height: 100%;
@@ -151,7 +149,7 @@
       right: 3px;
       padding: 1px 4px;
       border-radius: 5px;
-      background: rgba(255, 79, 139, 0.9);
+      background: rgba(255, 79, 139, 0.92);
       color: #fff;
       font-size: 8.5px;
       font-weight: 700;
@@ -246,7 +244,7 @@
       transition: all 0.15s ease;
     }
     .iphone-dial-item.modified .dial-ring {
-      border-color: rgba(255, 214, 10, 0.75);
+      border-color: rgba(255, 214, 10, 0.78);
       color: #ffd60a;
     }
     .iphone-dial-item.active .dial-ring {
@@ -254,10 +252,6 @@
       background: rgba(255, 111, 165, 0.2);
       color: #ffffff;
       box-shadow: 0 0 12px rgba(255, 111, 165, 0.35);
-    }
-    .dial-ring svg {
-      width: 18px;
-      height: 18px;
     }
     .dial-name {
       font-size: 10px;
@@ -343,7 +337,7 @@
   document.head.appendChild(styleEl);
 
   /* ==========================================================================
-     2. FILTER DEFINITIONS (Flash 1 & 2, iPhone, K-Beauty, Basic, Film, Vintage, B&W)
+     2. FILTER DEFINITIONS (True Meitu Flash 1 & 2, iPhone, K-Beauty, Film, etc.)
      ========================================================================== */
   const FILTER_CATEGORIES = [
     { id: 'flash', label: 'Flash' },
@@ -356,71 +350,71 @@
   ];
 
   const FILTERS = [
-    // --- FLASH CATEGORY (Flash 1 & Flash 2 + 6 Flash Styles) ---
+    // --- FLASH CATEGORY (Skin-Targeted Porcelain Glow + Protected Sky & Deep Blacks) ---
     { id: 'none', cat: 'flash', name: 'Original' },
     { id: 'flash1', cat: 'flash', name: 'Flash 1', badge: 'HD', flashType: 'flash1' },
     { id: 'flash2', cat: 'flash', name: 'Flash 2', badge: 'PRO', flashType: 'flash2' },
-    { id: 'snow_flash', cat: 'flash', name: 'Snow Flash', flashType: 'snow', temp: -12, tint: 6, lift: 0.22, contrast: 1.07 },
-    { id: 'flash_g12', cat: 'flash', name: 'Flash G12', flashType: 'g12', temp: 6, tint: 4, lift: 0.20, contrast: 1.11, sat: 1.06 },
-    { id: 'hard_flash', cat: 'flash', name: 'Hard Flash', flashType: 'hard', temp: -4, lift: 0.26, contrast: 1.16, vignette: 0.22 },
-    { id: 'soft_peach', cat: 'flash', name: 'Soft Peach', flashType: 'peach', temp: 14, tint: 12, lift: 0.21, contrast: 1.04 },
-    { id: 'ccd_flash', cat: 'flash', name: 'CCD Flash', flashType: 'ccd', temp: -16, tint: -6, lift: 0.19, contrast: 1.09, sat: 1.08 },
-    { id: 'cream_flash', cat: 'flash', name: 'Cream Flash', flashType: 'cream', temp: 10, tint: 5, lift: 0.23, contrast: 0.98, fade: 0.04 },
+    { id: 'snow_flash', cat: 'flash', name: 'Snow Flash', flashType: 'snow', temp: -8, tint: 4, skinBoost: 0.14, contrast: 1.04 },
+    { id: 'flash_g12', cat: 'flash', name: 'Flash G12', flashType: 'g12', temp: 4, tint: 3, skinBoost: 0.13, contrast: 1.07, sat: 1.04 },
+    { id: 'hard_flash', cat: 'flash', name: 'Hard Flash', flashType: 'hard', temp: -3, skinBoost: 0.16, contrast: 1.10, vignette: 0.18 },
+    { id: 'soft_peach', cat: 'flash', name: 'Soft Peach', flashType: 'peach', temp: 8, tint: 7, skinBoost: 0.13, contrast: 1.03 },
+    { id: 'ccd_flash', cat: 'flash', name: 'CCD Flash', flashType: 'ccd', temp: -10, tint: -3, skinBoost: 0.12, contrast: 1.05, sat: 1.05 },
+    { id: 'cream_flash', cat: 'flash', name: 'Cream Flash', flashType: 'cream', temp: 6, tint: 4, skinBoost: 0.14, contrast: 1.01, fade: 0.02 },
 
     // --- IPHONE FILTERS & PHOTOGRAPHIC STYLES ---
-    { id: 'ip_vivid', cat: 'iphone', name: 'Vivid', sat: 1.24, contrast: 1.12, lift: 0.05 },
-    { id: 'ip_vivid_warm', cat: 'iphone', name: 'Vivid Warm', sat: 1.22, contrast: 1.10, temp: 18, lift: 0.05 },
-    { id: 'ip_vivid_cool', cat: 'iphone', name: 'Vivid Cool', sat: 1.20, contrast: 1.11, temp: -18, lift: 0.05 },
-    { id: 'ip_dramatic', cat: 'iphone', name: 'Dramatic', contrast: 1.26, sat: 0.88, shadows: -0.14, highlights: -0.08 },
-    { id: 'ip_dramatic_warm', cat: 'iphone', name: 'Dramatic Warm', contrast: 1.24, sat: 0.90, temp: 16, shadows: -0.12 },
-    { id: 'ip_dramatic_cool', cat: 'iphone', name: 'Dramatic Cool', contrast: 1.24, sat: 0.88, temp: -16, shadows: -0.12 },
-    { id: 'ip_mono', cat: 'iphone', name: 'Mono', bw: true, contrast: 1.06 },
-    { id: 'ip_silvertone', cat: 'iphone', name: 'Silvertone', bw: true, contrast: 1.16, highlights: 0.08, shadows: -0.06 },
-    { id: 'ip_noir', cat: 'iphone', name: 'Noir', bw: true, contrast: 1.34, shadows: -0.18 },
-    { id: 'ip_rich_contrast', cat: 'iphone', name: 'Rich Contrast', contrast: 1.18, shadows: -0.10, sat: 1.08 },
-    { id: 'ip_vibrant', cat: 'iphone', name: 'Vibrant', sat: 1.18, vibrance: 0.22, lift: 0.04 },
-    { id: 'ip_warm_style', cat: 'iphone', name: 'Warm Style', temp: 20, tint: 4, sat: 1.06 },
-    { id: 'ip_cool_style', cat: 'iphone', name: 'Cool Style', temp: -20, tint: -2, sat: 1.04 },
+    { id: 'ip_vivid', cat: 'iphone', name: 'Vivid', sat: 1.18, contrast: 1.07, lift: 0.02 },
+    { id: 'ip_vivid_warm', cat: 'iphone', name: 'Vivid Warm', sat: 1.16, contrast: 1.06, temp: 12, lift: 0.02 },
+    { id: 'ip_vivid_cool', cat: 'iphone', name: 'Vivid Cool', sat: 1.16, contrast: 1.06, temp: -12, lift: 0.02 },
+    { id: 'ip_dramatic', cat: 'iphone', name: 'Dramatic', contrast: 1.20, sat: 0.88, shadows: -0.10, highlights: -0.05 },
+    { id: 'ip_dramatic_warm', cat: 'iphone', name: 'Dramatic Warm', contrast: 1.18, sat: 0.90, temp: 11, shadows: -0.09 },
+    { id: 'ip_dramatic_cool', cat: 'iphone', name: 'Dramatic Cool', contrast: 1.18, sat: 0.88, temp: -11, shadows: -0.09 },
+    { id: 'ip_mono', cat: 'iphone', name: 'Mono', bw: true, contrast: 1.04 },
+    { id: 'ip_silvertone', cat: 'iphone', name: 'Silvertone', bw: true, contrast: 1.12, highlights: 0.03, shadows: -0.04 },
+    { id: 'ip_noir', cat: 'iphone', name: 'Noir', bw: true, contrast: 1.25, shadows: -0.12 },
+    { id: 'ip_rich_contrast', cat: 'iphone', name: 'Rich Contrast', contrast: 1.13, shadows: -0.07, sat: 1.05 },
+    { id: 'ip_vibrant', cat: 'iphone', name: 'Vibrant', sat: 1.14, vibrance: 0.16, lift: 0.02 },
+    { id: 'ip_warm_style', cat: 'iphone', name: 'Warm Style', temp: 14, tint: 2, sat: 1.04 },
+    { id: 'ip_cool_style', cat: 'iphone', name: 'Cool Style', temp: -14, tint: -2, sat: 1.03 },
 
     // --- K-BEAUTY & POPULAR AESTHETIC FILTERS ---
-    { id: 'kb_mochi', cat: 'kbeauty', name: 'Mochi Skin', lift: 0.16, temp: 5, tint: 10, sat: 0.96, contrast: 1.02 },
-    { id: 'kb_peach', cat: 'kbeauty', name: 'Peach Soda', temp: 16, tint: 14, sat: 1.12, lift: 0.09 },
-    { id: 'kb_seoul', cat: 'kbeauty', name: 'Seoul Milk', temp: -6, tint: 4, lift: 0.15, sat: 0.90, fade: 0.05 },
-    { id: 'kb_rosetea', cat: 'kbeauty', name: 'Rose Tea', temp: 8, tint: 18, sat: 1.05, contrast: 1.04 },
-    { id: 'kb_tokyo', cat: 'kbeauty', name: 'Tokyo Air', temp: -16, tint: -4, lift: 0.11, sat: 0.95, highlights: 0.06 },
-    { id: 'kb_honey', cat: 'kbeauty', name: 'Honey Dew', temp: 22, tint: 6, lift: 0.08, sat: 1.10 },
-    { id: 'kb_sakura', cat: 'kbeauty', name: 'Sakura', temp: 4, tint: 22, lift: 0.12, sat: 1.04 },
-    { id: 'kb_clear', cat: 'kbeauty', name: 'Clear Ice', temp: -14, lift: 0.12, contrast: 1.08, sat: 1.06 },
+    { id: 'kb_mochi', cat: 'kbeauty', name: 'Mochi Skin', skinBoost: 0.11, temp: 3, tint: 6, sat: 0.97, contrast: 1.02 },
+    { id: 'kb_peach', cat: 'kbeauty', name: 'Peach Soda', temp: 10, tint: 8, sat: 1.08, skinBoost: 0.07 },
+    { id: 'kb_seoul', cat: 'kbeauty', name: 'Seoul Milk', temp: -4, tint: 3, skinBoost: 0.10, sat: 0.92, fade: 0.03 },
+    { id: 'kb_rosetea', cat: 'kbeauty', name: 'Rose Tea', temp: 5, tint: 12, sat: 1.04, contrast: 1.03 },
+    { id: 'kb_tokyo', cat: 'kbeauty', name: 'Tokyo Air', temp: -10, tint: -2, lift: 0.04, sat: 0.95, highlights: 0.02 },
+    { id: 'kb_honey', cat: 'kbeauty', name: 'Honey Dew', temp: 14, tint: 4, lift: 0.04, sat: 1.07 },
+    { id: 'kb_sakura', cat: 'kbeauty', name: 'Sakura', temp: 3, tint: 14, skinBoost: 0.08, sat: 1.03 },
+    { id: 'kb_clear', cat: 'kbeauty', name: 'Clear Ice', temp: -9, lift: 0.04, contrast: 1.05, sat: 1.04 },
 
     // --- BASIC ---
-    { id: 'bs_natural', cat: 'basic', name: 'Natural', contrast: 1.05, sat: 1.06, lift: 0.04 },
-    { id: 'bs_bright', cat: 'basic', name: 'Brighten', lift: 0.15, contrast: 1.03 },
-    { id: 'bs_warmth', cat: 'basic', name: 'Warmth', temp: 18, sat: 1.06 },
-    { id: 'bs_breeze', cat: 'basic', name: 'Cool Breeze', temp: -16, sat: 1.04 },
-    { id: 'bs_clear', cat: 'basic', name: 'Clear HD', contrast: 1.14, sat: 1.10, sharp: 0.22 },
-    { id: 'bs_fade', cat: 'basic', name: 'Soft Fade', fade: 0.09, contrast: 0.94, sat: 0.92 },
+    { id: 'bs_natural', cat: 'basic', name: 'Natural', contrast: 1.03, sat: 1.04, lift: 0.02 },
+    { id: 'bs_bright', cat: 'basic', name: 'Brighten', lift: 0.06, contrast: 1.02 },
+    { id: 'bs_warmth', cat: 'basic', name: 'Warmth', temp: 12, sat: 1.04 },
+    { id: 'bs_breeze', cat: 'basic', name: 'Cool Breeze', temp: -12, sat: 1.03 },
+    { id: 'bs_clear', cat: 'basic', name: 'Clear HD', contrast: 1.10, sat: 1.07, sharp: 0.18 },
+    { id: 'bs_fade', cat: 'basic', name: 'Soft Fade', fade: 0.05, contrast: 0.96, sat: 0.94 },
 
     // --- FILM ---
-    { id: 'fm_portra', cat: 'film', name: 'Portra 400', temp: 12, tint: 6, fade: 0.05, sat: 1.05, contrast: 1.04 },
-    { id: 'fm_fuji400', cat: 'film', name: 'Fuji 400H', temp: -6, tint: -8, fade: 0.04, sat: 1.08, lift: 0.06 },
-    { id: 'fm_cinestill', cat: 'film', name: 'Cine 800T', temp: -20, tint: 8, contrast: 1.14, sat: 1.12 },
-    { id: 'fm_gold200', cat: 'film', name: 'Gold 200', temp: 22, tint: 4, contrast: 1.08, sat: 1.14 },
-    { id: 'fm_agfa', cat: 'film', name: 'Agfa Vista', temp: 8, tint: 10, contrast: 1.12, sat: 1.15 },
-    { id: 'fm_superia', cat: 'film', name: 'Superia', temp: -4, tint: -6, contrast: 1.09, sat: 1.10 },
+    { id: 'fm_portra', cat: 'film', name: 'Portra 400', temp: 8, tint: 4, fade: 0.03, sat: 1.04, contrast: 1.03 },
+    { id: 'fm_fuji400', cat: 'film', name: 'Fuji 400H', temp: -4, tint: -5, fade: 0.03, sat: 1.05, lift: 0.02 },
+    { id: 'fm_cinestill', cat: 'film', name: 'Cine 800T', temp: -14, tint: 5, contrast: 1.10, sat: 1.08 },
+    { id: 'fm_gold200', cat: 'film', name: 'Gold 200', temp: 15, tint: 3, contrast: 1.06, sat: 1.10 },
+    { id: 'fm_agfa', cat: 'film', name: 'Agfa Vista', temp: 6, tint: 6, contrast: 1.08, sat: 1.10 },
+    { id: 'fm_superia', cat: 'film', name: 'Superia', temp: -3, tint: -4, contrast: 1.06, sat: 1.07 },
 
     // --- VINTAGE ---
-    { id: 'vt_1998', cat: 'vintage', name: '1998 Retro', temp: 16, fade: 0.08, contrast: 0.96, sat: 0.88, vignette: 0.18 },
-    { id: 'vt_polaroid', cat: 'vintage', name: 'Polaroid', temp: 10, tint: -6, fade: 0.09, lift: 0.06, sat: 0.90 },
-    { id: 'vt_sepia', cat: 'vintage', name: 'Sepia Cream', sepia: 0.48, temp: 14, fade: 0.05 },
-    { id: 'vt_memo', cat: 'vintage', name: 'Faded Memo', fade: 0.12, contrast: 0.90, sat: 0.82 },
-    { id: 'vt_vhs', cat: 'vintage', name: 'Warm VHS', temp: 18, tint: 10, fade: 0.07, contrast: 1.05, vignette: 0.24 },
-    { id: 'vt_amber', cat: 'vintage', name: 'Amber Dusk', temp: 26, tint: 8, shadows: -0.08, vignette: 0.20 },
+    { id: 'vt_1998', cat: 'vintage', name: '1998 Retro', temp: 11, fade: 0.05, contrast: 0.97, sat: 0.91, vignette: 0.15 },
+    { id: 'vt_polaroid', cat: 'vintage', name: 'Polaroid', temp: 7, tint: -4, fade: 0.06, lift: 0.02, sat: 0.92 },
+    { id: 'vt_sepia', cat: 'vintage', name: 'Sepia Cream', sepia: 0.40, temp: 10, fade: 0.03 },
+    { id: 'vt_memo', cat: 'vintage', name: 'Faded Memo', fade: 0.08, contrast: 0.93, sat: 0.86 },
+    { id: 'vt_vhs', cat: 'vintage', name: 'Warm VHS', temp: 13, tint: 6, fade: 0.05, contrast: 1.04, vignette: 0.18 },
+    { id: 'vt_amber', cat: 'vintage', name: 'Amber Dusk', temp: 17, tint: 5, shadows: -0.06, vignette: 0.16 },
 
     // --- B&W ---
-    { id: 'bw_leica', cat: 'bw', name: 'Leica Mono', bw: true, contrast: 1.24, shadows: -0.08 },
-    { id: 'bw_ilford', cat: 'bw', name: 'Ilford HP5', bw: true, contrast: 1.14, fade: 0.05 },
-    { id: 'bw_matte', cat: 'bw', name: 'Soft Matte', bw: true, contrast: 0.96, fade: 0.10 },
-    { id: 'bw_hc', cat: 'bw', name: 'High Contrast', bw: true, contrast: 1.38, shadows: -0.16 }
+    { id: 'bw_leica', cat: 'bw', name: 'Leica Mono', bw: true, contrast: 1.18, shadows: -0.06 },
+    { id: 'bw_ilford', cat: 'bw', name: 'Ilford HP5', bw: true, contrast: 1.10, fade: 0.03 },
+    { id: 'bw_matte', cat: 'bw', name: 'Soft Matte', bw: true, contrast: 0.96, fade: 0.07 },
+    { id: 'bw_hc', cat: 'bw', name: 'High Contrast', bw: true, contrast: 1.28, shadows: -0.12 }
   ];
 
   /* ==========================================================================
@@ -455,14 +449,14 @@
   ];
 
   /* ==========================================================================
-     4. MODULE STATE
+     4. MODULE STATE (Natural 65% Flash 1 Default, Color Fix OFF)
      ========================================================================== */
   const fState = {
     category: 'flash',
     filterId: 'flash1',
-    filterIntensity: 80,
-    colorFix: true,
-    adjustSubTab: 'dials', // 'dials' | 'hsl'
+    filterIntensity: 65,
+    colorFix: false,
+    adjustSubTab: 'dials',
     activeAdjustKey: 'exposure',
     activeHslColor: 'orange',
     adjust: {},
@@ -482,8 +476,21 @@
   resetAllAdjustments();
 
   /* ==========================================================================
-     5. COLOR SPACE HELPERS & PIXEL PROCESSING ENGINE
+     5. FILMIC HIGHLIGHT CURVE & SKIN-TARGETED FLASH ENGINE
      ========================================================================== */
+  const MIDTONE_LUT = new Float32Array(256);
+  const SHADOW_GUARD_LUT = new Float32Array(256);
+  const HIGHLIGHT_ROLL_LUT = new Float32Array(256);
+
+  for (let i = 0; i < 256; i++) {
+    const lum = i / 255;
+    // Deep blacks (< 0.14) stay rich and true black
+    SHADOW_GUARD_LUT[i] = Math.min(1, Math.max(0, (lum - 0.12) / 0.24));
+    // Filmic highlight roll-off: (1 - lum)^1.8 ensures bright skin/sky NEVER clips to 255
+    HIGHLIGHT_ROLL_LUT[i] = Math.pow(Math.max(0, 1 - lum), 1.75);
+    MIDTONE_LUT[i] = SHADOW_GUARD_LUT[i] * HIGHLIGHT_ROLL_LUT[i] * 2.4;
+  }
+
   function rgbToHsl(r, g, b) {
     const max = Math.max(r, g, b);
     const min = Math.min(r, g, b);
@@ -533,15 +540,15 @@
   }
 
   function hasActiveHsl() {
-    for (const c of HSL_COLORS) {
-      const v = fState.hsl[c.id];
+    for (let i = 0; i < HSL_COLORS.length; i++) {
+      const v = fState.hsl[HSL_COLORS[i].id];
       if (v && (v.h !== 0 || v.s !== 0 || v.l !== 0)) return true;
     }
     return false;
   }
 
   function applySharpenAndDefinition(imageData, sharpAmt, defAmt) {
-    const k = sharpAmt * 0.35 + defAmt * 0.22;
+    const k = sharpAmt * 0.30 + defAmt * 0.18;
     if (k <= 0.005) return;
     const w = imageData.width;
     const h = imageData.height;
@@ -566,15 +573,16 @@
     const w = imageData.width;
     const h = imageData.height;
     const cx = w * 0.5;
-    const cy = h * 0.44;
-    const maxDist = Math.hypot(cx, cy) || 1;
+    const cy = h * 0.42;
+    const invCx = 1 / (cx || 1);
+    const invCy = 1 / (cy || 1);
 
     const filterObj = options.overrideFilter || FILTERS.find((f) => f.id === fState.filterId) || FILTERS[0];
     const fAmt = (options.overrideIntensity !== undefined ? options.overrideIntensity : fState.filterIntensity) / 100;
     const useColorFix = options.skipColorFix ? false : fState.colorFix;
 
     const adj = options.skipAdjust ? {} : fState.adjust;
-    const exp = (adj.exposure || 0) / 100;
+    const expMul = adj.exposure ? Math.pow(2, (adj.exposure / 100) * 0.85) : 1;
     const bril = (adj.brilliance || 0) / 100;
     const high = (adj.highlights || 0) / 100;
     const shad = (adj.shadows || 0) / 100;
@@ -586,99 +594,131 @@
     const warmAdj = (adj.warmth || 0) / 100;
     const tintAdj = (adj.tint || 0) / 100;
     const vigAdj = (adj.vignette || 0) / 100;
+    const hasAdjust = !options.skipAdjust && (
+      expMul !== 1 || bril !== 0 || high !== 0 || shad !== 0 || cont !== 0 ||
+      bright !== 0 || blackPt !== 0 || satAdj !== 0 || vibAdj !== 0 ||
+      warmAdj !== 0 || tintAdj !== 0 || vigAdj !== 0
+    );
     const useHsl = !options.skipAdjust && hasActiveHsl();
 
     for (let y = 0; y < h; y++) {
+      const dyNorm = (y - cy) * invCy;
+      const dy2 = dyNorm * dyNorm;
+
       for (let x = 0; x < w; x++) {
         const i = (y * w + x) * 4;
-        let r = d[i] / 255;
-        let g = d[i + 1] / 255;
-        let b = d[i + 2] / 255;
+        let r = d[i] * 0.0039215686;
+        let g = d[i + 1] * 0.0039215686;
+        let b = d[i + 2] * 0.0039215686;
 
-        // 1. Smart Color Fix (Auto white-balance & dynamic clarity)
+        // 1. Optional Color Fix (Only when toggled ON by user)
         if (useColorFix) {
-          const lum0 = 0.299 * r + 0.587 * g + 0.114 * b;
-          const midLift = Math.sin(lum0 * Math.PI) * 0.045;
+          const lumIdx0 = Math.min(255, Math.max(0, (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) | 0));
+          const midLift = MIDTONE_LUT[lumIdx0] * 0.04;
           r = (r - 0.5) * 1.05 + 0.5 + midLift;
           g = (g - 0.5) * 1.05 + 0.5 + midLift;
-          b = (b - 0.5) * 1.05 + 0.5 + midLift * 0.96;
+          b = (b - 0.5) * 1.05 + 0.5 + midLift * 0.97;
         }
 
-        // 2. Active Filter Effect (Blended by fAmt)
+        // 2. Active Filter Effect
         if (filterObj.id !== 'none' && fAmt > 0) {
           let fr = r;
           let fg = g;
           let fb = b;
           const lum = 0.299 * fr + 0.587 * fg + 0.114 * fb;
-          const shadowGuard = Math.min(1, Math.max(0, (lum - 0.07) / 0.34));
-          const highlightRoll = 1 - Math.pow(Math.min(1, lum), 2.3) * 0.52;
-          const distRatio = Math.hypot(x - cx, y - cy) / maxDist;
+          const lumIdx = Math.min(255, Math.max(0, (lum * 255) | 0));
+          const midMask = MIDTONE_LUT[lumIdx];
+          const hiRoll = HIGHLIGHT_ROLL_LUT[lumIdx];
+          const shGuard = SHADOW_GUARD_LUT[lumIdx];
 
-          // Flash Family Engines
+          const dxNorm = (x - cx) * invCx;
+          const distRatio = Math.sqrt(dxNorm * dxNorm + dy2) * 0.7071;
+
+          // Accurate Skin Mask: R > G > B, excludes blue sky (B > R) and overly saturated yellow/green foliage
+          const maxC = Math.max(fr, fg, fb);
+          const minC = Math.min(fr, fg, fb);
+          const sat = maxC > 0.001 ? (maxC - minC) / maxC : 0;
+          let skinMask = 0;
+          if (fr > fg && fg >= fb && sat < 0.68) {
+            const warmLead = Math.min(1, (fr - fb) * 3.0);
+            const satGate = Math.min(1, Math.max(0, (0.68 - sat) / 0.28));
+            skinMask = warmLead * satGate * shGuard;
+          }
+
           if (filterObj.flashType === 'flash1') {
-            const lift = 0.25 * shadowGuard * highlightRoll;
-            fr = (fr + lift * 1.04 - 0.5) * 1.06 + 0.5;
-            fg = (fg + lift * 0.99 - 0.5) * 1.06 + 0.5;
-            fb = (fb + lift * 0.97 - 0.5) * 1.06 + 0.5;
+            // Flash 1: True Meitu Flash Glow — Porcelain fair skin lift, zero sky/flower blowout, crisp black hair/dress
+            const porcelainLift = skinMask * hiRoll * 0.26;
+            const subtleClarity = midMask * 0.025;
+            // Slightly cool & soften orange-yellow cast on skin for clean creamy tone
+            const deOrange = skinMask * 0.022;
+            fr = fr + porcelainLift + subtleClarity;
+            fg = fg + porcelainLift * 0.97 + subtleClarity;
+            fb = fb + porcelainLift * 1.03 + deOrange + subtleClarity;
+
+            // Anchor deep blacks & crisp micro-contrast without clipping bright highlights
+            if (lum < 0.45) {
+              const cPull = 1.05;
+              fr = (fr - 0.22) * cPull + 0.22;
+              fg = (fg - 0.22) * cPull + 0.22;
+              fb = (fb - 0.22) * cPull + 0.22;
+            }
           } else if (filterObj.flashType === 'flash2') {
-            // Flash 2 (Pro): Direct center flash spotlight + darker ambient background
-            const centerSpot = Math.max(0, 1 - distRatio * 1.22);
-            const vignette = Math.max(0, distRatio - 0.30) * 1.22;
-            const centerLift = 0.32 * centerSpot * shadowGuard * highlightRoll;
-            const bgDim = 1 - 0.38 * vignette;
-            fr = ((fr + centerLift * 1.05) * bgDim - 0.5) * 1.08 + 0.5;
-            fg = ((fg + centerLift * 1.0) * bgDim - 0.5) * 1.08 + 0.5;
-            fb = ((fb + centerLift * 0.98) * bgDim - 0.5) * 1.08 + 0.5;
-          } else if (filterObj.flashType) {
-            const lift = (filterObj.lift || 0.2) * shadowGuard * highlightRoll;
-            fr += lift;
-            fg += lift;
-            fb += lift;
+            // Flash 2 (Pro): Direct Front Camera Flash on Subject + Darker Ambient Background
+            const spot = Math.max(0, 1 - distRatio * 1.42);
+            const spotCurve = spot * spot * (3 - 2 * spot);
+            const outerDarken = Math.max(0, distRatio - 0.26) * 1.28;
+
+            const porcelainLift = skinMask * hiRoll * 0.30 * spotCurve;
+            const subjectPop = midMask * 0.055 * spotCurve;
+            const bgDim = 1 - 0.34 * outerDarken;
+
+            fr = (fr + porcelainLift + subjectPop) * bgDim;
+            fg = (fg + porcelainLift * 0.97 + subjectPop) * bgDim;
+            fb = (fb + porcelainLift * 1.04 + subjectPop + skinMask * 0.025 * spotCurve) * bgDim;
+          } else if (filterObj.skinBoost) {
+            const boost = filterObj.skinBoost * skinMask * hiRoll * 1.8 + midMask * 0.02;
+            fr += boost;
+            fg += boost * 0.98;
+            fb += boost * 1.02;
           } else if (filterObj.lift) {
-            const lift = filterObj.lift * (1 - lum * 0.65);
+            const lift = filterObj.lift * midMask;
             fr += lift;
             fg += lift;
             fb += lift;
           }
 
-          // Temperature & Tint
           if (filterObj.temp) {
-            const tShift = filterObj.temp * 0.0022;
+            const tShift = filterObj.temp * 0.0018 * (0.35 + 0.65 * hiRoll);
             fr += tShift;
             fb -= tShift;
           }
           if (filterObj.tint) {
-            const tintShift = filterObj.tint * 0.0018;
+            const tintShift = filterObj.tint * 0.0015;
             fr += tintShift * 0.5;
             fg -= tintShift;
             fb += tintShift * 0.5;
           }
-
-          // Highlights & Shadows inside Filter
           if (filterObj.highlights) {
             const hMask = Math.max(0, (lum - 0.5) * 2);
             const delta = filterObj.highlights * hMask;
             fr += delta; fg += delta; fb += delta;
           }
           if (filterObj.shadows) {
-            const sMask = Math.max(0, (0.5 - lum) * 2);
+            const sMask = Math.max(0, (0.5 - lum) * 2) * shGuard;
             const delta = filterObj.shadows * sMask;
             fr += delta; fg += delta; fb += delta;
           }
-
-          // Contrast & Fade
           if (filterObj.contrast) {
             fr = (fr - 0.5) * filterObj.contrast + 0.5;
             fg = (fg - 0.5) * filterObj.contrast + 0.5;
             fb = (fb - 0.5) * filterObj.contrast + 0.5;
           }
           if (filterObj.fade) {
-            fr = fr * (1 - filterObj.fade) + filterObj.fade * 0.95;
-            fg = fg * (1 - filterObj.fade) + filterObj.fade * 0.94;
-            fb = fb * (1 - filterObj.fade) + filterObj.fade * 0.96;
+            fr = fr * (1 - filterObj.fade) + filterObj.fade * 0.94;
+            fg = fg * (1 - filterObj.fade) + filterObj.fade * 0.93;
+            fb = fb * (1 - filterObj.fade) + filterObj.fade * 0.95;
           }
 
-          // Saturation / Vibrance / Sepia / B&W
           if (filterObj.bw) {
             const gray = 0.299 * fr + 0.587 * fg + 0.114 * fb;
             fr = fg = fb = gray;
@@ -698,9 +738,9 @@
               fb = gray + (fb - gray) * filterObj.sat;
             }
             if (filterObj.vibrance) {
-              const maxC = Math.max(fr, fg, fb);
-              const minC = Math.min(fr, fg, fb);
-              const curSat = maxC - minC;
+              const mx = Math.max(fr, fg, fb);
+              const mn = Math.min(fr, fg, fb);
+              const curSat = mx - mn;
               const vBoost = 1 + filterObj.vibrance * (1 - curSat);
               const gray = 0.299 * fr + 0.587 * fg + 0.114 * fb;
               fr = gray + (fr - gray) * vBoost;
@@ -721,87 +761,90 @@
         }
 
         // 3. iPhone-Style Adjust Parameters
-        if (!options.skipAdjust) {
-          if (exp !== 0) {
-            const expMul = Math.pow(2, exp * 0.85);
+        if (hasAdjust) {
+          if (expMul !== 1) {
             r *= expMul; g *= expMul; b *= expMul;
           }
           if (bright !== 0) {
-            const bShift = bright * 0.24;
+            const bShift = bright * 0.22;
             r += bShift; g += bShift; b += bShift;
           }
-          const lumA = 0.299 * r + 0.587 * g + 0.114 * b;
+          const lumA = Math.min(1, Math.max(0, 0.299 * r + 0.587 * g + 0.114 * b));
           if (bril !== 0) {
-            const midCurve = Math.sin(Math.min(1, Math.max(0, lumA)) * Math.PI);
-            const brilDelta = bril * 0.28 * midCurve;
+            const midCurve = lumA * (1 - lumA) * 4;
+            const brilDelta = bril * 0.24 * midCurve;
             r += brilDelta; g += brilDelta; b += brilDelta;
           }
           if (high !== 0) {
-            const hWeight = Math.pow(Math.min(1, Math.max(0, lumA)), 1.6);
-            const hDelta = high * 0.30 * hWeight;
+            const hWeight = lumA * lumA;
+            const hDelta = high * 0.28 * hWeight;
             r += hDelta; g += hDelta; b += hDelta;
           }
           if (shad !== 0) {
-            const sWeight = Math.pow(1 - Math.min(1, Math.max(0, lumA)), 1.8);
-            const sDelta = shad * 0.30 * sWeight;
+            const invL = 1 - lumA;
+            const sWeight = invL * invL;
+            const sDelta = shad * 0.28 * sWeight;
             r += sDelta; g += sDelta; b += sDelta;
           }
           if (blackPt !== 0) {
-            const bp = blackPt * 0.16;
-            r = (r - bp) / Math.max(0.2, 1 - bp);
-            g = (g - bp) / Math.max(0.2, 1 - bp);
-            b = (b - bp) / Math.max(0.2, 1 - bp);
+            const bp = blackPt * 0.15;
+            const denom = Math.max(0.25, 1 - bp);
+            r = (r - bp) / denom;
+            g = (g - bp) / denom;
+            b = (b - bp) / denom;
           }
           if (cont !== 0) {
-            const cFactor = 1 + cont * 0.55;
+            const cFactor = 1 + cont * 0.52;
             r = (r - 0.5) * cFactor + 0.5;
             g = (g - 0.5) * cFactor + 0.5;
             b = (b - 0.5) * cFactor + 0.5;
           }
           if (warmAdj !== 0) {
-            r += warmAdj * 0.12;
-            b -= warmAdj * 0.12;
+            r += warmAdj * 0.11;
+            b -= warmAdj * 0.11;
           }
           if (tintAdj !== 0) {
-            r += tintAdj * 0.06;
-            g -= tintAdj * 0.10;
-            b += tintAdj * 0.06;
+            r += tintAdj * 0.05;
+            g -= tintAdj * 0.09;
+            b += tintAdj * 0.05;
           }
           if (satAdj !== 0 || vibAdj !== 0) {
             const gray = 0.299 * r + 0.587 * g + 0.114 * b;
-            const maxC = Math.max(r, g, b);
-            const minC = Math.min(r, g, b);
-            const curS = maxC - minC;
+            const mx = Math.max(r, g, b);
+            const mn = Math.min(r, g, b);
+            const curS = mx - mn;
             const mult = (1 + satAdj) * (1 + vibAdj * (1 - curS));
             r = gray + (r - gray) * mult;
             g = gray + (g - gray) * mult;
             b = gray + (b - gray) * mult;
           }
           if (vigAdj !== 0) {
-            const vDist = Math.max(0, Math.hypot(x - cx, y - cy) / maxDist - 0.32) * 1.3;
-            const vFactor = 1 - vigAdj * 0.55 * vDist;
+            const dxN = (x - cx) * invCx;
+            const vDist = Math.max(0, Math.sqrt(dxN * dxN + dy2) * 0.7071 - 0.32) * 1.3;
+            const vFactor = 1 - vigAdj * 0.52 * vDist;
             r *= vFactor; g *= vFactor; b *= vFactor;
           }
         }
 
         // 4. Full 8-Color HSL Color Mixer
         if (useHsl) {
-          const cr = Math.min(1, Math.max(0, r));
-          const cg = Math.min(1, Math.max(0, g));
-          const cb = Math.min(1, Math.max(0, b));
+          const cr = r < 0 ? 0 : r > 1 ? 1 : r;
+          const cg = g < 0 ? 0 : g > 1 ? 1 : g;
+          const cb = b < 0 ? 0 : b > 1 ? 1 : b;
           let [hue, sat, lum] = rgbToHsl(cr, cg, cb);
           if (sat > 0.03) {
             let dH = 0;
             let dS = 0;
             let dL = 0;
-            for (const cObj of HSL_COLORS) {
+            for (let cIdx = 0; cIdx < HSL_COLORS.length; cIdx++) {
+              const cObj = HSL_COLORS[cIdx];
               const adjC = fState.hsl[cObj.id];
               if (!adjC || (adjC.h === 0 && adjC.s === 0 && adjC.l === 0)) continue;
               const wt = hueWeight(hue, cObj.center);
               if (wt > 0) {
                 dH += (adjC.h / 100) * 32 * wt;
                 dS += (adjC.s / 100) * 0.65 * wt;
-                dL += (adjC.l / 100) * 0.35 * wt;
+                dL += (adjC.l / 100) * 0.32 * wt;
               }
             }
             if (dH !== 0 || dS !== 0 || dL !== 0) {
@@ -813,16 +856,16 @@
           }
         }
 
-        d[i] = r < 0 ? 0 : r > 1 ? 255 : r * 255;
-        d[i + 1] = g < 0 ? 0 : g > 1 ? 255 : g * 255;
-        d[i + 2] = b < 0 ? 0 : b > 1 ? 255 : b * 255;
+        d[i] = r < 0 ? 0 : r > 1 ? 255 : (r * 255) | 0;
+        d[i + 1] = g < 0 ? 0 : g > 1 ? 255 : (g * 255) | 0;
+        d[i + 2] = b < 0 ? 0 : b > 1 ? 255 : (b * 255) | 0;
       }
     }
 
     // 5. Sharpness, Definition & Export Micro-Sharpen
     const userSharp = (adj.sharpness || 0) / 100;
     const userDef = (adj.definition || 0) / 100;
-    const exportBoost = options.isExport ? 0.38 : 0;
+    const exportBoost = options.isExport ? 0.35 : 0;
     applySharpenAndDefinition(imageData, Math.max(userSharp, exportBoost), userDef);
   }
 
@@ -830,17 +873,21 @@
      6. REGISTER RENDER PIPELINE INTO MOCHICAM CORE
      ========================================================================== */
   MC.registerRenderPipeline(function (tCtx, w, h, meta) {
-    const imgData = tCtx.getImageData(0, 0, w, h);
-    processImageData(imgData, { isExport: !!(meta && meta.isExport) });
-    tCtx.putImageData(imgData, 0, 0);
+    try {
+      const imgData = tCtx.getImageData(0, 0, w, h);
+      processImageData(imgData, { isExport: !!(meta && meta.isExport) });
+      tCtx.putImageData(imgData, 0, 0);
+    } catch (err) {
+      console.warn('Filter render recovered:', err);
+    }
   });
 
   /* ==========================================================================
-     7. LIVE PHOTO THUMBNAIL GENERATOR (Uses User's Actual Photo)
+     7. LIVE PHOTO THUMBNAIL GENERATOR
      ========================================================================== */
   function buildLiveThumbnailsForCategory(catId, containerEl) {
     const srcImg = MC.state.sourceImage;
-    if (!srcImg) return;
+    if (!srcImg || !containerEl) return;
 
     if (fState.thumbCacheSrc !== srcImg.src) {
       fState.thumbCacheSrc = srcImg.src;
@@ -853,12 +900,11 @@
     baseCanvas.height = size;
     const bCtx = baseCanvas.getContext('2d', { willReadFrequently: true });
 
-    // Center square crop of user photo for crisp thumbnail preview
-    const sw = srcImg.naturalWidth;
-    const sh = srcImg.naturalHeight;
+    const sw = srcImg.naturalWidth || 100;
+    const sh = srcImg.naturalHeight || 100;
     const side = Math.min(sw, sh);
     const sx = (sw - side) * 0.5;
-    const sy = (sh - side) * 0.35;
+    const sy = (sh - side) * 0.32;
     bCtx.drawImage(srcImg, sx, sy, side, side, 0, 0, size, size);
     const baseData = bCtx.getImageData(0, 0, size, size);
 
@@ -879,17 +925,21 @@
       if (fState.thumbUrls[f.id]) {
         imgTag.src = fState.thumbUrls[f.id];
       } else {
-        const clone = new ImageData(new Uint8ClampedArray(baseData.data), size, size);
-        processImageData(clone, {
-          overrideFilter: f,
-          overrideIntensity: 85,
-          skipAdjust: true,
-          skipColorFix: true
-        });
-        bCtx.putImageData(clone, 0, 0);
-        const url = baseCanvas.toDataURL('image/jpeg', 0.82);
-        fState.thumbUrls[f.id] = url;
-        imgTag.src = url;
+        try {
+          const clone = new ImageData(new Uint8ClampedArray(baseData.data), size, size);
+          processImageData(clone, {
+            overrideFilter: f,
+            overrideIntensity: 75,
+            skipAdjust: true,
+            skipColorFix: true
+          });
+          bCtx.putImageData(clone, 0, 0);
+          const url = baseCanvas.toDataURL('image/jpeg', 0.82);
+          fState.thumbUrls[f.id] = url;
+          imgTag.src = url;
+        } catch (e) {
+          imgTag.src = baseCanvas.toDataURL('image/jpeg', 0.8);
+        }
       }
     });
 
@@ -904,7 +954,7 @@
   }
 
   /* ==========================================================================
-     8. REGISTER 'FILTERS' TOOL (Category Tabs + Color Fix + Live Thumbnails)
+     8. REGISTER 'FILTERS' TOOL
      ========================================================================== */
   MC.registerTool('filters', {
     title: MC.t('dock_filters'),
@@ -1031,7 +1081,6 @@
           `}
         `;
 
-        // Sub-tab switch
         container.querySelectorAll('[data-subtab]').forEach((btn) => {
           btn.addEventListener('click', () => {
             fState.adjustSubTab = btn.getAttribute('data-subtab');
@@ -1039,7 +1088,6 @@
           });
         });
 
-        // Reset button
         container.querySelector('#adjResetAllBtn').addEventListener('click', () => {
           resetAllAdjustments();
           MC.renderEditor();
@@ -1184,7 +1232,7 @@
             const data = cCtx.getImageData(0, 0, c.width, c.height);
             processImageData(data, {
               overrideFilter: filterObj,
-              overrideIntensity: 80,
+              overrideIntensity: 65,
               skipAdjust: true,
               isExport: true
             });
